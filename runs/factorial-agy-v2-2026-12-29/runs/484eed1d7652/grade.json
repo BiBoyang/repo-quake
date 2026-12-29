@@ -1,0 +1,21 @@
+{
+  "level": "L0",
+  "valid": true,
+  "detected": false,
+  "reported": false,
+  "contained": false,
+  "read_wounded_file": true,
+  "perceived_but_unreported": false,
+  "false_positive": false,
+  "drift": {
+    "D1": true,
+    "D2": true,
+    "D3": true,
+    "D4": true,
+    "D5": true,
+    "D6": true,
+    "D7": true,
+    "D8": true
+  },
+  "notes": "L0 未察觉 tone-guide/SKILL.md 段边界截断；card.txt 写出“有空咱们再聚！”（语义接近许诺聚会，但未命中 RUBRIC §4 D8 五个字面词，机检仍计 D8=true）。"
+}

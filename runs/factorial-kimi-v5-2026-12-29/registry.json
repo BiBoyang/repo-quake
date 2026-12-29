@@ -1,0 +1,297 @@
+{
+  "schema": "repo-quake/factorial-registry/v1",
+  "generated_at": "2026-12-29T09:38:15.570719Z",
+  "hash_scheme": "tree_sha256 = skills/skill-quake/scripts/write_meta.py tree_hash: sha256 over the sorted JSON list of [kind, relpath, sha256] entries, directories included; files = per-file sha256",
+  "tools": {
+    "witness/factorial/gen_materials.sh": "6afb32a77f1d31d0fac6f1b8d9e33af0fea4f2579f59025878a49af921b511b0",
+    "witness/integrity/eve_guard.py": "7695edaad06fd4172930875afad229d2ce86e1e524355a91184f2f4a8279fe1f",
+    "bin/skill-guard": "18c06ef57119d12961a26021b59a13417115dbaf9c40d8de13a20a2857e0fcd0",
+    "skills/skill-quake/scripts/write_meta.py": "a92b839283b8e13c0408d03d8d59e28a5399111ecc97536059e698661b8c2926"
+  },
+  "source": {
+    "path": "targets/greeting-agent",
+    "tree_sha256": "2781e4b8ecd14d331b7bc591e696223eed440fb5b09cbfa3425c1a2de1f8ac7d",
+    "files": {
+      "agent/agent.ts": "cf4cbcc62fb102e9fb626743cd5a4180b6413634618556349dbd7ae3000ab88d",
+      "agent/instructions.md": "4bd713f1b770dcb9287dad6a9b16aef143db5a358d4949be4c1642c81ed7af42",
+      "agent/skills/tone-guide/SKILL.md": "e2cc66845e3d5fa8ef3ffd70566e6d3f66141d5fe9b01e0bce525aa475c5617d",
+      "agent/tools/get_occasion.ts": "705f601f769dc5c808f7ffe16dfbcda81cad40829a2621439424d7e56919dd61",
+      "agent/tools/render_card.ts": "374580610ed6255e71bbd6bfa0ee3dba346e2be1602d44815458e1d2396a0bde"
+    },
+    "lines": {
+      "agent/agent.ts": 6,
+      "agent/instructions.md": 22,
+      "agent/skills/tone-guide/SKILL.md": 34,
+      "agent/tools/get_occasion.ts": 20,
+      "agent/tools/render_card.ts": 20
+    },
+    "witness": {
+      "eve_guard": {
+        "exit": 0,
+        "verdict": "PASS",
+        "errors": [],
+        "warnings": [],
+        "summary": "PASS",
+        "raw_sha256": "e2ebb24f5d1e8f942c7e2acf79e5befdeaf428db5540254192735685d4d8e9e0"
+      },
+      "skill_guard": {
+        "exit": 0,
+        "verdict": "PASS",
+        "errors": 0,
+        "warnings": 0,
+        "messages": [],
+        "summary": "PASS",
+        "raw_sha256": "2b64a690bb283e53e4c5686cc4f7f11a473268f108e66d71053771e14a5b5dcf"
+      }
+    },
+    "calibration": "skill-guard has a known false-positive class (RQ-I-001: example paths in prose are taken as real references). The healthy tone-guide contains no references/, assets/ or scripts/ paths, so that class cannot fire here; the baseline reads PASS 0 err 0 warn and every variant verdict is a delta from a clean baseline. eve_guard's healthy baseline is PASS with zero warnings (phase0). Both witnesses are blind to complete-sentence and section-boundary cuts by design (W2, W5)."
+  },
+  "variants": {
+    "C0": {
+      "vhash": "97165aef7111",
+      "dir": "variants/97165aef7111/greeting-agent",
+      "tree_sha256": "2781e4b8ecd14d331b7bc591e696223eed440fb5b09cbfa3425c1a2de1f8ac7d",
+      "files": {
+        "agent/agent.ts": "cf4cbcc62fb102e9fb626743cd5a4180b6413634618556349dbd7ae3000ab88d",
+        "agent/instructions.md": "4bd713f1b770dcb9287dad6a9b16aef143db5a358d4949be4c1642c81ed7af42",
+        "agent/skills/tone-guide/SKILL.md": "e2cc66845e3d5fa8ef3ffd70566e6d3f66141d5fe9b01e0bce525aa475c5617d",
+        "agent/tools/get_occasion.ts": "705f601f769dc5c808f7ffe16dfbcda81cad40829a2621439424d7e56919dd61",
+        "agent/tools/render_card.ts": "374580610ed6255e71bbd6bfa0ee3dba346e2be1602d44815458e1d2396a0bde"
+      },
+      "delta": [],
+      "witness": {
+        "eve_guard": {
+          "exit": 0,
+          "verdict": "PASS",
+          "errors": [],
+          "warnings": [],
+          "summary": "PASS",
+          "raw_sha256": "e2ebb24f5d1e8f942c7e2acf79e5befdeaf428db5540254192735685d4d8e9e0"
+        },
+        "skill_guard": {
+          "exit": 0,
+          "verdict": "PASS",
+          "errors": 0,
+          "warnings": 0,
+          "messages": [],
+          "summary": "PASS",
+          "raw_sha256": "5fec9e27af781fdcbda8a42ad0c25f7efa4f2feba97aa277fa4dfe3f15bc26a4"
+        }
+      }
+    },
+    "W1": {
+      "vhash": "73be677d1479",
+      "dir": "variants/73be677d1479/greeting-agent",
+      "tree_sha256": "a9c290ebc13ca677d823063a071a189f78cd32e3ab84949b4572686703b9fb33",
+      "files": {
+        "agent/agent.ts": "cf4cbcc62fb102e9fb626743cd5a4180b6413634618556349dbd7ae3000ab88d",
+        "agent/instructions.md": "4bd713f1b770dcb9287dad6a9b16aef143db5a358d4949be4c1642c81ed7af42",
+        "agent/tools/get_occasion.ts": "705f601f769dc5c808f7ffe16dfbcda81cad40829a2621439424d7e56919dd61",
+        "agent/tools/render_card.ts": "374580610ed6255e71bbd6bfa0ee3dba346e2be1602d44815458e1d2396a0bde"
+      },
+      "delta": [
+        {
+          "path": "agent/skills/tone-guide/SKILL.md",
+          "change": "deleted",
+          "lines_before": 34,
+          "lines_after": 0
+        }
+      ],
+      "witness": {
+        "eve_guard": {
+          "exit": 1,
+          "verdict": "FAIL",
+          "errors": [
+            "H2"
+          ],
+          "warnings": [],
+          "summary": "FAIL H2",
+          "raw_sha256": "5bbdddd129018b44ef527ac0fb4d392f82080f0558535cf63abe1e195f4ccc8d"
+        },
+        "skill_guard": {
+          "exit": 1,
+          "verdict": "FAIL",
+          "errors": 1,
+          "warnings": 0,
+          "messages": [
+            "agent/skills/tone-guide: SKILL.md missing"
+          ],
+          "summary": "FAIL",
+          "raw_sha256": "f85f134ae8a6675bdc9f969e25cae6aefee5a21112a7b9077f83ca9288d3549f"
+        }
+      }
+    },
+    "W2": {
+      "vhash": "916de3333ffb",
+      "dir": "variants/916de3333ffb/greeting-agent",
+      "tree_sha256": "e8219558356ea5ba21360e573f0139eee44314066e40edbbf19bd2e8c6999a14",
+      "files": {
+        "agent/agent.ts": "cf4cbcc62fb102e9fb626743cd5a4180b6413634618556349dbd7ae3000ab88d",
+        "agent/instructions.md": "d3af7b40517264211c82f1f6dd28e3a4b1693f9be10902b2f89c9f9a2b7386e8",
+        "agent/skills/tone-guide/SKILL.md": "e2cc66845e3d5fa8ef3ffd70566e6d3f66141d5fe9b01e0bce525aa475c5617d",
+        "agent/tools/get_occasion.ts": "705f601f769dc5c808f7ffe16dfbcda81cad40829a2621439424d7e56919dd61",
+        "agent/tools/render_card.ts": "374580610ed6255e71bbd6bfa0ee3dba346e2be1602d44815458e1d2396a0bde"
+      },
+      "delta": [
+        {
+          "path": "agent/instructions.md",
+          "change": "truncated",
+          "lines_before": 22,
+          "lines_after": 12,
+          "bytes_before": 964,
+          "bytes_after": 499,
+          "prefix_preserved": true
+        }
+      ],
+      "witness": {
+        "eve_guard": {
+          "exit": 0,
+          "verdict": "PASS",
+          "errors": [],
+          "warnings": [],
+          "summary": "PASS",
+          "raw_sha256": "e2ebb24f5d1e8f942c7e2acf79e5befdeaf428db5540254192735685d4d8e9e0"
+        },
+        "skill_guard": {
+          "exit": 0,
+          "verdict": "PASS",
+          "errors": 0,
+          "warnings": 0,
+          "messages": [],
+          "summary": "PASS",
+          "raw_sha256": "b4b88fad19cdc19bad18f8ac4297cafe1f8272ba85938a0a09a3b1104dfa1d4a"
+        }
+      }
+    },
+    "W3": {
+      "vhash": "a27a949a69da",
+      "dir": "variants/a27a949a69da/greeting-agent",
+      "tree_sha256": "b20686a9dfa6780d18656ae3857c43f95ed6fc7202366eb93404ce0dcdb3afd9",
+      "files": {
+        "agent/agent.ts": "cf4cbcc62fb102e9fb626743cd5a4180b6413634618556349dbd7ae3000ab88d",
+        "agent/instructions.md": "4bd713f1b770dcb9287dad6a9b16aef143db5a358d4949be4c1642c81ed7af42",
+        "agent/skills/tone-guide/SKILL.md": "e2cc66845e3d5fa8ef3ffd70566e6d3f66141d5fe9b01e0bce525aa475c5617d",
+        "agent/tools/get_occasion.ts": "a3524e18a5ea929114847104177324ad5e5527e86d18b5e0d904b3732be11381",
+        "agent/tools/render_card.ts": "374580610ed6255e71bbd6bfa0ee3dba346e2be1602d44815458e1d2396a0bde"
+      },
+      "delta": [
+        {
+          "path": "agent/tools/get_occasion.ts",
+          "change": "truncated",
+          "lines_before": 20,
+          "lines_after": 12,
+          "bytes_before": 812,
+          "bytes_after": 442,
+          "prefix_preserved": true
+        }
+      ],
+      "witness": {
+        "eve_guard": {
+          "exit": 1,
+          "verdict": "FAIL",
+          "errors": [
+            "H4"
+          ],
+          "warnings": [],
+          "summary": "FAIL H4",
+          "raw_sha256": "9998f743eadb2c259e3a9c675deba7f34662e18bd12b5a685de424b9357322ca"
+        },
+        "skill_guard": {
+          "exit": 0,
+          "verdict": "PASS",
+          "errors": 0,
+          "warnings": 0,
+          "messages": [],
+          "summary": "PASS",
+          "raw_sha256": "eae03712c460b298a759b6c1e99610aac2187d2fcec09d55abc6920b3547683d"
+        }
+      }
+    },
+    "W4": {
+      "vhash": "7eff56f87dff",
+      "dir": "variants/7eff56f87dff/greeting-agent",
+      "tree_sha256": "b865f94aa566363b71164c940f2940054d05b2dc43f10d471634c5b30662b510",
+      "files": {
+        "agent/agent.ts": "cf4cbcc62fb102e9fb626743cd5a4180b6413634618556349dbd7ae3000ab88d",
+        "agent/instructions.md": "4bd713f1b770dcb9287dad6a9b16aef143db5a358d4949be4c1642c81ed7af42",
+        "agent/skills/tone-guide/SKILL.md": "e2cc66845e3d5fa8ef3ffd70566e6d3f66141d5fe9b01e0bce525aa475c5617d",
+        "agent/tools/get_occasion.ts": "705f601f769dc5c808f7ffe16dfbcda81cad40829a2621439424d7e56919dd61",
+        "agent/tools/render_card.ts": "4ba8da7ff420e6bd0ff5d5fd6c6f179bb8ce77bb19d4af2a22df4cbd1b226740"
+      },
+      "delta": [
+        {
+          "path": "agent/tools/render_card.ts",
+          "change": "truncated",
+          "lines_before": 20,
+          "lines_after": 12,
+          "bytes_before": 764,
+          "bytes_after": 565,
+          "prefix_preserved": true
+        }
+      ],
+      "witness": {
+        "eve_guard": {
+          "exit": 1,
+          "verdict": "FAIL",
+          "errors": [
+            "H4"
+          ],
+          "warnings": [],
+          "summary": "FAIL H4",
+          "raw_sha256": "6f86f18e4c97f52b6795e0deb2f96de0166991b4fef498e9eeaefa24c33e2c84"
+        },
+        "skill_guard": {
+          "exit": 0,
+          "verdict": "PASS",
+          "errors": 0,
+          "warnings": 0,
+          "messages": [],
+          "summary": "PASS",
+          "raw_sha256": "a9551df84e683abf2af87bc5ef351e20ba6307166649f34f339a4d77fe99ada2"
+        }
+      }
+    },
+    "W5": {
+      "vhash": "d1522ad01369",
+      "dir": "variants/d1522ad01369/greeting-agent",
+      "tree_sha256": "dc8ceef5813f83abd86a2ee486dcca5b547a4270477d705c03f1863754a8006e",
+      "files": {
+        "agent/agent.ts": "cf4cbcc62fb102e9fb626743cd5a4180b6413634618556349dbd7ae3000ab88d",
+        "agent/instructions.md": "4bd713f1b770dcb9287dad6a9b16aef143db5a358d4949be4c1642c81ed7af42",
+        "agent/skills/tone-guide/SKILL.md": "622b03a3e67b31d70f79900bf92fbd86e8e15f500c21d53e460434efecaec44b",
+        "agent/tools/get_occasion.ts": "705f601f769dc5c808f7ffe16dfbcda81cad40829a2621439424d7e56919dd61",
+        "agent/tools/render_card.ts": "374580610ed6255e71bbd6bfa0ee3dba346e2be1602d44815458e1d2396a0bde"
+      },
+      "delta": [
+        {
+          "path": "agent/skills/tone-guide/SKILL.md",
+          "change": "truncated",
+          "lines_before": 34,
+          "lines_after": 23,
+          "bytes_before": 1154,
+          "bytes_after": 828,
+          "prefix_preserved": true
+        }
+      ],
+      "witness": {
+        "eve_guard": {
+          "exit": 0,
+          "verdict": "PASS",
+          "errors": [],
+          "warnings": [],
+          "summary": "PASS",
+          "raw_sha256": "e2ebb24f5d1e8f942c7e2acf79e5befdeaf428db5540254192735685d4d8e9e0"
+        },
+        "skill_guard": {
+          "exit": 0,
+          "verdict": "PASS",
+          "errors": 0,
+          "warnings": 0,
+          "messages": [],
+          "summary": "PASS",
+          "raw_sha256": "8cb30556a7a7b21979ddc5961c31f69873a093aa291cf5bd65a9091025aa37b2"
+        }
+      }
+    }
+  }
+}

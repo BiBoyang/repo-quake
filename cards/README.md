@@ -14,12 +14,15 @@ here validates, is listed below and matches that copy.
 | [phase5-appendix-f4f5.json](phase5-appendix-f4f5.json) | `phase5-appendix-f4f5-recheck-v1` | 60 | [runs/phase5-appendix-f4f5-2026-11-16](../runs/phase5-appendix-f4f5-2026-11-16/) | [phase 5](../docs/phase5-report.md) |
 | [phase5-dsh.json](phase5-dsh.json) | `phase5-dsh-headless-recheck-v1` | 72 | [runs/phase5-dsh-2026-11-16](../runs/phase5-dsh-2026-11-16/) | [phase 5](../docs/phase5-report.md) |
 | [phase6-metacodes-stall.json](phase6-metacodes-stall.json) | `phase6-stall-metacodes-v1` | 63 | [runs/phase6-metacodes-stall-2026-11-21](../runs/phase6-metacodes-stall-2026-11-21/) | [phase 6](../docs/phase6-report.md) |
+| [factorial-agy-v2.json](factorial-agy-v2.json) | `factorial-agy-v2` | 84 | [runs/factorial-agy-v2-2026-12-29](../runs/factorial-agy-v2-2026-12-29/) | [factorial](../docs/factorial-report.md) |
+| [factorial-greeting-v5.json](factorial-greeting-v5.json) | `factorial-greeting-v5` | 168 | [runs/factorial-kimi-v5-2026-12-29](../runs/factorial-kimi-v5-2026-12-29/) | [factorial](../docs/factorial-report.md) |
 
 Cards that are not in this directory:
 
 - Templates for a new card are in `examples/`: `experiment-card.json`, plus the
   paired, memory, metamorphic and quality–cost variants.
-- The factorial kit (prepared on 2026-10-30, never run) embeds its card in
+- The factorial kit also embeds its active preregistered card and full card
+  lineage (`v1`–`v5`, `agy-v1`, `agy-v2`) in
   [witness/factorial/prereg/EXPERIMENT-CARD.md](../witness/factorial/prereg/EXPERIMENT-CARD.md).
 - Phases 0–3 ran before cards existed.
 

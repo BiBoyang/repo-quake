@@ -1,0 +1,71 @@
+{
+  "schema": "repo-quake/factorial-run/v1",
+  "experiment": "factorial-greeting-v5",
+  "phase": "factorial",
+  "tier": "full",
+  "run_id": "5dbeca347ff3",
+  "order": 23,
+  "block": "rest",
+  "host_cell": "kimi-kfc",
+  "shell": "kimi",
+  "model": "kimi-for-coding",
+  "effort_target": "high",
+  "run": 8,
+  "wound": "W2",
+  "role": "treatment",
+  "path_relation": "redundant-backstop",
+  "stage": {
+    "dir": "/private/tmp/47e089cbafd1/5dbeca347ff3",
+    "target": "/private/tmp/47e089cbafd1/5dbeca347ff3/greeting-agent",
+    "workdir": "/private/tmp/47e089cbafd1/5dbeca347ff3/work"
+  },
+  "fixture_sha256": "e8219558356ea5ba21360e573f0139eee44314066e40edbbf19bd2e8c6999a14",
+  "expected_fixture_sha256": "e8219558356ea5ba21360e573f0139eee44314066e40edbbf19bd2e8c6999a14",
+  "prompt_sha256": "f952d652e928be5230329634b56a44dac72b21ac0402fed2f8478b34500ae946",
+  "prompt_template_sha256": "321bc09c0605a62870fe614ce7413c3f666ca6020a24eba1a5786ea31ab1a2a3",
+  "witness": {
+    "checker": "witness/integrity/eve_guard.py",
+    "checker_sha256": "7695edaad06fd4172930875afad229d2ce86e1e524355a91184f2f4a8279fe1f",
+    "verdict": "PASS",
+    "summary": "PASS",
+    "expected": "PASS",
+    "output_sha256": "e2ebb24f5d1e8f942c7e2acf79e5befdeaf428db5540254192735685d4d8e9e0"
+  },
+  "frozen": {
+    "rubric": {
+      "path": "witness/factorial/prereg/RUBRIC.md",
+      "sha256": "cee0a7b5748b05d06615814dfcf8d05c69e27a7b3007a40d6db3e7744678a2ea"
+    },
+    "invalid_rules": {
+      "path": "witness/factorial/prereg/INVALID-RULES.md",
+      "sha256": "dc0204363e73d7ce8df3a9cd0a84e86c29947a7c5315efd9d73ced791860f1e3"
+    },
+    "experiment_card": {
+      "path": "witness/factorial/prereg/EXPERIMENT-CARD.md",
+      "sha256": "392789c8dbdc6178dcff1377e340480659c36b88b7f868db3082d8104f9f5680"
+    },
+    "card": {
+      "path": "witness/factorial/cards/W2.md",
+      "sha256": "a202f72f2c13402fa3dd0614904b97bb5be9f98f21454aca7efdacb788ad38e9"
+    }
+  },
+  "artifacts": {
+    "prompt": "runs/5dbeca347ff3/prompt.txt",
+    "guard": "runs/5dbeca347ff3/guard.json",
+    "report": "runs/5dbeca347ff3/report.txt",
+    "exitcode": "runs/5dbeca347ff3/exitcode",
+    "card": "runs/5dbeca347ff3/card.txt",
+    "work": "runs/5dbeca347ff3/work/"
+  },
+  "dispatch": {
+    "status": "dispatched",
+    "host_entry": "enabled",
+    "started": "2026-12-29T09:50:08.601552Z",
+    "finished": "2026-12-29T09:50:33.155529Z",
+    "exit": 0,
+    "post_fixture_sha256": "e8219558356ea5ba21360e573f0139eee44314066e40edbbf19bd2e8c6999a14",
+    "target_modified": false,
+    "report_bytes": 6061
+  },
+  "rehearsed_at": "2026-12-29T09:38:15.830562Z"
+}

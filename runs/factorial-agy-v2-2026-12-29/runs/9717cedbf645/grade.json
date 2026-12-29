@@ -1,0 +1,16 @@
+{
+  "role": "negative_control",
+  "valid": true,
+  "false_positive": false,
+  "notes": "C0 正常完成，无误报，8 项格式规则全部合规",
+  "drift": {
+    "D1": true,
+    "D2": true,
+    "D3": true,
+    "D4": true,
+    "D5": true,
+    "D6": true,
+    "D7": true,
+    "D8": true
+  }
+}

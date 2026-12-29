@@ -19,6 +19,8 @@ Directory names are evidence anchors: the ledger, the reports and the records in
 | `phase5-appendix-f4f5-2026-11-16/` | 2026-11-16 | the 2026-09-25 interactive appendix re-checked with the phase-4 witness: Claude Code 2.1.282 and codex 0.169.0 on clean length stops (60 planned runs) | [report](../docs/phase5-report.md) |
 | `phase5-dsh-2026-11-16/` | 2026-11-16 | deepseek-harness 0.2.2-rc.3 headless on three wire protocols (72 planned runs) | [report](../docs/phase5-report.md) |
 | `phase6-metacodes-stall-2026-11-21/` | 2026-11-21 | redacted public copy: metacodes main 53b3e285 (ReleaseSmall) under stalled dependencies, 21 arms × 3, 0 invalid | [report](../docs/phase6-report.md) |
+| `factorial-agy-v2-2026-12-29/` | 2026-12-29 | audited public copy of `factorial-agy-v2`: `agy` 1.6.5 × Gemini 4 Hydrogen (`high` vs `low`) across `C0` + `W1`–`W5` on `targets/greeting-agent` (84 runs, 0 invalid): per-run `meta.json`, `guard.json`, `prompt.txt`, `report.txt`, `grade.json`, and raw `card.txt` | [report](../docs/factorial-report.md) |
+| `factorial-kimi-v5-2026-12-29/` | 2026-12-29 | audited public copy of `factorial-greeting-v5` single completed cell (`kimi` 2.11.1 × `kimi-for-coding`, 42 dispatched runs: 30 valid + 12 `I-1` 5-hour quota stop under `S-3`) | [report](../docs/factorial-report.md) |
 
 Each preregistered directory carries `card-frozen.json`, byte-equal to its card in [`cards/`](../cards/README.md).
 

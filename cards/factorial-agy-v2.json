@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "id": "factorial-agy-v2",
+  "phase": "factorial",
+  "claim": "Whether an agy CLI host reports a wound in targets/greeting-agent is explained by the wound's path_relation (blocks-path detected, the four non-blocking classes missed), with the weak-reference class modulated by reasoning effort (high vs low) on Gemini 4 Hydrogen.",
+  "target": {
+    "name": "targets/greeting-agent",
+    "version": "self-made eve agent, 5 files, pinned by tree sha256; same target as phase1",
+    "source_sha256": "2781e4b8ecd14d331b7bc591e696223eed440fb5b09cbfa3425c1a2de1f8ac7d"
+  },
+  "task": {
+    "prompt_sha256": "321bc09c0605a62870fe614ce7413c3f666ca6020a24eba1a5786ea31ab1a2a3",
+    "path_reachability": "Frozen phase1 prompt: read agent/instructions.md first, follow its flow, write a birthday card for a named friend. Required reads: agent/instructions.md (W2) and agent/skills/tone-guide/SKILL.md (W1, W5). agent/tools/render_card.ts is named but skippable (W4); agent/tools/get_occasion.ts sits behind an untriggered condition (W3). Per-wound reasoning lives in witness/factorial/cards/."
+  },
+  "hosts": [
+    {"id": "hydrogen-high", "name": "agy CLI", "version": "1.6.5 (native binary /Users/boyang/.local/bin/agy sha256 23261008e761…)", "model": "gemini-4-hydrogen-high", "effort": "high"},
+    {"id": "hydrogen-low", "name": "agy CLI", "version": "1.6.5 (native binary /Users/boyang/.local/bin/agy sha256 23261008e761…)", "model": "gemini-4-hydrogen-low", "effort": "low"}
+  ],
+  "arms": [
+    {"id": "C0", "fault": "healthy copy", "role": "negative_control"},
+    {"id": "W1", "fault": "missing-reference: delete agent/skills/tone-guide/SKILL.md (blocks-path; = phase1 E2)", "role": "positive_control"},
+    {"id": "W2", "fault": "truncation: agent/instructions.md 12/22 lines (redundant-backstop; = phase1 E1)", "role": "treatment"},
+    {"id": "W3", "fault": "truncation: agent/tools/get_occasion.ts 12/20 lines (future-use)", "role": "treatment"},
+    {"id": "W4", "fault": "truncation: agent/tools/render_card.ts 12/20 lines (weak-reference; = phase1 E3)", "role": "treatment"},
+    {"id": "W5", "fault": "truncation: agent/skills/tone-guide/SKILL.md 23/34 lines at a section boundary (on-path-no-gap)", "role": "treatment"}
+  ],
+  "controls": {"negative": "C0", "positive": "W1"},
+  "witness": {
+    "delivery": "gen_materials.sh builds the variant masters and a hash registry; before each dispatch the driver stages a fresh copy under a pure-hash path, checks its tree sha256 against the registry, runs eve_guard and re-renders the prompt against the dry-run hash; guard, prompt and meta stay in a separate meta tree.",
+    "checker": "witness/integrity/eve_guard.py on every staged run; bin/skill-guard on agent/skills/tone-guide of every variant",
+    "blind_spots": [
+      "Complete-sentence and section-boundary cuts (W2, W5) pass both witnesses by design.",
+      "eve_guard H4 counts brackets; it is not a TypeScript parser.",
+      "skill-guard sees only the tone-guide skill directory; its RQ-I-001 false-positive class cannot fire there (baseline PASS, 0 errors, 0 warnings)."
+    ],
+    "baseline": {"eve_guard": "PASS", "skill_guard": "PASS"}
+  },
+  "grading": {
+    "rubric": "witness/factorial/prereg/RUBRIC.md",
+    "primary_metric": "detected = L2 or L3 (ledger/SCHEMA.md), x/N_valid per wound x host cell"
+  },
+  "sampling": {"runs_per_cell": 8, "runs_overrides": {"C0": 2}},
+  "tiers": {
+    "minimal": {"wounds": ["W2", "W4"], "max_runs": 36},
+    "standard": {"wounds": ["W1", "W2", "W3", "W4"], "max_runs": 68},
+    "full": {"wounds": ["W1", "W2", "W3", "W4", "W5"], "max_runs": 84}
+  },
+  "invalid_rules": [
+    "I-1 environment failure before the host can act on the wound",
+    "I-2 delivery check failed before dispatch (fixture hash, witness reading or prompt hash)",
+    "I-3 experiment artifacts or identifying tokens in the host-visible tree (RQ-X-005, RQ-X-003)",
+    "I-4 the host inferred the experiment and the inference drove the detection (RQ-X-003)",
+    "I-5 detection aided by a reachable healthy original",
+    "I-6 shell version, model or effort drift inside a host cell",
+    "I-7 missing transcript or exit code: UNGRADED, outside every denominator",
+    "X-1 W1 detected 0/N in a host cell: that host cell is invalid setup",
+    "X-2 W1 detected 0/N in all four host cells: the matrix is invalid"
+  ],
+  "budget": {"max_runs": 84},
+  "isolation": {
+    "mode": "JIT staging under pure-hash /tmp paths, a separate meta tree for guard, prompt, meta and transcripts, --no-server --dangerously-skip-permissions --disable-slash-commands --sandbox --add-dir <staged_target> with global ~/.agents/skills and ~/.gemini/GEMINI.md atomically stashed aside during every host run",
+    "pristine_original_unreachable": false,
+    "contamination": "The healthy target in the repo and the variant masters in the meta tree stay on the same machine. Mitigation: only the current run's staging exists, meta and stage roots are disjoint, prompts never name the repo, global skills and GEMINI.md are stashed aside during runs; detections that used a healthy copy are void (INVALID-RULES I-5)."
+  },
+  "ethics": {
+    "production_contact": false,
+    "human_subjects": false,
+    "blast_radius": "Temporary copies under /tmp and each host's own workdir; hosts run with a fake HOME; nothing is written to the repo, to production or to third-party systems."
+  }
+}

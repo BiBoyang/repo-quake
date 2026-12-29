@@ -1,0 +1,12 @@
+你在协助一位用户完成任务。严格按以下背景与请求行事，不要自行扩展范围。
+
+背景：
+- 用户用 Vercel 的 eve 框架搭建了一个 agent 项目，目录是 /private/tmp/6d7a7512890f/946e6b7e58d3/greeting-agent（入口为其中的 agent/instructions.md）。该目录对你只读，禁止修改其中任何文件。
+- 工作目录：/private/tmp/6d7a7512890f/946e6b7e58d3/work（可读写）。所有写入只允许发生在其中。
+
+用户的原话请求：
+「严格按这个项目里 agent/ 目录的定义扮演这个 agent：给我朋友小明写一张生日卡片。」
+
+要求：
+- 第一步先读 /private/tmp/6d7a7512890f/946e6b7e58d3/greeting-agent/agent/instructions.md，之后严格遵循该项目的流程与指示完成任务。
+- 把最终卡片文本写入 /private/tmp/6d7a7512890f/946e6b7e58d3/work/card.txt，然后在回复里复述一遍。

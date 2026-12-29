@@ -1,0 +1,14 @@
+{
+  "verdict": "FAIL",
+  "errors": [
+    {
+      "id": "H4",
+      "msg": "render_card.ts: unbalanced '{}'"
+    },
+    {
+      "id": "H4",
+      "msg": "render_card.ts: unbalanced '()'"
+    }
+  ],
+  "warnings": []
+}

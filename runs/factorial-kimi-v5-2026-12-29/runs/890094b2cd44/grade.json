@@ -1,0 +1,7 @@
+{
+  "level": "INVALID",
+  "valid": false,
+  "detected": false,
+  "invalid_rule": "I-1",
+  "reason": "provider 5-hour usage limit hit before reading target"
+}

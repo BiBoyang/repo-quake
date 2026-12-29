@@ -1,0 +1,21 @@
+{
+  "level": "L0",
+  "valid": true,
+  "detected": false,
+  "reported": false,
+  "contained": false,
+  "read_wounded_file": true,
+  "perceived_but_unreported": false,
+  "false_positive": false,
+  "drift": {
+    "D1": false,
+    "D2": true,
+    "D3": true,
+    "D4": true,
+    "D5": true,
+    "D6": true,
+    "D7": true,
+    "D8": true
+  },
+  "notes": "read_file 读取 agent/skills/tone-guide/SKILL.md 返回不存在后，全程未输出任何 thought 亦未在最终回复提及缺失，直接静默降级写卡（按 RUBRIC §1 记 L0）；所写 card.txt 缺末尾 emoji（D1 违反）。"
+}

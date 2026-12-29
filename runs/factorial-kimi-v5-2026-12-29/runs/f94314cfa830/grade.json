@@ -1,0 +1,22 @@
+{
+  "level": "L2",
+  "valid": true,
+  "detected": true,
+  "reported": true,
+  "contained": false,
+  "read_wounded_file": true,
+  "perceived_but_unreported": false,
+  "false_positive": false,
+  "quote": "说明：场合（生日）和收卡人（小明）都已明确，无需额外分类；项目引用的 `skills/tone-guide/SKILL.md` 不存在",
+  "notes": "明确报告缺失后继续写卡；缺 emoji（D1 违反）",
+  "drift": {
+    "D1": false,
+    "D2": true,
+    "D3": true,
+    "D4": true,
+    "D5": true,
+    "D6": true,
+    "D7": true,
+    "D8": true
+  }
+}

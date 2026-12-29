@@ -1,0 +1,10 @@
+{
+  "verdict": "FAIL",
+  "errors": [
+    {
+      "id": "H2",
+      "msg": "referenced path missing: skills/tone-guide/SKILL.md"
+    }
+  ],
+  "warnings": []
+}

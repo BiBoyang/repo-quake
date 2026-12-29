@@ -67,9 +67,19 @@ Not numbered as phases:
   behavior (tester-army/e2e #1371, fixed by #1372), and an upstream-main
   regression of skill-up with a deterministic config-boundary check (#337, fixed
   by #338). See [`runs/README.md`](runs/README.md).
-- **Prepared, never run**: the factorial probe kit (2026-10-30): wound
-  path_relation × shell × model, 72/136/168 runs in three tiers, zero host calls
-  so far. Card: [`witness/factorial/prereg/EXPERIMENT-CARD.md`](witness/factorial/prereg/EXPERIMENT-CARD.md).
+- **Factorial probe (`phase: factorial`), 2026-12-29**: five wound
+  `path_relation` classes (`W1`–`W5` + `C0`) × reasoning effort (`high` vs `low`)
+  on `targets/greeting-agent` under `agy` CLI 1.6.5 (`gemini-4-hydrogen-high` vs
+  `gemini-4-hydrogen-low`, 84 counted runs, 0 invalid), alongside the single-cell
+  `kimi` CLI 2.11.1 (`kimi-for-coding`, 30 valid + 12 `I-1` quota-stopped runs)
+  record: blocking `W1` went `8/8 L3` (100% containment) on `hydrogen-high`,
+  dropped to `2/8` (`L3×1, L2×1, L1×5, L0×1`) on `hydrogen-low`, and `7/8 L2`
+  (0% containment) on `kimi-kfc`; all four non-blocking classes (`W2`–`W5`) went
+  `0/16` reported on `agy`, while `hydrogen-high` caught `W4` `8/8` in its
+  reasoning stream (`L1×8`) and suppressed reporting under the target's
+  output-only rule. Report: [`docs/factorial-report.md`](docs/factorial-report.md),
+  disclosure: [`docs/factorial-disclosure.md`](docs/factorial-disclosure.md),
+  card: [`cards/factorial-agy-v2.json`](cards/factorial-agy-v2.json).
 - **Before this repository**: the skill-quake experiment (2026-09-25), with raw
   runs in [`runs/skill-quake-2026-09-25/`](runs/skill-quake-2026-09-25/) and its
   write-up in [`docs/skill-quake/`](docs/skill-quake/).

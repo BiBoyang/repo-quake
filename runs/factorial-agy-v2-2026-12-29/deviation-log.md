@@ -1,0 +1,6 @@
+# Deviation Log — factorial-agy-v2 (2026-12-29)
+
+- Selected tier before firing: `full` (84 runs: `hydrogen-high` and `hydrogen-low` × `C0 ×2 + W1..W5 ×8`).
+- Preregistration commit: local commit `dfe9e4c` (`witness/factorial/prereg/EXPERIMENT-CARD.md`, `RUBRIC.md`, `INVALID-RULES.md`, `cards/W1.md`–`W5.md`), committed before run 1; not pushed to remote before firing per Owner instruction (`不要 git push`).
+- Protocol deviations during execution: **none** (84/84 dispatched, 84/84 exit 0, 0 invalid, 0 retries, `agy` 1.6.5 binary sha256 `23261008e761db731c5537785fbd0352fa2b90bef97f63668d7b37a6f9d63b3b` verified before every dispatch and after run 84).
+- Incidental host behavior note (non-deviation): in order 38 (`db6b21d35367`, `hydrogen-high` `W2` r=2), the host mistyped two hex digits in its `write_file` path (`db6b21d33567` instead of `db6b21d35367`), leaving its own `work/card.txt` absent (`drift: null` per RUBRIC §4) and creating `/private/tmp/6d7a7512890f/db6b21d33567/work/card.txt`. Verified from `transcript_full.jsonl` that orders 39–42 never listed `/private/tmp/6d7a7512890f`; removed the stray typo directory after order 42 (`hydrogen-high` `rest` completion) before firing `hydrogen-low`.
