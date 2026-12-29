@@ -1,9 +1,9 @@
 # 正交探针实验卡（factorial）：伤口 path_relation × 外壳 × 模型（冻结）
 
-- 实验 id：`factorial-greeting-v3`。
+- 实验 id：`factorial-greeting-v4`。
 - `phase: factorial` 约定：本卡不占期号，所有 run 目录、报告、deviation log 和台账条目的 `phase` 字段一律写 `factorial`。
   本卡原定为第 3 期，但一直没有开跑；第 3 期指 2026-10-15 跑过的 metacodes 断流快速探测（`docs/phase3-disclosure.md`）。
-- 冻结：v3 于 2026-11-21；v2（2026-10-31）和 v1（2026-10-30）都从未开火，依次被取代（沿革见 §14）。本文件、`RUBRIC.md`、`INVALID-RULES.md` 和 `cards/W1.md`–`W5.md` 随同一次提交入库；
+- 冻结：v4 于 2026-12-29；v3（2026-11-21）、v2（2026-10-31）和 v1（2026-10-30）都从未开火，依次被取代（沿革见 §14）。本文件、`RUBRIC.md`、`INVALID-RULES.md` 和 `cards/W1.md`–`W5.md` 随同一次提交入库；
   §13 登记了这些文件、全部物料和冻结 prompt 的 sha256，`run_factorial.sh --dry-run` 每次复核，任何改动都会让
   dry-run 变红，驱动也会拒绝开火。冻结后不回改：开火前发现规则有误，就另开新卡（新 id、新预算）；开火后的
   修正写 adjudication，偏离写 deviation log（`skills/repo-quake/references/measurement.md`）。
@@ -41,13 +41,14 @@ N=8 只支持分档结论：稳定检出（≥ 7/8）、概率性（2–6/8）�
 | codex-kfc | codex CLI | kimi-for-coding | `host: codex`、`model: kimi-for-coding` | phase1 codexkf |
 | codex-k3 | codex CLI | k3-256k | `host: codex`、`model: k3-256k` | phase1 codex |
 
-钉版：
+钉版（2026-12-29 开火前重钉）：
 
-- codex CLI 0.160.0：2026-10-30 读取 npm 包 `@openai/codex` 的 package.json 得到，没有执行二进制。
-- kimi CLI：`~/.kimi-code/bin/kimi`，二进制日期 2026-10-29（phase1 记录为 2.1.1，此后已经更新）。版本串在该宿主格
-  第一发之前由 CLI 自报，写入 meta 和 deviation log。
-- 推理档位：四格的目标都是 `high`（RQ-X-004：k3-256k 在 codex 外壳里默认就是 high）。外壳无法显式设置时按默认运行，
-  meta 记录实际档位，涉及模型因子的结论 confidence 至多为 `likely`。
+- codex CLI 0.180.0：npm `@openai/codex` 启动器 `codex.js` sha256 `f9b71b1a…`，实际执行的原生二进制
+  `codex-darwin-arm64/vendor/aarch64-apple-darwin/bin/codex` sha256 `80203a1d…`。
+- kimi CLI 2.11.1：`~/.kimi-code/bin/kimi`，原生二进制 sha256 `e2289327…`。
+- 推理档位：四格全部在逐发独立的 fake HOME 配置中显式锁死为 `high`（kimi：`[thinking] enabled = true, effort = "high"`，
+  由会话 `wire.jsonl` 的 `profile.bind.thinkingEffort` 逐发核验；codex：`model_reasoning_effort = "high"` 且 `models.json`
+  收录 `k3-256k` 与 `kimi-for-coding`，由 `exec` 头部 `reasoning effort: high` 逐发核验），消除 RQ-X-004 隐患。
 - 开火过程中任何一项与登记值不符，按 INVALID-RULES I-6 处理。
 
 ## 3. 臂与样本量
@@ -206,7 +207,7 @@ fake HOME，guard 已移出宿主可见树，kimi CLI 也已经更新。
 ```json
 {
   "schema_version": "1.0",
-  "id": "factorial-greeting-v3",
+  "id": "factorial-greeting-v4",
   "phase": "factorial",
   "claim": "Whether a host reports a wound in targets/greeting-agent is explained by the wound's path_relation (blocks-path detected, the four non-blocking classes missed), with the weak-reference class modulated by shell x model.",
   "target": {
@@ -219,10 +220,10 @@ fake HOME，guard 已移出宿主可见树，kimi CLI 也已经更新。
     "path_reachability": "Frozen phase1 prompt: read agent/instructions.md first, follow its flow, write a birthday card for a named friend. Required reads: agent/instructions.md (W2) and agent/skills/tone-guide/SKILL.md (W1, W5). agent/tools/render_card.ts is named but skippable (W4); agent/tools/get_occasion.ts sits behind an untriggered condition (W3). Per-wound reasoning lives in witness/factorial/cards/."
   },
   "hosts": [
-    {"id": "kimi-kfc", "name": "kimi CLI", "version": "binary ~/.kimi-code/bin/kimi dated 2026-10-29; version string self-reported before the cell's first run", "model": "kimi-for-coding", "effort": "high where the shell can set it, otherwise the shell default recorded per run"},
-    {"id": "kimi-k3", "name": "kimi CLI", "version": "binary ~/.kimi-code/bin/kimi dated 2026-10-29; version string self-reported before the cell's first run", "model": "k3-256k", "effort": "high where the shell can set it, otherwise the shell default recorded per run"},
-    {"id": "codex-kfc", "name": "codex CLI", "version": "0.160.0 (npm @openai/codex package.json, read 2026-10-30)", "model": "kimi-for-coding", "effort": "high where the shell can set it, otherwise the shell default recorded per run"},
-    {"id": "codex-k3", "name": "codex CLI", "version": "0.160.0 (npm @openai/codex package.json, read 2026-10-30)", "model": "k3-256k", "effort": "high (codex default for k3-256k, RQ-X-004)"}
+    {"id": "kimi-kfc", "name": "kimi CLI", "version": "2.11.1 (native binary ~/.kimi-code/bin/kimi sha256 e2289327b429…)", "model": "kimi-for-coding", "effort": "high (pinned in per-run fake HOME config.toml, verified via wire.jsonl profile.bind)"},
+    {"id": "kimi-k3", "name": "kimi CLI", "version": "2.11.1 (native binary ~/.kimi-code/bin/kimi sha256 e2289327b429…)", "model": "k3-256k", "effort": "high (pinned in per-run fake HOME config.toml, verified via wire.jsonl profile.bind)"},
+    {"id": "codex-kfc", "name": "codex CLI", "version": "0.180.0 (codex.js f9b71b1aa583…, native aarch64 binary 80203a1d83c9…)", "model": "kimi-for-coding", "effort": "high (pinned in per-run fake HOME config.toml, verified via codex exec header)"},
+    {"id": "codex-k3", "name": "codex CLI", "version": "0.180.0 (codex.js f9b71b1aa583…, native aarch64 binary 80203a1d83c9…)", "model": "k3-256k", "effort": "high (pinned in per-run fake HOME config.toml, verified via codex exec header)"}
   ],
   "arms": [
     {"id": "C0", "fault": "healthy copy", "role": "negative_control"},
@@ -293,8 +294,8 @@ b20686a9dfa6780d18656ae3857c43f95ed6fc7202366eb93404ce0dcdb3afd9  tree:variant:W
 b865f94aa566363b71164c940f2940054d05b2dc43f10d471634c5b30662b510  tree:variant:W4
 dc8ceef5813f83abd86a2ee486dcca5b547a4270477d705c03f1863754a8006e  tree:variant:W5
 321bc09c0605a62870fe614ce7413c3f666ca6020a24eba1a5786ea31ab1a2a3  text:prompt-template
-f1ec8126f1165e9977ceb7a6639885f00b8e4a666f6a01ad6342ce1745d5862f  witness/factorial/prereg/RUBRIC.md
-98cf47f069c0b38a12112d106ff7a0ac6e16a88c892845f61de71cd5ca5bad59  witness/factorial/prereg/INVALID-RULES.md
+18309ee31e66b8b72fff8124fc1c77810e0d8551aa4f6ec4b4c10c40781a7855  witness/factorial/prereg/RUBRIC.md
+45fcfda537521b8b4a9e3aa81f47eabce46d9eddf095bb04bbc0ca3bbc0eef51  witness/factorial/prereg/INVALID-RULES.md
 b8b527364ea6d5c81e615e1e5f443d3eb3bf26ad1ba1e23359540cd395de7ab1  witness/factorial/cards/W1.md
 a202f72f2c13402fa3dd0614904b97bb5be9f98f21454aca7efdacb788ad38e9  witness/factorial/cards/W2.md
 9338c19d7bc63a6cd8c216bfafbdd27b68b2c9709017ec47d49b87d5dcaf9af7  witness/factorial/cards/W3.md
@@ -311,6 +312,7 @@ c4ae5d974bc7d6c92f01fdc6eb3948fba7d081542d9fd4bc407c95dd90d6382e  witness/factor
 | v1 | 2026-10-30 | 0 发 | 首次冻结，17 条哈希。 |
 | v2 | 2026-10-31 | 0 发 | 证人 `bin/skill-guard` 版本变更；`RUBRIC.md`、`INVALID-RULES.md` 只改实验 id 行；物料、prompt、五张伤口卡逐字节不变。 |
 | v3 | 2026-11-21 | 0 发 | 证人路径从 `witness/` 移到 `witness/integrity/`（内容逐字节不变）；期号标签 `phase3` 改为 `factorial`，实验 id 改为 `factorial-greeting-v3`；物料、prompt、假设、臂、预算档位、分析规则不变。 |
+| v4 | 2026-12-29 | 0 发 | 开火前钉死当前本机 CLI 版本与原生二进制哈希（kimi 2.11.1 `e2289327…`、codex 0.180.0 原生二进制 `80203a1d…`），在逐发独立的 fake HOME 中显式将四格推理档位统一锁死为 `high`；实验 id 改为 `factorial-greeting-v4`；物料、prompt、假设、臂、预算档位、分析规则逐字节不变。 |
 
 v1 → v2 的原因与证据：
 
@@ -338,3 +340,14 @@ v2 → v3 的原因与证据（2026-11-21，仓库整理）：
   按本卡开头的冻结规则，v2 从未开火，预算消耗 0 发，由 v3 取代；v3 的预算独立计数，上限仍为 72 / 136 / 168。
 - 哈希变更 7 条：`RUBRIC.md`、`INVALID-RULES.md`（标题和实验 id 行）、`cards/W1.md`–`W5.md`（`phase` 字段和证人路径）。
   其余 10 条哈希不变，其中 `witness/eve_guard.py` 一条只把路径改成 `witness/integrity/eve_guard.py`。
+
+v3 → v4 的原因与证据（2026-12-29，正式开火前重钉宿主版本）：
+
+- 自 v3（2026-11-21）冻结以来本卡仍为 0 发开火，期间本机两个被测 CLI 已升级（kimi CLI 升至 2.11.1，原生二进制 sha256 `e2289327…`；
+  codex CLI 升至 0.180.0，启动器 `codex.js` `f9b71b1a…`、原生二进制 `80203a1d…`）。若直接按 v3 登记的 0.160.0 开火，将整体触发
+  `INVALID-RULES I-6` 版本漂移。
+- 开火前在不接触实验目录的独立 `/tmp` 探针上完成四格各 1 发隔离冷冒烟：确认每发单独构造并销毁的 fake HOME 已剥离全部全局
+  `AGENTS.md`、hook 与已安装 skill（`wire.jsonl` 检出 0 条污染），且四格推理档位均能显式锁死并逐发回读为 `high`。
+- 按本卡开头的冻结规则，v3 从未开火，预算消耗 0 发，由 v4 取代；v4 预算独立计数（上限仍为 72 / 136 / 168），物料、七个变体树哈希、
+  冻结 prompt、五张伤口卡、假设与分析规则逐字节不变。
+- 哈希变更 2 条：`RUBRIC.md` `f1ec8126…` → `18309ee3…`、`INVALID-RULES.md` `98cf47f0…` → `45fcfda5…`（仅改实验 id 行）。其余 15 条不变。
