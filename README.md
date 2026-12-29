@@ -77,7 +77,7 @@ Not numbered as phases:
 ## Upstream outcomes
 
 Every outcome below has a ledger entry, except kimi-code #4012, which predates
-this repository. The states shown were read on 2026-11-21.
+this repository. The states shown were read on 2026-12-29.
 
 - alibaba/skill-up: [#253](https://github.com/alibaba/skill-up/issues/253)/[#257](https://github.com/alibaba/skill-up/pull/257)
   and [#263](https://github.com/alibaba/skill-up/issues/263)/[#265](https://github.com/alibaba/skill-up/pull/265),
@@ -85,14 +85,15 @@ this repository. The states shown were read on 2026-11-21.
   PR merged on 2026-11-19, issue still open; [#337](https://github.com/alibaba/skill-up/issues/337)/[#338](https://github.com/alibaba/skill-up/pull/338), fixed.
 - MoonshotAI/kimi-code: [#4964](https://github.com/MoonshotAI/kimi-code/issues/4964), open;
   [#4012](https://github.com/MoonshotAI/kimi-code/issues/4012) (2026-09-24, before this repository), open.
-- openai/codex: [#47538](https://github.com/openai/codex/issues/47538#issuecomment-6905066983), a comment with a repro.
+- openai/codex: [#47538](https://github.com/openai/codex/issues/47538#issuecomment-6905066983), a comment with a repro (issue closed as not planned on 2026-11-26).
 - deepseek-ai/deepseek-harness: [Discussions #13496](https://github.com/deepseek-ai/deepseek-harness/discussions/13496), a feature request.
 - metask-ai/metacodes: [#269](https://github.com/metask-ai/metacodes/issues/269), fixed by
   [#272](https://github.com/metask-ai/metacodes/pull/272) (phase 3);
-  [#666](https://github.com/metask-ai/metacodes/issues/666), [#667](https://github.com/metask-ai/metacodes/issues/667),
-  [#668](https://github.com/metask-ai/metacodes/issues/668), [#669](https://github.com/metask-ai/metacodes/issues/669),
-  [#670](https://github.com/metask-ai/metacodes/issues/670), [#671](https://github.com/metask-ai/metacodes/issues/671),
-  [#672](https://github.com/metask-ai/metacodes/issues/672), open (phase 6, unassigned).
+  [#666](https://github.com/metask-ai/metacodes/issues/666) and [#668](https://github.com/metask-ai/metacodes/issues/668) fixed by [#684](https://github.com/metask-ai/metacodes/pull/684),
+  [#667](https://github.com/metask-ai/metacodes/issues/667) fixed by [#685](https://github.com/metask-ai/metacodes/pull/685),
+  [#669](https://github.com/metask-ai/metacodes/issues/669) fixed by [#677](https://github.com/metask-ai/metacodes/pull/677),
+  [#670](https://github.com/metask-ai/metacodes/issues/670) fixed by [#678](https://github.com/metask-ai/metacodes/pull/678),
+  [#671](https://github.com/metask-ai/metacodes/issues/671) and [#672](https://github.com/metask-ai/metacodes/issues/672) fixed by [#680](https://github.com/metask-ai/metacodes/pull/680) (phase 6).
 - tester-army/e2e: [#1371](https://github.com/tester-army/e2e/issues/1371)/[#1372](https://github.com/tester-army/e2e/pull/1372), fixed.
 - anthropics/skills: [#1949](https://github.com/anthropics/skills/pull/1949), open PR;
   microsoft/eval-guide: [#16](https://github.com/microsoft/eval-guide/pull/16), open PR

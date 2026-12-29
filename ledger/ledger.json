@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated": "2026-11-21",
+  "updated": "2026-12-29",
   "entries": [
     {
       "id": "RQ-F-001",
@@ -1171,7 +1171,7 @@
           "tmux 不是真终端，codex 同屏时长在真终端里没测",
           "沙箱下被测离线",
           "冻结前试跑 17 次（未计入）参考了结论",
-          "codex 的重发期间同屏已补在 openai/codex#47538（11-16 评论）；Claude Code 部分未报上游"
+          "codex 的重发期间同屏已补在 openai/codex#47538（11-16 评论）；#47538 于 2026-11-26 以 not planned 关闭（维护者回复针对原帖的词级交错并指向 #60938，未回应评论中的重发同屏）；Claude Code 部分未报上游"
         ]
       },
       "observation": {
@@ -1191,7 +1191,7 @@
         {
           "kind": "issue",
           "url": "https://github.com/openai/codex/issues/47538#issuecomment-6905066983",
-          "status": "open"
+          "status": "closed-stale"
         }
       ]
     },
@@ -1327,7 +1327,8 @@
           "每格 3 次，另有最小复现各 1 次",
           "tmux 不是真终端",
           "只测了 0.169.0；main 上 on_stream_error 未变（源码只读核对）",
-          "Claude Code 的每次都断没有用新装置测"
+          "Claude Code 的每次都断没有用新装置测",
+          "#47538 于 2026-11-26 以 not planned 关闭（维护者回复针对原帖的词级交错并指向 #60938，未回应本条评论的重试拼接）"
         ]
       },
       "observation": {
@@ -1347,7 +1348,7 @@
         {
           "kind": "issue",
           "url": "https://github.com/openai/codex/issues/47538#issuecomment-6905066983",
-          "status": "open"
+          "status": "closed-stale"
         }
       ],
       "lesson": "客户端知道这次尝试作废了，屏幕却没被告知：重试的边界没落到显示层，作废的半截就一份份叠在画面上"
@@ -1852,7 +1853,7 @@
       "phase": "phase6",
       "class": "target-finding",
       "title": "metacodes（main 53b3e285）启动时缓存未命中就在 App.init 里同步等 /v1/models，自己没有时限：对方拖 5 s，输入框就在 5.05 s 出现（3/3）；对方不回，35 s 内都不出输入框（3/3）；有 24 h 缓存时不等（3/3，0.04 s）",
-      "status": "reported",
+      "status": "fixed",
       "target": {
         "repo": "metask-ai/metacodes",
         "artifact": "App.init 的 loadModelCatalog（src/app.zig:1149-1155、2494-2532）与没有任何时限的 GET（getModelsPage，src/client.zig:1606-1650）",
@@ -1889,7 +1890,8 @@
         "caveats": [
           "每格 3 次",
           "伪终端只回答 DA1",
-          "Metask 设备会话每次启动同步拉目录（src/app.zig:1084-1125）只读了代码"
+          "Metask 设备会话每次启动同步拉目录（src/app.zig:1084-1125）只读了代码",
+          "#666 随 #684（2026-11-22 合入）关闭，本仓库没有复验修复"
         ]
       },
       "observation": {
@@ -1908,7 +1910,12 @@
         {
           "kind": "issue",
           "url": "https://github.com/metask-ai/metacodes/issues/666",
-          "status": "open"
+          "status": "closed-fixed"
+        },
+        {
+          "kind": "pr",
+          "url": "https://github.com/metask-ai/metacodes/pull/684",
+          "status": "merged"
         }
       ]
     },
@@ -1918,7 +1925,7 @@
       "phase": "phase6",
       "class": "target-finding",
       "title": "metacodes 启动时同步等本机 TinyKG：服务只收不答时，输入框等满传输层的 35 s 时限才出现（3/3，35.05 s），等的时候屏上什么都没有，之后横幅才写 KG unavailable",
-      "status": "reported",
+      "status": "fixed",
       "target": {
         "repo": "metask-ai/metacodes",
         "artifact": "App.init 里同步运行的 initKg（src/app.zig:1179、4692-4740，注释自记“P2 待办：移到后台线程”）与 KG Web 传输的 35 s 默认时限（src/kg/transport.zig:22）",
@@ -1946,7 +1953,8 @@
         "confidence": "confirmed",
         "caveats": [
           "每格 3 次",
-          "生成期 KG 召回不看 Esc（src/kg/client.zig:3074）只读了代码"
+          "生成期 KG 召回不看 Esc（src/kg/client.zig:3074）只读了代码",
+          "#667 随 #685（2026-11-22 合入）关闭，本仓库没有复验修复"
         ]
       },
       "observation": {
@@ -1966,7 +1974,12 @@
         {
           "kind": "issue",
           "url": "https://github.com/metask-ai/metacodes/issues/667",
-          "status": "open"
+          "status": "closed-fixed"
+        },
+        {
+          "kind": "pr",
+          "url": "https://github.com/metask-ai/metacodes/pull/685",
+          "status": "merged"
         }
       ]
     },
@@ -1976,7 +1989,7 @@
       "phase": "phase6",
       "class": "target-finding",
       "title": "metacodes 在 Metask key 线路上第一次打出 /model 时，在读键盘的那条线程上同步拉账号 key 列表：对方拖 5 s，打的字晚 4.59 s 才显示（3/3）；对方不回，Ctrl+C 无效，SIGTERM 后要 45.01 s 才被看门狗结束（3/3）",
-      "status": "reported",
+      "status": "fixed",
       "target": {
         "repo": "metask-ai/metacodes",
         "artifact": "输入框重画（src/repl/loop.zig:1943-1951）→ ensureApiKeyCatalog（src/app.zig:2435-2462）→ 没有时限的 GET（src/api/api_keys.zig:187-217）；SIGTERM/SIGHUP 只置标志并 alarm(45)（src/app.zig:5936、5944-5955）",
@@ -2014,7 +2027,8 @@
           "每格 3 次",
           "触发条件：Metask key 线路、探测开着、有账号凭据或 METACODE_API_KEYS_URL；每个会话只发生一次",
           "/models 选 key 时的同步重新探测只读了代码",
-          "修法要动 TUI 显示，样式由负责人定"
+          "修法要动 TUI 显示，样式由负责人定",
+          "#668 随 #684（2026-11-22 合入）关闭，本仓库没有复验修复"
         ]
       },
       "observation": {
@@ -2033,7 +2047,12 @@
         {
           "kind": "issue",
           "url": "https://github.com/metask-ai/metacodes/issues/668",
-          "status": "open"
+          "status": "closed-fixed"
+        },
+        {
+          "kind": "pr",
+          "url": "https://github.com/metask-ai/metacodes/pull/684",
+          "status": "merged"
         }
       ]
     },
@@ -2043,7 +2062,7 @@
       "phase": "phase6",
       "class": "target-finding",
       "title": "metacodes 的 HTTP MCP 有两个请求不受任何时限管：退出时结束会话的 DELETE 不回，/exit 后 35 s 都没退出（3/3）；HTTPS 的 TLS 握手卡住时，配的 5 s 启动超时不起作用，第一条消息 15 s 都没发出、/exit 后 35 s 都没退出（3/3）",
-      "status": "reported",
+      "status": "fixed",
       "target": {
         "repo": "metask-ai/metacodes",
         "artifact": "HttpTransport.close 的 deleteSession（src/mcp/transport_http.zig:191-196、421-434，没登记中断和时限）；openMethod 在 client.request 里完成 DNS/TCP/TLS 之后才 registerMonitored（同文件 560-575）",
@@ -2081,7 +2100,8 @@
           "每格 3 次",
           "“没有时限”来自源码，矩阵证明的是“35 s 内没有恢复”",
           "默认导入 Claude Code、Codex 的 MCP 配置，别家配置里的服务器也会触发",
-          "SIGHUP 后 45 s 由看门狗结束（试跑与冒烟）"
+          "SIGHUP 后 45 s 由看门狗结束（试跑与冒烟）",
+          "#671 随 #680（2026-11-22 合入）关闭，本仓库没有复验修复"
         ]
       },
       "observation": {
@@ -2100,7 +2120,12 @@
         {
           "kind": "issue",
           "url": "https://github.com/metask-ai/metacodes/issues/671",
-          "status": "open"
+          "status": "closed-fixed"
+        },
+        {
+          "kind": "pr",
+          "url": "https://github.com/metask-ai/metacodes/pull/680",
+          "status": "merged"
         }
       ]
     },
@@ -2110,7 +2135,7 @@
       "phase": "phase6",
       "class": "target-finding",
       "title": "metacodes 的 Edit/Write 写前、写后各等一次语言服务器诊断：服务器从不发诊断时，每次 Edit 用 14.89–14.94 s（3/3）；真 gopls 只有第一次 Edit 多 0.57–0.80 s（3/3）；不开 LSP 时 0.005–0.009 s（3/3）",
-      "status": "reported",
+      "status": "fixed",
       "target": {
         "repo": "metask-ai/metacodes",
         "artifact": "lsp/service.zig 的 BASELINE_WAIT_MS 8000、DIAGNOSTICS_WAIT_MS 6000（34-35 行）与 Edit 的调用点（src/tools/edit.zig:367、390、450）",
@@ -2139,7 +2164,8 @@
         "caveats": [
           "每格 3 次",
           "只测了 gopls 一种真实服务器",
-          "Write 的同一路径（src/tools/write.zig:127、196）只读了代码"
+          "Write 的同一路径（src/tools/write.zig:127、196）只读了代码",
+          "#669 随 #677（2026-11-22 合入）关闭，本仓库没有复验修复"
         ]
       },
       "observation": {
@@ -2159,7 +2185,12 @@
         {
           "kind": "issue",
           "url": "https://github.com/metask-ai/metacodes/issues/669",
-          "status": "open"
+          "status": "closed-fixed"
+        },
+        {
+          "kind": "pr",
+          "url": "https://github.com/metask-ai/metacodes/pull/677",
+          "status": "merged"
         }
       ]
     },
@@ -2169,7 +2200,7 @@
       "phase": "phase6",
       "class": "target-finding",
       "title": "metacodes 每个前台 Bash 至少 0.106–0.128 s（等结束的循环先睡 100 ms）；会写文件的命令前后各扫一遍工作区：1 个文件的仓库里比 echo 多 0.06–0.08 s，2 万个文件、git 索引过期的仓库里多 0.93–1.08 s（各 3/3）",
-      "status": "reported",
+      "status": "fixed",
       "target": {
         "repo": "metask-ai/metacodes",
         "artifact": "Bash 前台等待的 sleepMs(100)（src/tools/bash.zig:910-916）；文件变化观察的快照（src/core/command_file_changes.zig:52-58、771 起，git --no-optional-locks status）",
@@ -2188,7 +2219,8 @@
         "caveats": [
           "每格 3 次",
           "2 万文件那组的大小受夹具索引过期影响（RQ-X-016）",
-          "没有测 10 万文件的上限"
+          "没有测 10 万文件的上限",
+          "#670 随 #678（2026-11-22 合入）关闭，本仓库没有复验修复"
         ]
       },
       "evidence": [
@@ -2202,7 +2234,12 @@
         {
           "kind": "issue",
           "url": "https://github.com/metask-ai/metacodes/issues/670",
-          "status": "open"
+          "status": "closed-fixed"
+        },
+        {
+          "kind": "pr",
+          "url": "https://github.com/metask-ai/metacodes/pull/678",
+          "status": "merged"
         }
       ]
     },
@@ -2212,7 +2249,7 @@
       "phase": "phase6",
       "class": "target-finding",
       "title": "metacodes 开了 OTLP 导出、收集端只收不答时，/exit 等满导出超时（配 2 s，退出 2.01–2.02 s，3/3；默认 10 s，试跑 10.02 s）；导出默认关",
-      "status": "reported",
+      "status": "fixed",
       "target": {
         "repo": "metask-ai/metacodes",
         "artifact": "telemetry.release → Exporter.shutdown 先发完队列再 join（src/telemetry/telemetry.zig:118-128、exporter.zig:128-133），时限是 OTEL_EXPORTER_OTLP_TIMEOUT（config.zig:43，默认 10 s）",
@@ -2241,7 +2278,8 @@
         "caveats": [
           "每格 3 次",
           "导出默认不开，影响面小",
-          "默认 10 s 的数字来自试跑，不是计数矩阵"
+          "默认 10 s 的数字来自试跑，不是计数矩阵",
+          "#672 随 #680（2026-11-22 合入）关闭，本仓库没有复验修复"
         ]
       },
       "observation": {
@@ -2261,7 +2299,12 @@
         {
           "kind": "issue",
           "url": "https://github.com/metask-ai/metacodes/issues/672",
-          "status": "open"
+          "status": "closed-fixed"
+        },
+        {
+          "kind": "pr",
+          "url": "https://github.com/metask-ai/metacodes/pull/680",
+          "status": "merged"
         }
       ]
     },
