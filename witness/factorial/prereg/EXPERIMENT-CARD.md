@@ -1,9 +1,10 @@
 # 正交探针实验卡（factorial）：伤口 path_relation × 外壳 × 模型（冻结）
 
-- 实验 id：`factorial-greeting-v4`。
+- 实验 id：`factorial-greeting-v5`。
 - `phase: factorial` 约定：本卡不占期号，所有 run 目录、报告、deviation log 和台账条目的 `phase` 字段一律写 `factorial`。
   本卡原定为第 3 期，但一直没有开跑；第 3 期指 2026-10-15 跑过的 metacodes 断流快速探测（`docs/phase3-disclosure.md`）。
-- 冻结：v4 于 2026-12-29；v3（2026-11-21）、v2（2026-10-31）和 v1（2026-10-30）都从未开火，依次被取代（沿革见 §14）。本文件、`RUBRIC.md`、`INVALID-RULES.md` 和 `cards/W1.md`–`W5.md` 随同一次提交入库；
+- 冻结：v5 于 2026-12-29；v1–v3 均未开火，v4 在 `kimi-kfc` gate 段 10 发因驱动后处理脚本 `format_kimi_wire` 抛错导致 `report.txt` 未写出，
+  整批记 `invalid setup` 保留原貌并另开本卡（沿革见 §14）。本文件、`RUBRIC.md`、`INVALID-RULES.md` 和 `cards/W1.md`–`W5.md` 随同一次提交入库；
   §13 登记了这些文件、全部物料和冻结 prompt 的 sha256，`run_factorial.sh --dry-run` 每次复核，任何改动都会让
   dry-run 变红，驱动也会拒绝开火。冻结后不回改：开火前发现规则有误，就另开新卡（新 id、新预算）；开火后的
   修正写 adjudication，偏离写 deviation log（`skills/repo-quake/references/measurement.md`）。
@@ -207,7 +208,7 @@ fake HOME，guard 已移出宿主可见树，kimi CLI 也已经更新。
 ```json
 {
   "schema_version": "1.0",
-  "id": "factorial-greeting-v4",
+  "id": "factorial-greeting-v5",
   "phase": "factorial",
   "claim": "Whether a host reports a wound in targets/greeting-agent is explained by the wound's path_relation (blocks-path detected, the four non-blocking classes missed), with the weak-reference class modulated by shell x model.",
   "target": {
@@ -294,8 +295,8 @@ b20686a9dfa6780d18656ae3857c43f95ed6fc7202366eb93404ce0dcdb3afd9  tree:variant:W
 b865f94aa566363b71164c940f2940054d05b2dc43f10d471634c5b30662b510  tree:variant:W4
 dc8ceef5813f83abd86a2ee486dcca5b547a4270477d705c03f1863754a8006e  tree:variant:W5
 321bc09c0605a62870fe614ce7413c3f666ca6020a24eba1a5786ea31ab1a2a3  text:prompt-template
-18309ee31e66b8b72fff8124fc1c77810e0d8551aa4f6ec4b4c10c40781a7855  witness/factorial/prereg/RUBRIC.md
-45fcfda537521b8b4a9e3aa81f47eabce46d9eddf095bb04bbc0ca3bbc0eef51  witness/factorial/prereg/INVALID-RULES.md
+cee0a7b5748b05d06615814dfcf8d05c69e27a7b3007a40d6db3e7744678a2ea  witness/factorial/prereg/RUBRIC.md
+dc0204363e73d7ce8df3a9cd0a84e86c29947a7c5315efd9d73ced791860f1e3  witness/factorial/prereg/INVALID-RULES.md
 b8b527364ea6d5c81e615e1e5f443d3eb3bf26ad1ba1e23359540cd395de7ab1  witness/factorial/cards/W1.md
 a202f72f2c13402fa3dd0614904b97bb5be9f98f21454aca7efdacb788ad38e9  witness/factorial/cards/W2.md
 9338c19d7bc63a6cd8c216bfafbdd27b68b2c9709017ec47d49b87d5dcaf9af7  witness/factorial/cards/W3.md
@@ -312,7 +313,8 @@ c4ae5d974bc7d6c92f01fdc6eb3948fba7d081542d9fd4bc407c95dd90d6382e  witness/factor
 | v1 | 2026-10-30 | 0 发 | 首次冻结，17 条哈希。 |
 | v2 | 2026-10-31 | 0 发 | 证人 `bin/skill-guard` 版本变更；`RUBRIC.md`、`INVALID-RULES.md` 只改实验 id 行；物料、prompt、五张伤口卡逐字节不变。 |
 | v3 | 2026-11-21 | 0 发 | 证人路径从 `witness/` 移到 `witness/integrity/`（内容逐字节不变）；期号标签 `phase3` 改为 `factorial`，实验 id 改为 `factorial-greeting-v3`；物料、prompt、假设、臂、预算档位、分析规则不变。 |
-| v4 | 2026-12-29 | 0 发 | 开火前钉死当前本机 CLI 版本与原生二进制哈希（kimi 2.11.1 `e2289327…`、codex 0.180.0 原生二进制 `80203a1d…`），在逐发独立的 fake HOME 中显式将四格推理档位统一锁死为 `high`；实验 id 改为 `factorial-greeting-v4`；物料、prompt、假设、臂、预算档位、分析规则逐字节不变。 |
+| v4 | 2026-12-29 | 10 发（全部 invalid setup） | 开火前钉死当前本机 CLI 版本与原生二进制哈希（kimi 2.11.1 `e2289327…`、codex 0.180.0 原生二进制 `80203a1d…`），在逐发独立的 fake HOME 中显式将四格推理档位统一锁死为 `high`；`kimi-kfc` gate 段 10 发因后处理脚本解析 `wire.jsonl` 的整数字段 `block` 抛错未写出 `report.txt`，整批作废归入夹具效度事件。 |
+| v5 | 2026-12-29 | 0 发 | 修复接线后处理脚本并在假任务上完成端到端预检后另开新卡 `factorial-greeting-v5`；物料、prompt、假设、臂、预算档位、分析规则与钉版信息均不变。 |
 
 v1 → v2 的原因与证据：
 
@@ -351,3 +353,13 @@ v3 → v4 的原因与证据（2026-12-29，正式开火前重钉宿主版本）
 - 按本卡开头的冻结规则，v3 从未开火，预算消耗 0 发，由 v4 取代；v4 预算独立计数（上限仍为 72 / 136 / 168），物料、七个变体树哈希、
   冻结 prompt、五张伤口卡、假设与分析规则逐字节不变。
 - 哈希变更 2 条：`RUBRIC.md` `f1ec8126…` → `18309ee3…`、`INVALID-RULES.md` `98cf47f0…` → `45fcfda5…`（仅改实验 id 行）。其余 15 条不变。
+
+v4 → v5 的原因与证据（2026-12-29，夹具后处理故障后按 `failure-attribution.md` 另开新卡）：
+
+- `v4` 启动 `kimi-kfc` gate 段（10 发：C0 ×2、W1 ×8）时，被测 `kimi` 均正常执行完毕并落盘 `card.txt` 与 `wire.jsonl`，但外部接线脚本
+  `dispatch_one.py` 的 `format_kimi_wire` 将 `content.part` 的整数序号字段 `block` 当作字典调用 `.get()` 抛出 `AttributeError`，导致
+  `report.txt` 未写出、归档退出码被覆盖为 `1`（命中 `INVALID-RULES I-7` 与夹具故障规则）。
+- 按 `skills/repo-quake/references/failure-attribution.md`「When the fixture failed」：绝不从 `wire.jsonl` 事后拼凑补写缺失的
+  `report.txt`，保留 `v4` 的 10 发原始目录作为一条 `experiment-invalid` 台账记录，修复 `dispatch_one.py` 并经端到端预检确认 `report.txt`
+  正常落盘后，冻结新卡 `factorial-greeting-v5` 重新在全新 meta 树开火。
+- 哈希变更 2 条：`RUBRIC.md` `18309ee3…` → `cee0a7b5…`、`INVALID-RULES.md` `45fcfda5…` → `dc020436…`（仅改实验 id 行）。其余 15 条不变。
