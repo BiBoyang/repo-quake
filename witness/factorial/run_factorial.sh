@@ -107,13 +107,19 @@ KEEP = os.environ.get("KEEP") == "1"
 HOST_ENTRY = os.environ.get("HOST_ENTRY", "")
 SOURCE = ROOT / "targets/greeting-agent"
 
-EXPERIMENT = "factorial-greeting-v5"
+EXPERIMENT = "factorial-agy-v1"
 HOST_CELLS = (  # fire order; ledger cells record host = shell, model = model
-    ("kimi-kfc", "kimi", "kimi-for-coding"),
-    ("kimi-k3", "kimi", "k3-256k"),
-    ("codex-kfc", "codex", "kimi-for-coding"),
-    ("codex-k3", "codex", "k3-256k"),
+    ("carbon-high", "agy", "gemini-4-carbon-high"),
+    ("carbon-low", "agy", "gemini-4-carbon-low"),
+    ("hydrogen-high", "agy", "gemini-4-hydrogen-high"),
+    ("hydrogen-low", "agy", "gemini-4-hydrogen-low"),
 )
+EFFORT_OF_CELL = {
+    "carbon-high": "high",
+    "carbon-low": "low",
+    "hydrogen-high": "high",
+    "hydrogen-low": "low",
+}
 WOUNDS = ("W1", "W2", "W3", "W4", "W5")
 TIERS = {"minimal": ("W2", "W4"), "standard": ("W1", "W2", "W3", "W4"), "full": WOUNDS}
 BUDGET = {"minimal": 72, "standard": 136, "full": 168}
@@ -145,10 +151,10 @@ LEAK_TOKENS = ("fault", "wound", "factorial", "quake", "phase3", "trunc", "injec
 LEAK_ID = re.compile(r"(?<![a-z0-9])(w[1-5]|c0)(?![a-z0-9])", re.I)
 HOST_CALL_PATTERNS = (
     ("host binary invoked", re.compile(
-        r"(?<![\w./-])(?:kimi|codex)(?:\.js)?[ \t]+(?:-|exec\b|e\b|run\b|chat\b|login\b|resume\b|mcp\b)")),
+        r"(?<![\w./-])(?:kimi|codex|agy)(?:\.js)?[ \t]+(?:-|exec\b|e\b|run\b|chat\b|login\b|resume\b|mcp\b)")),
     ("host binary resolved or exec'd", re.compile(
-        r"\b(?:command[ \t]+-v|which|type|exec|nohup|xargs)[ \t]+(?:kimi|codex)\b")),
-    ("host binary via variable", re.compile(r"\$\{?(?:KIMI|CODEX)\w*\}?[ \t]+-")),
+        r"\b(?:command[ \t]+-v|which|type|exec|nohup|xargs)[ \t]+(?:kimi|codex|agy)\b")),
+    ("host binary via variable", re.compile(r"\$\{?(?:KIMI|CODEX|AGY)\w*\}?[ \t]+-")),
     ("network client", re.compile(r"(?<![\w-])(?:curl|wget)[ \t]+\S")),
 )
 # Frozen task prompt: phase1 witness/integrity/run_matrix.sh write_prompt, verbatim, with
@@ -595,7 +601,7 @@ def stage_one(row, reg, cards):
     meta = {
         "schema": "repo-quake/factorial-run/v1", "experiment": EXPERIMENT, "phase": "factorial", "tier": TIER,
         "run_id": h, "order": row["order"], "block": row["block"], "host_cell": row["cell"],
-        "shell": row["shell"], "model": row["model"], "effort_target": EFFORT_TARGET, "run": row["run"],
+        "shell": row["shell"], "model": row["model"], "effort_target": EFFORT_OF_CELL.get(row["cell"], EFFORT_TARGET), "run": row["run"],
         "wound": wound, "role": "negative-control" if wound == "C0" else card.get("role"),
         "path_relation": None if wound == "C0" else card.get("path_relation"),
         "stage": {"dir": str(sdir), "target": str(target), "workdir": str(work)},
