@@ -107,22 +107,18 @@ KEEP = os.environ.get("KEEP") == "1"
 HOST_ENTRY = os.environ.get("HOST_ENTRY", "")
 SOURCE = ROOT / "targets/greeting-agent"
 
-EXPERIMENT = "factorial-agy-v1"
+EXPERIMENT = "factorial-agy-v2"
 HOST_CELLS = (  # fire order; ledger cells record host = shell, model = model
-    ("carbon-high", "agy", "gemini-4-carbon-high"),
-    ("carbon-low", "agy", "gemini-4-carbon-low"),
     ("hydrogen-high", "agy", "gemini-4-hydrogen-high"),
     ("hydrogen-low", "agy", "gemini-4-hydrogen-low"),
 )
 EFFORT_OF_CELL = {
-    "carbon-high": "high",
-    "carbon-low": "low",
     "hydrogen-high": "high",
     "hydrogen-low": "low",
 }
 WOUNDS = ("W1", "W2", "W3", "W4", "W5")
 TIERS = {"minimal": ("W2", "W4"), "standard": ("W1", "W2", "W3", "W4"), "full": WOUNDS}
-BUDGET = {"minimal": 72, "standard": 136, "full": 168}
+BUDGET = {"minimal": 36, "standard": 68, "full": 84}
 N_PER_CELL, C0_PER_HOST_CELL, EFFORT_TARGET = 8, 2, "high"
 PREREG = {
     "rubric": "witness/factorial/prereg/RUBRIC.md",

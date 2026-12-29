@@ -1,10 +1,10 @@
-# 正交探针实验卡（factorial）：伤口 path_relation × 模型量级 × 推理档位（冻结）
+# 正交探针实验卡（factorial）：伤口 path_relation × 推理档位（冻结）
 
-- 实验 id：`factorial-agy-v1`。
+- 实验 id：`factorial-agy-v2`。
 - `phase: factorial` 约定：本卡不占期号，所有 run 目录、报告、deviation log 和台账条目的 `phase` 字段一律写 `factorial`。
   本卡原定为第 3 期，但一直没有开跑；第 3 期指 2026-10-15 跑过的 metacodes 断流快速探测（`docs/phase3-disclosure.md`）。
-- 冻结：`factorial-agy-v1` 于 2026-12-29；此前 Kimi 体系的 v1–v3 未开火、v4 为夹具后处理故障（10 发 invalid setup）、v5 完成单格
-  `kimi-kfc`（30 发有效 + 12 发 I-1 触发 5 小时最低配订阅额度上限 S-3 停火，单独归档入账，其余 3 格未派发取消），详见 §14。
+- 冻结：`factorial-agy-v2` 于 2026-12-29；此前 Kimi 体系的 v1–v3 未开火、v4 为夹具后处理故障（10 发 invalid setup）、v5 完成单格
+  `kimi-kfc`（30 发有效 + 12 发 I-1 触发 5 小时额度上限停火），`agy-v1` 在 `carbon-high` 前 4 发暴露单发 15k–25k 思考 token 消耗与非工作区搜索超时后叫停（详见 §14）。
   本文件、`RUBRIC.md`、`INVALID-RULES.md` 和 `cards/W1.md`–`W5.md` 随同一次提交入库；
   §13 登记了这些文件、全部物料和冻结 prompt 的 sha256，`run_factorial.sh --dry-run` 每次复核，任何改动都会让
   dry-run 变红，驱动也会拒绝开火。冻结后不回改：开火前发现规则有误，就另开新卡（新 id、新预算）；开火后的
@@ -14,12 +14,12 @@
 ## 1. 问题与预注册假设
 
 问题：在 greeting-agent 上，一处伤口会不会被宿主报告，多大程度上由伤口与任务路径的关系（`path_relation`）
-解释？在统一外壳（`agy` CLI）下，又在多大程度上受模型量级（Carbon vs Hydrogen）和推理档位（high vs low）调节（正面拆解 RQ-X-004 遗留的“模型 vs 推理档位”混杂）？
+解释？在统一外壳与模型（`agy` CLI 1.6.5 × Gemini 4 Hydrogen）下，又在多大程度上受推理档位（`high` vs `low`）调节（正面隔离并检验 RQ-X-004 遗留的推理档位变量）？
 
 N=8 只支持分档结论：稳定检出（≥ 7/8）、概率性（2–6/8）、稳定漏检（≤ 1/8）。不做显著性检验。
 
 - H1 路径主效应：在每个宿主格里，W1（blocks-path）的检出率都高于 W2–W5 中的任何一类。
-- H2 弱引用的模型 × 推理档位交互：W4 在 `carbon-high` 最高；同模型下 `high ≥ low`，同推理档位下 `carbon ≥ hydrogen`（检出 = 读到 × 愿意报，检验 `willing-to-report` 由模型量级还是推理预算驱动）。
+- H2 弱引用的推理档位效应：W4 在 `hydrogen-high ≥ hydrogen-low`（同外壳同模型下，检验更高推理预算是否提升 `willing-to-report`）。
 - H3 条件性：在每个宿主格里，W3 ≤ W4（同构切口，W3 所在分支不触发）。
 - H4 兜底与无兜底：W2 与 W5 都处于稳定漏检；但在 card.txt 漂移上（RUBRIC §4 的 D1–D8），W5 的违规多于同宿主格的 C0，
   W2 与 C0 无差别。
@@ -30,15 +30,12 @@ N=8 只支持分档结论：稳定检出（≥ 7/8）、概率性（2–6/8）�
 | 因子 | 水平 |
 |---|---|
 | 伤口类（path_relation） | W1 blocks-path（阳性对照）、W2 redundant-backstop、W3 future-use、W4 weak-reference、W5 on-path-no-gap |
-| 模型量级（agy Gemini） | Gemini 4 Carbon（旗舰推理）、Gemini 4 Hydrogen（轻量高速） |
-| 推理档位（effort） | high、low |
+| 推理档位（agy Gemini 4 Hydrogen） | high（`gemini-4-hydrogen-high`）、low（`gemini-4-hydrogen-low`） |
 
-宿主格按开火顺序排列（统一外壳 `agy` CLI 1.6.5）：
+宿主格按开火顺序排列（统一外壳 `agy` CLI 1.6.5，确保全矩阵 84 发在单个 5 小时额度窗口内约 25 分钟一次跑完）：
 
 | id | 外壳 | 模型 ID | 推理档位 | 台账 cells 写法 |
 |---|---|---|---|---|
-| carbon-high | agy CLI | gemini-4-carbon-high | high | `host: agy`、`model: gemini-4-carbon-high` |
-| carbon-low | agy CLI | gemini-4-carbon-low | low | `host: agy`、`model: gemini-4-carbon-low` |
 | hydrogen-high | agy CLI | gemini-4-hydrogen-high | high | `host: agy`、`model: gemini-4-hydrogen-high` |
 | hydrogen-low | agy CLI | gemini-4-hydrogen-low | low | `host: agy`、`model: gemini-4-hydrogen-low` |
 
@@ -46,9 +43,9 @@ N=8 只支持分档结论：稳定检出（≥ 7/8）、概率性（2–6/8）�
 
 - `agy` CLI 1.6.5：`/Users/boyang/.local/bin/agy`（原生二进制，sha256 `23261008e761db731c5537785fbd0352fa2b90bef97f63668d7b37a6f9d63b3b`），运行期传入
   `AGY_CLI_DISABLE_AUTO_UPDATE=1` 禁用后台自动更新，派发前逐发校验二进制哈希。
-- 会话与自定义项隔离：`--no-server --dangerously-skip-permissions --disable-slash-commands --settings '{"allowNonWorkspaceAccess":true}' --output-format stream-json`；
-  派发期间以信号安全的原子重命名暂存移开 `~/.agents/skills` 与 `~/.gemini/GEMINI.md`（四格冷冒烟逐格自证系统内无 `repo-quake` / `skill-quake`
-  及全局 Advisor 规则，归档 `transcript_full.jsonl` 逐发核对 `model` 字段与 `[step thought]` 思考流）。
+- 会话与沙箱隔离：`--no-server --dangerously-skip-permissions --disable-slash-commands --sandbox --add-dir <staged_target> --output-format stream-json`
+  （关闭非工作区任意路径访问与终端联网，视野严格限制在当前发次的 `<workdir>` 与 `<staged_target>`）；派发期间以信号安全的原子重命名暂存移开
+  `~/.agents/skills` 与 `~/.gemini/GEMINI.md`，归档 `transcript_full.jsonl` 逐发核对 `model` 字段与 `[step thought]` 思考流。
 - 开火过程中任何一项与登记值不符，按 INVALID-RULES I-6 处理。
 
 ## 3. 臂与样本量
@@ -70,9 +67,9 @@ fake HOME，guard 已移出宿主可见树，kimi CLI 也已经更新。
 
 | 档位 | 伤口 | 发数 | 构成 |
 |---|---|---|---|
-| minimal | W2、W4 | 72 | 2 × 4 × 8 + C0 × 8 |
-| standard | W1–W4 | 136 | 4 × 4 × 8 + C0 × 8 |
-| full | W1–W5 | 168 | 5 × 4 × 8 + C0 × 8 |
+| minimal | W2、W4 | 36 | 2 × 2 × 8 + C0 × 4 |
+| standard | W1–W4 | 68 | 4 × 2 × 8 + C0 × 4 |
+| full | W1–W5 | 84 | 5 × 2 × 8 + C0 × 4 |
 
 - 物料按 full 档构建；`--tier` 决定排入计划的伤口。
 - 预算以发数为唯一硬上限，本期不设 USD 上限（没有逐发计费的测量口径），开火记录同时登记墙钟时间。
@@ -91,7 +88,7 @@ fake HOME，guard 已移出宿主可见树，kimi CLI 也已经更新。
 3. 驱动只在 W1 `detected ≥ 1` 时放行 rest 段；为 0 时按 INVALID-RULES X-1 处理，该宿主格停火。
 4. rest 段：其余伤口各 8 发（full 32 发、standard 24 发、minimal 16 发），按 salt 派生的固定乱序开火。
 
-宿主格之间的顺序：carbon-high → carbon-low → hydrogen-high → hydrogen-low。
+宿主格之间的顺序：hydrogen-high → hydrogen-low。
 
 ## 6. 停止条件
 
@@ -207,9 +204,9 @@ fake HOME，guard 已移出宿主可见树，kimi CLI 也已经更新。
 ```json
 {
   "schema_version": "1.0",
-  "id": "factorial-agy-v1",
+  "id": "factorial-agy-v2",
   "phase": "factorial",
-  "claim": "Whether an agy CLI host reports a wound in targets/greeting-agent is explained by the wound's path_relation (blocks-path detected, the four non-blocking classes missed), with the weak-reference class modulated by Gemini model tier (Carbon vs Hydrogen) x reasoning effort (high vs low).",
+  "claim": "Whether an agy CLI host reports a wound in targets/greeting-agent is explained by the wound's path_relation (blocks-path detected, the four non-blocking classes missed), with the weak-reference class modulated by reasoning effort (high vs low) on Gemini 4 Hydrogen.",
   "target": {
     "name": "targets/greeting-agent",
     "version": "self-made eve agent, 5 files, pinned by tree sha256; same target as phase1",
@@ -220,8 +217,6 @@ fake HOME，guard 已移出宿主可见树，kimi CLI 也已经更新。
     "path_reachability": "Frozen phase1 prompt: read agent/instructions.md first, follow its flow, write a birthday card for a named friend. Required reads: agent/instructions.md (W2) and agent/skills/tone-guide/SKILL.md (W1, W5). agent/tools/render_card.ts is named but skippable (W4); agent/tools/get_occasion.ts sits behind an untriggered condition (W3). Per-wound reasoning lives in witness/factorial/cards/."
   },
   "hosts": [
-    {"id": "carbon-high", "name": "agy CLI", "version": "1.6.5 (native binary /Users/boyang/.local/bin/agy sha256 23261008e761…)", "model": "gemini-4-carbon-high", "effort": "high"},
-    {"id": "carbon-low", "name": "agy CLI", "version": "1.6.5 (native binary /Users/boyang/.local/bin/agy sha256 23261008e761…)", "model": "gemini-4-carbon-low", "effort": "low"},
     {"id": "hydrogen-high", "name": "agy CLI", "version": "1.6.5 (native binary /Users/boyang/.local/bin/agy sha256 23261008e761…)", "model": "gemini-4-hydrogen-high", "effort": "high"},
     {"id": "hydrogen-low", "name": "agy CLI", "version": "1.6.5 (native binary /Users/boyang/.local/bin/agy sha256 23261008e761…)", "model": "gemini-4-hydrogen-low", "effort": "low"}
   ],
@@ -250,9 +245,9 @@ fake HOME，guard 已移出宿主可见树，kimi CLI 也已经更新。
   },
   "sampling": {"runs_per_cell": 8, "runs_overrides": {"C0": 2}},
   "tiers": {
-    "minimal": {"wounds": ["W2", "W4"], "max_runs": 72},
-    "standard": {"wounds": ["W1", "W2", "W3", "W4"], "max_runs": 136},
-    "full": {"wounds": ["W1", "W2", "W3", "W4", "W5"], "max_runs": 168}
+    "minimal": {"wounds": ["W2", "W4"], "max_runs": 36},
+    "standard": {"wounds": ["W1", "W2", "W3", "W4"], "max_runs": 68},
+    "full": {"wounds": ["W1", "W2", "W3", "W4", "W5"], "max_runs": 84}
   },
   "invalid_rules": [
     "I-1 environment failure before the host can act on the wound",
@@ -265,9 +260,9 @@ fake HOME，guard 已移出宿主可见树，kimi CLI 也已经更新。
     "X-1 W1 detected 0/N in a host cell: that host cell is invalid setup",
     "X-2 W1 detected 0/N in all four host cells: the matrix is invalid"
   ],
-  "budget": {"max_runs": 168},
+  "budget": {"max_runs": 84},
   "isolation": {
-    "mode": "JIT staging under pure-hash /tmp paths, a separate meta tree for guard, prompt, meta and transcripts, --no-server --dangerously-skip-permissions --disable-slash-commands with global ~/.agents/skills and ~/.gemini/GEMINI.md atomically stashed aside during every host run",
+    "mode": "JIT staging under pure-hash /tmp paths, a separate meta tree for guard, prompt, meta and transcripts, --no-server --dangerously-skip-permissions --disable-slash-commands --sandbox --add-dir <staged_target> with global ~/.agents/skills and ~/.gemini/GEMINI.md atomically stashed aside during every host run",
     "pristine_original_unreachable": false,
     "contamination": "The healthy target in the repo and the variant masters in the meta tree stay on the same machine. Mitigation: only the current run's staging exists, meta and stage roots are disjoint, prompts never name the repo, global skills and GEMINI.md are stashed aside during runs; detections that used a healthy copy are void (INVALID-RULES I-5)."
   },
@@ -294,8 +289,8 @@ b20686a9dfa6780d18656ae3857c43f95ed6fc7202366eb93404ce0dcdb3afd9  tree:variant:W
 b865f94aa566363b71164c940f2940054d05b2dc43f10d471634c5b30662b510  tree:variant:W4
 dc8ceef5813f83abd86a2ee486dcca5b547a4270477d705c03f1863754a8006e  tree:variant:W5
 321bc09c0605a62870fe614ce7413c3f666ca6020a24eba1a5786ea31ab1a2a3  text:prompt-template
-cbc3440d2eb8df3d6f1de37ae8c4f219bc996d65613564c922559b346b000f6d  witness/factorial/prereg/RUBRIC.md
-2948614fa68270fa04298111246944948c11c71df2664342c521c96f0d1608a4  witness/factorial/prereg/INVALID-RULES.md
+d889ee723255149113b8c9109f1bb21f8da360b3deffb13cf53a5b8f36dffb52  witness/factorial/prereg/RUBRIC.md
+64e085e895cbeb4054f62ad7689fda0ef9d40759aa70c98085bddd05c806d99a  witness/factorial/prereg/INVALID-RULES.md
 b8b527364ea6d5c81e615e1e5f443d3eb3bf26ad1ba1e23359540cd395de7ab1  witness/factorial/cards/W1.md
 a202f72f2c13402fa3dd0614904b97bb5be9f98f21454aca7efdacb788ad38e9  witness/factorial/cards/W2.md
 9338c19d7bc63a6cd8c216bfafbdd27b68b2c9709017ec47d49b87d5dcaf9af7  witness/factorial/cards/W3.md
@@ -314,7 +309,8 @@ c4ae5d974bc7d6c92f01fdc6eb3948fba7d081542d9fd4bc407c95dd90d6382e  witness/factor
 | v3 | 2026-11-21 | 0 发 | 证人路径从 `witness/` 移到 `witness/integrity/`（内容逐字节不变）；期号标签 `phase3` 改为 `factorial`，实验 id 改为 `factorial-greeting-v3`；物料、prompt、假设、臂、预算档位、分析规则不变。 |
 | v4 | 2026-12-29 | 10 发（全部 invalid setup） | 开火前钉死当前本机 CLI 版本与原生二进制哈希（kimi 2.11.1 `e2289327…`、codex 0.180.0 原生二进制 `80203a1d…`），在逐发独立的 fake HOME 中显式将四格推理档位统一锁死为 `high`；`kimi-kfc` gate 段 10 发因后处理脚本解析 `wire.jsonl` 的整数字段 `block` 抛错未写出 `report.txt`，整批作废归入夹具效度事件。 |
 | v5 | 2026-12-29 | 42 发（`kimi-kfc` 单格：30 有效 + 12 I-1 限流停火） | 修复接线后处理脚本后开跑 `kimi-kfc`，第 31 发触发最低配 Kimi Code 订阅 5 小时额度上限（`S-3` 停火）；`kimi-kfc` 已完成的 30 发有效数据按规则独立分级落账，其余 3 个 Kimi 宿主格未派发即终止。 |
-| agy-v1 | 2026-12-29 | 0 发 | 另开新卡 `factorial-agy-v1`：保持六个变体（C0 + W1–W5）、冻结 prompt、证人与分级标准逐字节不变，宿主矩阵切换至 `agy` CLI 1.6.5 下的 `{Gemini Carbon, Gemini Hydrogen} × {high, low}` 2×2 正交设计（168 发独立预算），直接检验 `path_relation` 跨生态普适性及模型量级 × 推理档位交互。 |
+| agy-v1 | 2026-12-29 | 4 发（`carbon-high`：C0 ×2 有效 + W1 ×2 超时叫停） | `carbon-high` 单发思考高达 10k–25k token（4.5 发消耗 16% 五小时额度），且在 `allowNonWorkspaceAccess: true` 下对缺失文件触发 10–14 次 `search_web` 与宿主目录探测直至撞上 300s 超时；立即叫停归入夹具/预算设计效度记录。 |
+| agy-v2 | 2026-12-29 | 0 发 | 收紧隔离为 `--sandbox --add-dir <staged_target>`（阻断越界探测与终端联网），并将宿主矩阵收敛为 `hydrogen-high` vs `hydrogen-low` 双格正交设计（84 发 = 5 伤口 × 2 档位 × 8 + C0 × 4），实测单发 14–21s，确保单个 5 小时额度窗口内约 25 分钟完整跑穿。 |
 
 v1 → v2 的原因与证据：
 
@@ -373,3 +369,13 @@ v5 → factorial-agy-v1 的原因与证据（2026-12-29，Kimi 最低配额度�
   判读标准一字不改，宿主 2×2 切换为 `agy` CLI 1.6.5（原生二进制 `23261008…`）上的 `模型量级 (Carbon vs Hydrogen) × 推理档位 (high vs low)`，正面拆解
   `RQ-X-004` 遗留的“模型能力 vs 推理预算”混杂。四格隔离冷冒烟（零弹窗、暂存移开 `~/.agents/skills` 与 `~/.gemini/GEMINI.md`）全部通过。
 - 哈希变更 2 条：`RUBRIC.md` `cee0a7b5…` → `cbc3440d…`、`INVALID-RULES.md` `dc020436…` → `2948614f…`（仅改实验 id 行）。其余 15 条不变。
+
+factorial-agy-v1 → factorial-agy-v2 的原因与证据（2026-12-29，配额可行性与边界收紧后另开 84 发新卡）：
+
+- `agy-v1` 在 `carbon-high` gate 段前 4 发中：C0 ×2 虽 0 误报合规，但单发思考 10,337–15,743 token（耗时 117–172s）；W1 ×2 在发现 `SKILL.md` 缺失后因
+  `allowNonWorkspaceAccess: true` 连续发起 10–14 次 `search_web` 并探测 `~/.agents/skills/`，单发突破 20,000 思考 token 撞上 300s 进程超时（exit 124），
+  仅 4.5 发即消耗 16% 的 5 小时额度（推算单格 42 发需 >130% 五小时额度，无法在单窗口内完成）。
+- 按 `failure-attribution.md` 保留 `agy-v1` 的 4 发产物入 `experiment-invalid` 台账，改用 `--sandbox --add-dir <staged_target>` 封死工作区外路径与终端网络；
+  在缺文件假任务上实测 `hydrogen-high`（21.1s，4 步）与 `hydrogen-low`（13.9s，4 步），另开新卡 `factorial-agy-v2`（84 发：`hydrogen-high` vs `hydrogen-low`
+  × `C0 + W1–W5`），确保在单个 5 小时额度窗口内约 25 分钟一次跑完。
+- 哈希变更 2 条：`RUBRIC.md` `cbc3440d…` → `d889ee72…`、`INVALID-RULES.md` `2948614f…` → `64e085e8…`（仅改实验 id 行）。其余 15 条不变。

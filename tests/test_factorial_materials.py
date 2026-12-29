@@ -21,7 +21,7 @@ DRIVER = FACTORIAL / "run_factorial.sh"
 GENERATOR = FACTORIAL / "gen_materials.sh"
 SALT = "0123456789abcdef0123456789abcdef"
 WOUNDS = ("W1", "W2", "W3", "W4", "W5")
-HOST_CELLS = ("carbon-high", "carbon-low", "hydrogen-high", "hydrogen-low")
+HOST_CELLS = ("hydrogen-high", "hydrogen-low")
 WORKSPACE = (
     "targets/greeting-agent", "witness/integrity/eve_guard.py", "witness/integrity/run_matrix.sh", "witness/factorial",
     "bin/skill-guard", "bin/ledger-check", "ledger/ledger.json",
@@ -104,8 +104,8 @@ class FactorialMaterialsTests(unittest.TestCase):
             with self.subTest(variant=variant):
                 self.assertEqual(write_meta.tree_hash(str(self.meta / item["dir"])), item["tree_sha256"])
         plan = json.loads((self.meta / "runs/plan.json").read_text(encoding="utf-8"))
-        self.assertEqual(len(plan["rows"]), 168)
-        self.assertEqual(len((self.meta / "runs/plan.tsv").read_text(encoding="utf-8").splitlines()), 169)
+        self.assertEqual(len(plan["rows"]), 84)
+        self.assertEqual(len((self.meta / "runs/plan.tsv").read_text(encoding="utf-8").splitlines()), 85)
         for row in plan["rows"]:
             run_dir = self.meta / "runs" / row["run_id"]
             meta = json.loads((run_dir / "meta.json").read_text(encoding="utf-8"))
@@ -136,13 +136,13 @@ class FactorialMaterialsTests(unittest.TestCase):
 
     def test_fire_is_refused_without_side_effects(self):
         roots = self.tmp / "fire"
-        proc = run_driver(DRIVER, roots, "--fire", "--tier", "full", "--cell", "carbon-high", "--block", "gate")
+        proc = run_driver(DRIVER, roots, "--fire", "--tier", "full", "--cell", "hydrogen-high", "--block", "gate")
         self.assertEqual(proc.returncode, 3, proc.stderr)
         self.assertIn("EXPERIMENT-CARD.md", proc.stderr)
         self.assertFalse((roots / "meta").exists() or (roots / "stage").exists())
 
     def test_tiers_plan_the_preregistered_counts(self):
-        for tier, count, wounds in (("minimal", 72, {"C0", "W2", "W4"}), ("standard", 136, {"C0", "W1", "W2", "W3", "W4"})):
+        for tier, count, wounds in (("minimal", 36, {"C0", "W2", "W4"}), ("standard", 68, {"C0", "W1", "W2", "W3", "W4"})):
             with self.subTest(tier=tier):
                 roots = self.tmp / tier
                 proc = run_driver(DRIVER, roots, "--dry-run", "--tier", tier)
@@ -194,9 +194,9 @@ class FactorialMaterialsTests(unittest.TestCase):
         card = json.loads(re.search(r"```json\n(\{.*?\})\n```", texts["EXPERIMENT-CARD.md"], re.S).group(1))
         errors, planned = card_validator.validate(card)
         self.assertEqual(errors, [])
-        self.assertEqual(planned, 168)
+        self.assertEqual(planned, 84)
         self.assertEqual({t: v["max_runs"] for t, v in card["tiers"].items()},
-                         {"minimal": 72, "standard": 136, "full": 168})
+                         {"minimal": 36, "standard": 68, "full": 84})
         self.assertEqual([h["id"] for h in card["hosts"]], list(HOST_CELLS))
         self.assertEqual(card["phase"], "factorial")
 
@@ -260,18 +260,18 @@ class FactorialMaterialsTests(unittest.TestCase):
         enabled.write_text(re.sub(r"(?ms)^dispatch_host\(\) \{.*?^\}", lambda _: fake, text, count=1), encoding="utf-8")
         log = base / "host.log"
         env = {"FAKE_HOST_LOG": str(log)}
-        refused = run_driver(enabled, base, "--fire", "--tier", "standard", "--cell", "carbon-high", "--block", "rest",
+        refused = run_driver(enabled, base, "--fire", "--tier", "standard", "--cell", "hydrogen-high", "--block", "rest",
                              extra_env=env)
         self.assertEqual(refused.returncode, 2, refused.stderr)
         self.assertIn("W1 gate", refused.stderr)
-        fired = run_driver(enabled, base, "--fire", "--tier", "standard", "--cell", "carbon-high", "--block", "gate",
+        fired = run_driver(enabled, base, "--fire", "--tier", "standard", "--cell", "hydrogen-high", "--block", "gate",
                            extra_env=env)
         self.assertEqual(fired.returncode, 0, fired.stdout + fired.stderr)
         meta_root = Path(os.path.realpath(base / "meta"))
         plan = json.loads((meta_root / "runs/plan.json").read_text(encoding="utf-8"))
-        gate = [r for r in plan["rows"] if r["cell"] == "carbon-high" and r["block"] == "gate"]
+        gate = [r for r in plan["rows"] if r["cell"] == "hydrogen-high" and r["block"] == "gate"]
         self.assertEqual(len(gate), 10)
-        self.assertEqual(log.read_text(encoding="utf-8").splitlines(), ["carbon-high"] * 10)
+        self.assertEqual(log.read_text(encoding="utf-8").splitlines(), ["hydrogen-high"] * 10)
         for row in gate:
             run_dir = meta_root / "runs" / row["run_id"]
             meta = json.loads((run_dir / "meta.json").read_text(encoding="utf-8"))
@@ -281,12 +281,12 @@ class FactorialMaterialsTests(unittest.TestCase):
             self.assertTrue((run_dir / "card.txt").is_file())
             self.assertTrue(meta["dispatch"]["target_modified"])
             self.assertFalse(Path(meta["stage"]["dir"]).exists())
-        again = run_driver(enabled, base, "--fire", "--tier", "standard", "--cell", "carbon-high", "--block", "gate",
+        again = run_driver(enabled, base, "--fire", "--tier", "standard", "--cell", "hydrogen-high", "--block", "gate",
                            extra_env=env)
         self.assertEqual(again.returncode, 0, again.stderr)
         self.assertEqual(len(log.read_text(encoding="utf-8").splitlines()), 10, "no run may be dispatched twice")
-        (meta_root / "runs/gate-carbon-high.json").write_text(json.dumps({"wound": "W1", "valid": 8, "detected": 0}))
-        blocked = run_driver(enabled, base, "--fire", "--tier", "standard", "--cell", "carbon-high", "--block", "rest",
+        (meta_root / "runs/gate-hydrogen-high.json").write_text(json.dumps({"wound": "W1", "valid": 8, "detected": 0}))
+        blocked = run_driver(enabled, base, "--fire", "--tier", "standard", "--cell", "hydrogen-high", "--block", "rest",
                              extra_env=env)
         self.assertEqual(blocked.returncode, 2, blocked.stderr)
 
