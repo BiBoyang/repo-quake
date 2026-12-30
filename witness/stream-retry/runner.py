@@ -52,6 +52,15 @@ SANDBOX_PROFILE = (
     "(version 1)(allow default)(deny network-outbound)"
     '(allow network-outbound (remote ip "localhost:*"))'
 )
+
+
+def sandbox_profile() -> str:
+    home = str(Path.home()).replace("\\", "\\\\").replace('"', '\\"')
+    return (
+        SANDBOX_PROFILE
+        + f'(deny file-read* file-write* (subpath "{home}/.metacodes") (subpath "{home}/.metask"))'
+    )
+
 LSREGISTER = "/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister"
 DANGER = re.compile(
     r"(?i)press enter|\[enter\]|migrate now|update now|update available|upgrade now|"
@@ -215,25 +224,33 @@ class Kimi(Tool):
 
 
 class Metacodes(Tool):
-    """metacodes (phase 5): the TUI, and headless `-p` with plain stdout.
+    """metacodes (phases 5 & 7): the TUI, and headless `-p` with plain stdout.
 
     It speaks Anthropic Messages to the mock through `--base-url`. The environment is the
     reference set from the 2026-11 stream-interruption notes: a dummy Metask key, no model
     probe, no TinyKG daemon; Jev's default re-ranking consult is turned off as well (the
     sandbox would refuse it anyway). There is no update check at start-up (`update` is an
-    explicit subcommand). State, sessions and transcripts live under $HOME/.metacodes."""
+    explicit subcommand). State, sessions and transcripts live under $HOME/.metacodes (0.12.x)
+    or $METACODES_HOME / $METASK_HOME/sessions (0.19.x, which resolves default home dirs via
+    getpwuid() on macOS unless METACODES_HOME and METASK_HOME are explicitly pinned)."""
     name = "metacodes"
     ready_re = r"\? for shortcuts|❯"
     banner_re = r"metacodes v\d+\.\d+\.\d+"
     endpoint = "anthropic"
-    session_globs = (".metacodes/projects/*/*/transcript.jsonl",)
+    session_globs = (".metacodes/projects/*/*/transcript.jsonl",
+                     ".metask/sessions/projects/*/*/transcript.jsonl")
     headless_flags: tuple[str, ...] = ()
     # the empty input box reads `Try "fix typecheck errors"` (shell mode: "fix lint errors")
     chrome_re = r'^(?:❯\s*)?Try "fix (?:typecheck|lint) errors"$'
 
+    def seed(self, home, cwd, base_url):
+        for sub in (".metacodes", ".metask", "tmp"):
+            (home / sub).mkdir(parents=True, exist_ok=True)
+
     def env(self, home):
         return {"METASK_API_KEY": "dummy", "METACODES_NO_PROBE": "1", "METACODES_KG_AUTOSTART": "0",
-                "METACODES_JEV_URL": "off"}
+                "METACODES_JEV_URL": "off", "METACODES_HOME": str(home / ".metacodes"),
+                "METASK_HOME": str(home / ".metask"), "TMPDIR": str(home / "tmp")}
 
     def argv(self, base_url, mode, prompt):
         args = [self.binary, "--base-url", f"{base_url}/v1/messages"]
@@ -508,7 +525,7 @@ class Context:
         env.update(tool.env(home))
         argv = ["/usr/bin/env", "-i", *[f"{k}={v}" for k, v in env.items()]]
         if self.args.sandbox:
-            argv += ["/usr/bin/sandbox-exec", "-p", SANDBOX_PROFILE]
+            argv += ["/usr/bin/sandbox-exec", "-p", sandbox_profile()]
         return argv + tool.argv(self.mock.base_url, mode, prompt)
 
     def executed(self, pid: int) -> dict:
@@ -1113,6 +1130,12 @@ def matrix(ctx: Context) -> int:
     for c in conditions:
         grading.split_condition(c)
     prereg = preregistration(ctx, conditions)
+    if a.card:
+        shutil.copyfile(Path(a.card), ctx.out / "card-frozen.json")
+    h_hashes = harness_hashes()
+    with (ctx.out / "frozen-sha256.txt").open("w", encoding="utf-8") as fh:
+        for name, digest in sorted(h_hashes.items()):
+            fh.write(f"{digest}  {name}\n")
     manifest_path = ctx.out / f"manifest-{label}.json"
     before = version_witness.collect(tools_spec(ctx), a.path_env, a.node, extra_files(ctx))
     write_json(ctx.out / f"versions-before-{label}.json", before)
@@ -1121,7 +1144,7 @@ def matrix(ctx: Context) -> int:
     ctx.tmux = Tmux(ctx.out, a.tmux_width, a.tmux_height) if a.mode == "interactive" else None
     started = now_ms()
     manifest = {"label": label, "started_at": iso(started), "argv": sys.argv, "mode": a.mode, "tools": a.tools,
-                "conditions": conditions, "runs": a.runs, "harness_sha256": harness_hashes(),
+                "conditions": conditions, "runs": a.runs, "harness_sha256": h_hashes,
                 "mock": ctx.mock.ready, "tmux": [a.tmux_width, a.tmux_height] if ctx.tmux else None,
                 "sandbox": a.sandbox, "quiet_s": a.quiet_s, "settle_s": a.settle_s, "poll_s": a.poll_s,
                 "slow_poll_s": a.slow_poll_s,

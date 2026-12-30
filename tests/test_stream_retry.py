@@ -1145,5 +1145,31 @@ class FakeTuiEndToEnd(unittest.TestCase):
         self.assertEqual(rows[-1]["exit_code"], 0)
 
 
+class MetacodesIsolationTests(unittest.TestCase):
+    """Phase 7: metacodes 0.19.x resolves default ~/.metacodes and ~/.metask via getpwuid()
+    unless METACODES_HOME and METASK_HOME are pinned and real home dirs are sandbox-denied."""
+
+    def test_metacodes_adapter_pins_homes_and_both_session_globs(self):
+        import runner
+        tool = runner.Metacodes("/bin/echo", None)
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp) / "home"
+            cwd = Path(tmp) / "cwd"
+            cwd.mkdir()
+            tool.seed(home, cwd, "http://127.0.0.1:9999")
+            env = tool.env(home)
+            self.assertEqual(env["METACODES_HOME"], str(home / ".metacodes"))
+            self.assertEqual(env["METASK_HOME"], str(home / ".metask"))
+            self.assertEqual(env["TMPDIR"], str(home / "tmp"))
+            self.assertTrue((home / ".metacodes").is_dir())
+            self.assertTrue((home / ".metask").is_dir())
+            self.assertIn(".metacodes/projects/*/*/transcript.jsonl", tool.session_globs)
+            self.assertIn(".metask/sessions/projects/*/*/transcript.jsonl", tool.session_globs)
+        sb = runner.sandbox_profile()
+        self.assertIn("deny file-read* file-write*", sb)
+        self.assertIn(".metacodes", sb)
+        self.assertIn(".metask", sb)
+
+
 if __name__ == "__main__":
     unittest.main()

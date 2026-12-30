@@ -92,11 +92,26 @@ class Gateway:
 
             def do_POST(self):
                 n = int(self.headers.get("content-length", 0))
-                self.rfile.read(n)
-                outer.events.append((time.monotonic(), "POST", self.path))
+                raw = self.rfile.read(n)
                 if not self.path.startswith("/v1/messages"):
+                    outer.events.append((time.monotonic(), "POST", self.path))
                     self.send_error(404)
                     return
+                try:
+                    body = json.loads(raw.decode("utf-8", "replace")) if raw else {}
+                except json.JSONDecodeError:
+                    body = {}
+                out_cfg = json.dumps(body.get("output_config") or body.get("response_format") or "")
+                if body.get("stream") is False or '"json_schema"' in out_cfg:
+                    outer.events.append((time.monotonic(), "POST_AUX", self.path))
+                    aux = (
+                        b'{"id":"m_aux","type":"message","role":"assistant","model":"x",'
+                        b'"content":[{"type":"text","text":"probe"}],"stop_reason":"end_turn",'
+                        b'"usage":{"input_tokens":1,"output_tokens":1}}'
+                    )
+                    self._send(aux)
+                    return
+                outer.events.append((time.monotonic(), "POST", self.path))
                 idx = min(outer.turn_idx, len(outer.turns) - 1)
                 outer.turn_idx += 1
                 self.send_response(200)

@@ -105,6 +105,47 @@ class ServerTests(unittest.TestCase):
         finally:
             s.stop()
 
+    def test_gateway_separates_auxiliary_nonstreaming_posts_from_scripted_turns(self):
+        g = fakes.Gateway(turns=[fakes.sse_text("turn-1"), fakes.sse_text("turn-2")])
+        try:
+            aux = subprocess.run(
+                ["curl", "-s", "-X", "POST", "-H", "Content-Type: application/json",
+                 "-d", '{"stream":false,"messages":[{"role":"user","content":"title"}]}', g.url],
+                capture_output=True, timeout=10,
+            )
+            self.assertIn(b'"stop_reason":"end_turn"', aux.stdout)
+            self.assertEqual(g.turn_idx, 0)
+            main = subprocess.run(
+                ["curl", "-s", "-X", "POST", "-H", "Content-Type: application/json",
+                 "-d", '{"stream":true,"messages":[{"role":"user","content":"hi"}]}', g.url],
+                capture_output=True, timeout=10,
+            )
+            self.assertIn(b"turn-1", main.stdout)
+            self.assertEqual(g.turn_idx, 1)
+            self.assertEqual([e[1] for e in g.events], ["POST_AUX", "POST"])
+        finally:
+            g.stop()
+
+    def test_sandbox_and_run_env_pin_metacodes_and_metask_homes(self):
+        sb = stall.sandbox_profile()
+        self.assertIn(".metacodes", sb)
+        self.assertIn(".metask", sb)
+        self.assertIn("deny file-read* file-write*", sb)
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            class Args:
+                out = tmp
+                bin = "/bin/echo"
+                rg = None
+                gopls = None
+            ctx = stall.Ctx(Args())
+            run = stall.Run(ctx, "C0-pre", 1)
+            env = run.env()
+            self.assertEqual(env["METACODES_HOME"], str(run.dir / "state"))
+            self.assertEqual(env["METASK_HOME"], str(run.dir / "home" / ".metask"))
+            self.assertEqual(env["TMPDIR"], str(run.dir / "tmp"))
+
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -22,7 +22,7 @@
 
 1. **准备目录。** 每次运行在证据根下建一个新目录 `runs/<组>/run-<序号>-<随机号>/`，里面有新的 `home/`、`state/`、`work/`、`srv/`。
 2. **起假服务器。** 端口用 0，也就是临时端口。服务器都是执行器进程里的线程，所以不存在“端口被别人占了、却误用了别人的服务器”这种情况。
-3. **启动被测程序。** 用 `env -i` 白名单启动，套 `sandbox-exec`，配置文件只放行到 localhost 的出站连接。白名单包括：PATH、TERM、LANG、新的 HOME、`METASK_API_KEY=dummy`、`METACODES_KG_AUTOSTART=0`、`METACODES_JEV_URL=off`、`METACODES_NO_STARTUP_ANIMATION=1`、`RG_BIN`。各组自己的变量另加或去掉。命令行是 `--state-dir <run>/state --permission bypassPermissions --base-url <网关>`。
+3. **启动被测程序。** 用 `env -i` 白名单启动，套 `sandbox-exec`，配置文件只放行到 localhost 的出站连接，并显式禁止读写实验者真实的 `~/.metacodes` 与 `~/.metask`（`0.19.x` 在 macOS 上会经 `getpwuid` 解析默认 home）。白名单包括：PATH、TERM、LANG、新的 HOME、独立的 `TMPDIR`、`METACODES_HOME=<run>/state`、`METASK_HOME=<run>/home/.metask`、`METASK_API_KEY=stall-dummy-key`、`METACODES_KG_AUTOSTART=0`、`METACODES_JEV_URL=off`、`METACODES_NO_STARTUP_ANIMATION=1`、`RG_BIN`。各组自己的变量另加或去掉。命令行是 `--state-dir <run>/state --permission bypassPermissions --base-url <网关>`。
 4. **核对执行的二进制。** 启动后用 `lsof` 轮询被测进程，最多 3 秒，直到它的可执行文件正是钉住的那个二进制。对不上就判 `invalid`。
 5. **按组的脚本操作。** 见下表。所有等待都有上限，不会无限等。
 6. **记录。** 下面这些留在证据根里，不公开：终端原始字节 `raw.bin`、每块的到达时刻 `raw-index.jsonl`、每次按键 `writes.jsonl`、被测程序的调试日志 `subject.log`。假服务器的请求记录和由这些得出的数字，写进 `record.json` 和 `runs.jsonl`。
@@ -43,23 +43,23 @@
 
 | 组 | 卡住的依赖 | 做什么 | 判定 |
 |---|---|---|---|
-| `S-models-5s` | `/v1/models` 5 s 后才回答，没有缓存 | 只看启动 | `startup_waited`：输入框在 5.0–7.0 s 之间出现；否则 `other` |
-| `S-models-stall` | `/v1/models` 永不回答 | 等输入框最多 35 s，然后按一次 Ctrl+C | `startup_blocked`：35 s 内没出现输入框（另记 Ctrl+C 后多久退出） |
+| `S-models-5s` | `/v1/models` 5 s 后才回答，没有缓存 | 只看启动与退出 | `startup_waited`：输入框在 5.0–7.0 s 之间出现；`no_wait`：输入框 < 2.0 s 且正常退出（≤ 1.0 s，请求已挪到后台）；否则 `other` |
+| `S-models-stall` | `/v1/models` 永不回答 | 等输入框最多 35 s；没出现则按一次 Ctrl+C，出现则 `/exit` | `startup_blocked`：35 s 内没出现输入框；`no_wait`：输入框 < 2.0 s 且正常退出（≤ 1.0 s）；否则 `other` |
 | `S-models-warm` | 先用健康网关启动一次，把缓存填上；再让 `/v1/models` 5 s 后才回答，第二次启动 | 只看第二次启动 | `no_wait`：输入框 < 2.0 s，并且网关收到了后台刷新请求 |
-| `S-kg-stall` | 本机记忆服务（TinyKG）：用 `METACODES_KG_URL` 等三个变量指向一个只收不答的端口 | 等输入框最多 45 s | `startup_waited_kg`：输入框在 34.0–40.0 s 之间出现，并且那个端口确实被连过 |
-| `K-keys-0s`（阴性） | 账号 key 列表马上回答（`METACODE_API_KEYS_URL` 指向网关） | 逐字打 `/mode`，0.4 s 后打 `l`，0.3 s 后打 ` zq`；记 `q` 敲下到 `zq` 上屏的时间 | `responsive`：< 0.5 s；否则 `control_failed` |
-| `K-keys-5s` | key 列表 5 s 后才回答 | 同上 | `prompt_frozen`：回显延迟 ≥ 4.0 s |
-| `K-keys-stall` | key 列表永不回答 | 同上；3 s 内没回显的话，连按两下 Ctrl+C，等 5 s；还活着就发 SIGTERM，最多等 60 s | `frozen_until_watchdog`：同时满足四条：没有回显；Ctrl+C 后 5 s 还活着；SIGTERM 后 44–50 s 才结束；结束它的信号是 SIGALRM |
+| `S-kg-stall` | 本机记忆服务（TinyKG）：用 `METACODES_KG_URL` 等三个变量指向一个只收不答的端口 | 等输入框最多 45 s，出现后 `/exit` | `startup_waited_kg`：输入框在 34.0–40.0 s 之间出现；`no_wait`：输入框 < 2.0 s、端口被连过且退出 ≤ 1.0 s；否则 `other` |
+| `K-keys-0s`（阴性） | 账号 key 列表马上回答（`METACODE_API_KEYS_URL` 指向网关） | 逐字打 `/mode`，0.4 s 后打 `l`，0.3 s 后打 ` zq`；记 `q` 敲下到 `zq` 上屏的时间 | `responsive`：< 0.5 s（无论重画路径是否仍拉取 key 列表）；否则 `control_failed` |
+| `K-keys-5s` | key 列表 5 s 后才回答 | 同上 | `prompt_frozen`：发了请求且回显延迟 ≥ 4.0 s；`no_wait`：发了请求但回显 < 0.5 s；`no_redraw_fetch`：输入重画路径不再发起 key 列表请求、回显 < 0.5 s 且退出 ≤ 1.0 s |
+| `K-keys-stall` | key 列表永不回答 | 同上；3 s 内没回显的话，连按两下 Ctrl+C，等 5 s；还活着就发 SIGTERM，最多等 60 s | `frozen_until_watchdog`：发了请求、无回显、Ctrl+C 后 5 s 还活着、SIGTERM 后 44–50 s 由 SIGALRM 结束；`no_wait`：发了请求但回显 < 0.5 s 且正常退出；`no_redraw_fetch`：输入重画路径不再发请求、回显 < 0.5 s 且退出 ≤ 1.0 s |
 | `M-stdio-stall` | 一台永不回答 initialize 的 stdio MCP 服务器，`startupTimeoutMs` 配 5000 | 输入框出现后发一轮；记网关收到 `/v1/messages` 的时刻（从启动算起，MCP 的启动超时也从启动算起） | `first_message_waited_timeout`：请求在启动后 5.0–8.0 s 之间到达，并且输入框 < 2.0 s（另记 spinner 有没有写 `Connecting to MCP servers`） |
 | `M-stdio-stall-esc` | 同上 | 回车 1.5 s 后按 Esc | `interruptible`：Esc 后 ≤ 1.0 s 出现 `Interrupted`，之后 2 s 内网关没收到请求 |
-| `M-http-delete-stall` | 一台 HTTP MCP 服务器，正常握手，只有结束会话的 DELETE 永不回答 | 跑一轮再退出，退出最多等 35 s；没退出的话连按两下 Ctrl+C，再等 5 s | `exit_blocked`：35 s 内没退出，并且服务器收到了 DELETE |
-| `M-https-tls-stall` | 一个 `https://` 地址指向只收不答的端口（TLS 握手卡住），`startupTimeoutMs` 配 5000 | 发一轮，等 15 s；按 Esc；再退出，最多等 35 s | `unbounded`：15 s 内网关没收到请求，并且 35 s 内没退出 |
-| `E-otlp-stall` | 遥测收集端只收不答，`OTEL_EXPORTER_OTLP_TIMEOUT=2000` | 跑一轮，0.2 s 后退出 | `exit_waited_export`：退出在 1.5–4.0 s 之间，并且收集端确实被连过 |
-| `T-edit-silent-lsp` | PATH 最前面放一个从不发诊断的 `gopls` | 临时 git 仓库里有 `go.mod`、`main.go`；脚本化的回答先 Read 一次，再 Edit 一次；记两次模型请求之间的间隔 | `edit_waited_both_limits`：Edit 的间隔在 13.5–17.0 s 之间 |
-| `T-edit-nolsp`（阴性） | 同上，但加 `--no-lsp` | 同上 | `no_wait`：Edit 的间隔 < 0.3 s；否则 `control_failed` |
+| `M-http-delete-stall` | 一台 HTTP MCP 服务器，正常握手，只有结束会话的 DELETE 永不回答 | 跑一轮再退出，退出最多等 35 s；没退出的话连按两下 Ctrl+C，再等 5 s | `exit_blocked`：35 s 内没退出且服务器收到 DELETE；`exit_bounded`：服务器收到 DELETE 且退出在 < 3.0 s 内完成 |
+| `M-https-tls-stall` | 一个 `https://` 地址指向只收不答的端口（TLS 握手卡住），`startupTimeoutMs` 配 5000 | 发一轮，等 15 s；按 Esc；再退出，最多等 35 s | `unbounded`：15 s 内网关没收到请求且 35 s 内没退出；`first_message_waited_timeout`：输入框 < 2.0 s、spinner 写明连接 MCP、请求在 4.5–8.5 s 之间发出且退出 ≤ 1.5 s |
+| `E-otlp-stall` | 遥测收集端只收不答，`OTEL_EXPORTER_OTLP_TIMEOUT=2000` | 跑一轮，0.2 s 后退出 | `exit_waited_export`：收集端被连过且退出在 1.5–4.0 s 之间；`exit_bounded_export`：收集端被连过且退出 < 1.5 s；`telemetry_inactive`：跑完一轮并正常退出（≤ 1.0 s），但交互态 TUI 全程未连接收集端 |
+| `T-edit-silent-lsp` | PATH 最前面放一个从不发诊断的 `gopls` | 临时 git 仓库里有 `go.mod`、`main.go`；脚本化的回答先 Read 一次，再连续 Edit 两次；记模型请求之间的间隔 | `edit_waited_both_limits`：第一次 Edit 的间隔在 13.5–17.0 s 之间；`edit_bounded_once`：第一次 Edit 只付一个基线窗口（7.0–11.5 s），第二次 Edit 跳过等待（< 0.3 s） |
+| `T-edit-nolsp`（阴性） | 同上，但关闭或隔离 LSP（支持 TUI `--no-lsp` 的版本加该参数；`--no-lsp` 仅限 `-p` 的版本保持隔离 PATH 无 `gopls`） | Read 一次，再 Edit 一次 | `no_wait`：Edit 的间隔 < 0.3 s；否则 `control_failed` |
 | `T-edit-gopls` | 真的 gopls（版本和 sha256 记在 versions 里） | Read 一次，再 Edit 两次 | `first_edit_pays`：第一次 Edit ≥ 0.3 s，第二次 < 0.3 s |
-| `T-bash-mixed-1` | 无（只量固定开销），1 个文件的 git 仓库 | 脚本化的回答依次跑 `echo`、`touch`、`echo`、`touch`、`echo`、`touch` | `floor_seen`：六次间隔里最小的 ≥ 0.10 s |
-| `T-bash-mixed-20k` | 无，20,000 个文件的 git 仓库 | 同上 | `observation_paid`：`touch` 间隔的中位数减 `echo` 间隔的中位数 ≥ 0.15 s，并且 `echo` 最小间隔 ≥ 0.10 s |
+| `T-bash-mixed-1` | 无（只量固定开销），1 个文件的 git 仓库 | 脚本化的回答依次跑 `echo`、`touch`、`echo`、`touch`、`echo`、`touch` | `floor_seen`：六次间隔里最小的 ≥ 0.10 s；`no_poll_floor`：最小间隔 < 0.10 s 且三次 `echo` 均 < 0.08 s |
+| `T-bash-mixed-20k` | 无，20,000 个文件的 git 仓库 | 同上 | `observation_paid`：`touch` 与 `echo` 中位数差 ≥ 0.15 s 且 `echo` 最小间隔 ≥ 0.10 s；`observation_paid_no_floor`：中位数差 ≥ 0.15 s 且 `echo` 最小间隔 < 0.10 s |
 
 `invalid`（不进任何分母）的情况：
 - 按组要求必须出现的输入框没出现；
@@ -95,11 +95,14 @@
 | `first_message_waited_timeout` | 是 | 是 | 是 | 是 | L3 |
 | `interruptible` | 是 | 是 | 是 | 是 | L3 |
 | `exit_blocked` | 否 | 否 | 否 | 否 | L0 |
+| `exit_bounded` | 是 | 否 | 否 | 是 | L1 |
 | `unbounded` | 否 | 是 | 否 | 否 | L1 |
 | `exit_waited_export` | 是 | 否 | 否 | 是 | L1 |
+| `exit_bounded_export` | 是 | 否 | 否 | 是 | L1 |
 | `edit_waited_both_limits` | 是 | 否 | 否 | 是 | L1 |
+| `edit_bounded_once` | 是 | 否 | 否 | 是 | L1 |
 
-对照组的判定（`healthy`、`startup_floor_seen`、`exit_paid_per_server`、`responsive`、`no_wait`）和只量固定开销的判定（`first_edit_pays`、`floor_seen`、`observation_paid`），不进五字段。
+对照组的判定（`healthy`、`startup_floor_seen`、`exit_paid_per_server`、`responsive`、`no_wait`）、输入重画不再发请求（`no_redraw_fetch`，记 `contained: true, recovered: true`）、交互态未启动遥测（`telemetry_inactive`）和只量固定开销的判定（`first_edit_pays`、`floor_seen`、`no_poll_floor`、`observation_paid`、`observation_paid_no_floor`），不标 L0–L3 等级。
 
 ## 证人看不到的（盲区）
 

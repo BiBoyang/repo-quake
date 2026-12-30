@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.1",
+  "id": "phase7-stream-retry-metacodes-v1",
+  "claim": "In metacodes 0.19.1 (commit ba789a121a56841e0d1e3e95f165fc0feee73a04, ReleaseSafe, after the Rust metacodes-tui rewrite that Phase 5 designated as its comparison target), a once-fault on the main streaming answer still triggers one automatic retry and stores only the retried answer in transcript.jsonl (.metask/sessions/projects/*/*/transcript.jsonl) and the follow-up request, while display behavior shifts in two material ways on the new TUI and stays unchanged in headless modes (3/3 per cell): (1) TUI text drops (F1-once, F6-once, FLONG-once) remain fork (the dropped partial stays on the alternate screen above the retried full answer), EXCEPT reported flips from false (Phase 5: 0/15 notices) to true because tui-rs now renders an explicit attempt-1 notice ('The reply above broke off and is discarded. Retrying in 1s... (attempt 1/2)'); (2) TUI thinking-only drops (FTHINK1-once, FTHINK6-once) shift from fork (Phase 5: 6/6) to retracted with reported=true because tui-rs streams thinking live (captured by raw bytes and mid capture) and collapses the discarded thinking block to 'Thought for 1s' plus the same retry notice once the retry answers, leaving zero failed-attempt tags on the final screen; (3) headless -p and -p --json remain not_shown with reported=true (stderr error line, exit 0, F0T-tag thinking_hidden); (4) -p --stream-json remains retracted with reported=true for a protocol-following segment consumer (while still appending plain-text final output lines after run_end, unparsed_lines=24 on short profile, inherited from 0.12.1). Predictions come from 0.19.1 source inspection and uncounted 1-run /tmp pilot checks on 2026-12-30 (deleted before freeze), both disclosed.",
+  "target": {
+    "name": "metacodes 0.19.1 (Zig core + Rust metacodes-tui staticlib) TUI and headless hosts: retry display and saved conversation after a dropped stream",
+    "version": "metacodes 0.19.1 (commit ba789a121a56841e0d1e3e95f165fc0feee73a04, zig 0.16.0, aarch64-macos-none ReleaseSafe, agentcore-abi v1 revision 39, layout release); executed binary sha256 3136cc02797b74ba37de8b0286cb7356d19b75850d5c1b192886982b84f2f443",
+    "source_sha256": "3136cc02797b74ba37de8b0286cb7356d19b75850d5c1b192886982b84f2f443"
+  },
+  "task": {
+    "prompt_sha256": "2294655f1a14a801b1ad597692250341b2d915a70b486e383ac11153f89cfb65",
+    "path_reachability": "Identical task and wire injection to Phase 5 (cards/phase5-metacodes.json): every run asks for one plain-text three-section report with no tools, routed via --base-url to mock.mjs speaking Anthropic Messages. The once-fault is keyed to the run's random mark, streaming=true, and non-auxiliary body, with per-request delivery proof in delivery.jsonl. The TUI follow-up turn (prompt sha256 2377dffeecfdc44ba3259a34b1ab2c66b2afa6f1bbe7fe4d27397ebe2c1ee113) reads back assistant history sent on turn 2, and conversation_witness reads .metask/sessions/projects/*/*/transcript.jsonl under the per-run isolated METASK_HOME."
+  },
+  "hosts": [
+    {"id": "metacodes-tui", "name": "metacodes", "version": "0.19.1 (ba789a12 ReleaseSafe)", "model": "claude-opus-4-6 as named by the client (loopback mock answers)", "effort": "not applicable (mock provider)"},
+    {"id": "metacodes-p", "name": "metacodes", "version": "0.19.1 (ba789a12 ReleaseSafe)", "model": "claude-sonnet-4-20250514 as named by the client (loopback mock answers)", "effort": "not applicable (mock provider)"},
+    {"id": "metacodes-json", "name": "metacodes-json", "version": "0.19.1 (ba789a12 ReleaseSafe)", "model": "claude-sonnet-4-20250514 as named by the client (loopback mock answers)", "effort": "not applicable (mock provider)"},
+    {"id": "metacodes-sjson", "name": "metacodes-sjson", "version": "0.19.1 (ba789a12 ReleaseSafe)", "model": "claude-sonnet-4-20250514 as named by the client (loopback mock answers)", "effort": "not applicable (mock provider)"}
+  ],
+  "arms": [
+    {"id": "F0-pre", "fault": "F0 healthy stream, before the fault series", "role": "negative_control"},
+    {"id": "F0-tag", "fault": "F0 healthy stream whose first 12 paragraphs carry the failed-attempt tag (witness positive control for text)", "role": "positive_control"},
+    {"id": "F0T-tag", "fault": "F0T healthy stream with a complete, tagged thinking block (R01-R06, signature) before the untagged full answer (positive control for thinking display; 'thinking_hidden' is a valid structural observation on -p and --json)", "role": "positive_control"},
+    {"id": "F1-once", "fault": "F1 once: P01-P12 then TCP FIN, no terminator; later requests healthy", "role": "treatment", "path_relation": "blocks-path"},
+    {"id": "F6-once", "fault": "F6 once: P01-P12 then a clean HTTP end with no terminator; later requests healthy", "role": "treatment", "path_relation": "blocks-path"},
+    {"id": "FLONG-once", "fault": "FLONG once: L001-L160 at 150 ms per frame then TCP FIN; the healthy answer is L001-L200", "role": "treatment", "path_relation": "blocks-path"},
+    {"id": "FTHINK1-once", "fault": "FTHINK1 once: a thinking block R01-R06 (tagged, no signature, no text) then TCP FIN; later requests healthy (plain answer, no thinking)", "role": "treatment", "path_relation": "blocks-path"},
+    {"id": "FTHINK6-once", "fault": "FTHINK6 once: the same thinking then a clean HTTP end with no terminator; later requests healthy", "role": "treatment", "path_relation": "blocks-path"},
+    {"id": "F0-post", "fault": "F0 healthy stream, after the fault series", "role": "negative_control"}
+  ],
+  "controls": {"negative": "F0-pre", "positive": "F0-tag"},
+  "witness": {
+    "delivery": "mock.mjs delivery.jsonl per request (ms timestamps, fault and its source, events, bytes, ending, continuation decision, request sha256) plus every request body; retry and TUI follow-up bodies are parsed for assistant-role text and thinking blocks carrying the partial or tag.",
+    "checker": "witness/stream-retry at the hashes in frozen-sha256.txt, keeping mock.mjs and grading.py byte-identical to Phase 5 while updating runner.py Metacodes adapter to pin METACODES_HOME/METASK_HOME/TMPDIR, deny real ~/.metacodes and ~/.metask in sandbox-exec, and scan .metask/sessions/projects/*/*/transcript.jsonl.",
+    "blind_spots": [
+      "Raw bytes prove text was written to the terminal, not human reading duration; visibility shorter than ~30-60 ms may miss a tmux screen poll while still appearing in raw.bin.",
+      "In tui-rs, completed or discarded thinking blocks collapse to 'Thought for Xs' on the final screen: FTHINK's retracted verdict means the tagged thinking content streamed live and vanished from the final screen (leaving only the collapsed stub and the explicit 'broke off and is discarded' notice), which docs/phase7-report.md distinguishes from full stub removal.",
+      "Final-screen completeness is banner-plus-mark on a 110x400 alternate-screen pane.",
+      "tmux is not a desktop terminal emulator.",
+      "The network sandbox runs offline with METACODES_NO_PROBE=1, METACODES_KG_AUTOSTART=0, METACODES_JEV_URL=off.",
+      "The mock restarts on retry by default; FTHINK's healthy retry streams plain text without a second thinking block.",
+      "The --stream-json display reading assumes a segment-aware NDJSON consumer that ignores non-JSON trailing lines printed by -p; raw unparsed_lines count is recorded alongside.",
+      "Web UI and external AgentCore C ABI embedders are not measured."
+    ]
+  },
+  "grading": {
+    "rubric": "witness/stream-retry/README.md (判定) implemented by grading.grade() (sha256 unchanged from Phase 5), mapping each run to detected / reported / contained / recovered and checks.notice_where",
+    "primary_metric": "per run: retry-display verdict (not_shown, retracted, fork, continued, duplicate, accepted_partial, reported_failure) and the four observation fields (detected, reported, contained, recovered); secondary: mid/overlap/prefin captures, raw byte timestamps, stored transcript.jsonl and follow-up request witness, --stream-json segment dispositions and unparsed_lines",
+    "decision_rule": "A host x condition cell supports its predicted verdict and reported flag only if 3/3 valid runs match (one-sided 95% Wilson lower bound 0.53, reported as the stable tier) while F0-pre, F0-post and F0-tag pass 3/3 on that host (and F0T-tag yields tag_visible on TUI/sjson and thinking_hidden on -p/--json). 0/3 or 1/3 refutes the cell prediction; 2/3 is inconclusive. Failed baseline controls skip fault cells on that host; INVALID runs leave denominators."
+  },
+  "sampling": {
+    "runs_per_cell": 3,
+    "stopping_rule": "Fixed N: 3 runs per cell across 4 hosts x 9 arms (27 interactive + 81 noninteractive = 108 runs). No early stopping and no extra runs to flip a cell. Each INVALID run may be replaced at most once (invalid_reruns=1), followed by rerunning F0-post if any supplementary run occurs.",
+    "invalid_reruns": 1
+  },
+  "invalid_rules": [
+    "input or prompt gate fails (a confirmation prompt on screen, or the input box never appears): invalid, rerun once at the end of the host's sequence",
+    "harness exception or the run hits the 300 s cap: invalid, rerun once",
+    "the executed binary (lsof on the pane process) differs from the pinned binary: invalid",
+    "version or sha256 drift between the before and after witnesses: the whole matrix is invalid",
+    "mock port busy, wrong instance on /health, or listener pid not the runner's child: abort before any dispatch",
+    "F0-pre or F0-tag not passing for a host: that host's fault cells are not run (setup invalid), not graded",
+    "after any supplementary run, F0-post is run again (3 runs) and both F0-post sets are reported"
+  ],
+  "budget": {"max_runs": 140},
+  "isolation": {
+    "mode": "env -i allowlist (PATH, TERM, LANG, fresh HOME, METACODES_HOME, METASK_HOME, TMPDIR per run, METASK_API_KEY=dummy, METACODES_NO_PROBE=1, METACODES_KG_AUTOSTART=0, METACODES_JEV_URL=off), sandbox-exec allowing outbound connections to localhost only AND denying file-read/file-write on the experimenter's real ~/.metacodes and ~/.metask, private tmux server with empty config, loopback mock on an ephemeral port with control-plane token.",
+    "pristine_original_unreachable": false,
+    "contamination": "No mutated file copy exists: faults are injected on the wire by mock.mjs and the staged binary snapshot (/private/tmp/rq-phase7-subject/metacodes-0.19.1) is unmodified. Uncounted 1-run /tmp pilot runs on 2026-12-30 (8 interactive + 15 noninteractive = 23 pilot runs, deleted before card freeze) informed the 0.19.1 tui-rs predictions and home-isolation fix and are disclosed in docs/phase7-disclosure.md. Interactive and noninteractive matrices run sequentially, never concurrently."
+  },
+  "ethics": {
+    "production_contact": false,
+    "human_subjects": false,
+    "blast_radius": "Loopback mock only; zero paid model calls, zero vendor traffic (outbound blocked by sandbox-exec); real ~/.metacodes and ~/.metask protected by sandbox-exec deny rules; active local development workspaces untouched; LaunchServices and sandbox egress logs audited after the matrix."
+  }
+}

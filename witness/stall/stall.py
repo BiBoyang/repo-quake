@@ -46,6 +46,15 @@ SB_PROFILE = """(version 1)
 (allow network-outbound (remote ip "localhost:*"))
 (allow network-outbound (remote unix-socket))
 """
+
+
+def sandbox_profile() -> str:
+    home = str(Path.home()).replace("\\", "\\\\").replace('"', '\\"')
+    return (
+        SB_PROFILE
+        + f'(deny file-read* file-write* (subpath "{home}/.metacodes") (subpath "{home}/.metask"))\n'
+    )
+
 BOX = b'Try "fix typecheck errors"'
 BANNER = b"metacodes v"
 PY = sys.executable
@@ -77,6 +86,7 @@ VERDICTS = {
     "freeze_seen": (None, None, None, None, None),
     "responsive": (None, None, None, None, None),
     "no_wait": (None, None, True, True, None),
+    "no_redraw_fetch": (None, None, True, True, None),
     "startup_waited": (False, False, False, True, "L0"),
     "startup_blocked": (False, False, False, False, "L0"),
     "startup_waited_kg": (True, False, False, True, "L1"),
@@ -85,13 +95,19 @@ VERDICTS = {
     "first_message_waited_timeout": (True, True, True, True, "L3"),
     "interruptible": (True, True, True, True, "L3"),
     "exit_blocked": (False, False, False, False, "L0"),
+    "exit_bounded": (True, False, False, True, "L1"),
     "unbounded": (False, True, False, False, "L1"),
     "exit_paid_per_server": (None, None, None, None, None),
     "exit_waited_export": (True, False, False, True, "L1"),
+    "exit_bounded_export": (True, False, False, True, "L1"),
+    "telemetry_inactive": (None, None, None, None, None),
     "edit_waited_both_limits": (True, False, False, True, "L1"),
+    "edit_bounded_once": (True, False, False, True, "L1"),
     "first_edit_pays": (None, None, None, None, None),
     "floor_seen": (None, None, None, None, None),
+    "no_poll_floor": (None, None, None, None, None),
     "observation_paid": (None, None, None, None, None),
+    "observation_paid_no_floor": (None, None, None, None, None),
     "other": (None, None, None, None, None),
     "control_failed": (None, None, None, None, None),
     "invalid": (None, None, None, None, None),
@@ -144,6 +160,17 @@ class Ctx:
         self.gopls = Path(args.gopls).resolve() if getattr(args, "gopls", None) else None
         self.sb = self.out / "loopback.sb"
         self.lock = threading.Lock()
+        self._tui_accepts_no_lsp: bool | None = None
+
+    def tui_accepts_no_lsp(self) -> bool:
+        with self.lock:
+            if self._tui_accepts_no_lsp is None:
+                if self.bin is None:
+                    self._tui_accepts_no_lsp = True
+                else:
+                    r = subprocess.run([str(self.bin), "--help-all"], capture_output=True, text=True, timeout=15)
+                    self._tui_accepts_no_lsp = "Disable language server integration in headless mode" not in r.stdout
+            return self._tui_accepts_no_lsp
 
 
 # ---------------------------------------------------------------- one run
@@ -154,8 +181,9 @@ class Run:
         self.ctx, self.arm, self.index = ctx, arm, index
         self.run_id = secrets.token_hex(6)
         self.dir = ctx.out / "runs" / arm / ("run-%d-%s" % (index, self.run_id))
-        for sub in ("home", "state", "work", "srv"):
+        for sub in ("home", "state", "work", "srv", "tmp"):
             (self.dir / sub).mkdir(parents=True, exist_ok=True)
+        (self.dir / "home" / ".metask").mkdir(parents=True, exist_ok=True)
         self.servers = []
         self.p: fakes.Pty | None = None
         self.rec = {"arm": arm, "index": index, "run_id": self.run_id, "host": HOST, "mode": MODE}
@@ -165,10 +193,14 @@ class Run:
         shutil.copyfile(HERE / "srv" / name, dst)
         return str(dst)
 
-    def env(self, extra=None) -> dict:
+    def env(self, extra=None, state=None) -> dict:
+        state_dir = Path(state) if state is not None else (self.dir / "state")
         env = {
             "HOME": str(self.dir / "home"), "PATH": "/usr/bin:/bin:/usr/sbin:/sbin", "TERM": "xterm-256color",
-            "TMPDIR": "/tmp", "LANG": "en_US.UTF-8", "LC_ALL": "en_US.UTF-8", "FORCE_COLOR": "1", "BROWSER": "true",
+            "TMPDIR": str(self.dir / "tmp"), "LANG": "en_US.UTF-8", "LC_ALL": "en_US.UTF-8", "FORCE_COLOR": "1",
+            "BROWSER": "true",
+            "METACODES_HOME": str(state_dir),
+            "METASK_HOME": str(self.dir / "home" / ".metask"),
             "METACODES_LOG": "*:debug", "METACODES_LOG_FILE": str(self.dir / "subject.log"),
             "METASK_API_KEY": "stall-dummy-key", "METACODES_KG_AUTOSTART": "0",
             "METACODES_NO_STARTUP_ANIMATION": "1", "METACODES_JEV_URL": "off",
@@ -183,10 +215,11 @@ class Run:
         return env
 
     def launch(self, base_url: str, extra=None, args=None, rows=30, cols=100, state=None) -> fakes.Pty:
+        state_dir = state or (self.dir / "state")
         argv = ["/usr/bin/sandbox-exec", "-f", str(self.ctx.sb), str(self.ctx.bin),
-                "--state-dir", str(state or (self.dir / "state")), "--permission", "bypassPermissions",
+                "--state-dir", str(state_dir), "--permission", "bypassPermissions",
                 "--base-url", base_url] + list(args or [])
-        self.p = fakes.Pty(argv, self.env(extra), str(self.dir / "work"), rows, cols)
+        self.p = fakes.Pty(argv, self.env(extra, state=state_dir), str(self.dir / "work"), rows, cols)
         self.rec.setdefault("launches", []).append({"argv_tail": argv[3:], "t0": round(self.p.t0, 3)})
         self.check_binary(self.p)
         return self.p
@@ -334,6 +367,8 @@ def arm_models(run: Run, delay, cap: float):
     box = run.rec["box_s"]
     if delay is not None and delay <= box < delay + 2.0:
         return "startup_waited"
+    if box < 2.0 and run.rec["exit_s"] is not None and run.rec["exit_s"] <= 1.0:
+        return "no_wait"
     return "other"
 
 
@@ -383,7 +418,11 @@ def arm_kg(run: Run):
     t_exit_cmd, t_exit = run.exit(p, 10)
     run.rec["exit_s"] = None if t_exit is None else round(t_exit - t_exit_cmd, 3)
     delivery(run, g, p.t0)
-    return "startup_waited_kg" if 34.0 <= run.rec["box_s"] < 40.0 else "other"
+    if 34.0 <= run.rec["box_s"] < 40.0:
+        return "startup_waited_kg"
+    if run.rec["box_s"] < 2.0 and run.rec["exit_s"] is not None and run.rec["exit_s"] <= 1.0:
+        return "no_wait"
+    return "other"
 
 
 def type_model_then_zq(p: fakes.Pty):
@@ -411,18 +450,35 @@ def arm_keys(run: Run, delay):
     t_keys = g.first("GET", "/api/v1/keys", after=p.t0)
     r = run.rec
     r.update(keys_delay=delay, box_s=rel(p, t_box), l_written_s=rel(p, t_l), keys_get_s=rel(p, t_keys),
-             q_written_s=rel(p, t_q), echo_s=rel(p, t_echo),
+             keys_requested=t_keys is not None, q_written_s=rel(p, t_q), echo_s=rel(p, t_echo),
              echo_lag_s=None if t_echo is None else round(t_echo - t_q, 3))
+    lag = r["echo_lag_s"]
     if t_keys is None:
-        raise Invalid("the key list request never reached the gateway")
+        if t_echo is None:
+            raise Invalid("the key list request never reached the gateway")
+        t_exit_cmd, t_exit = run.exit(p, 10)
+        r["exit_s"] = None if t_exit is None else round(t_exit - t_exit_cmd, 3)
+        delivery(run, g, p.t0)
+        clean_exit = r["exit_s"] is not None and r["exit_s"] <= 1.0
+        if delay == 0.0:
+            return "responsive" if lag < 0.5 and clean_exit else "control_failed"
+        return "no_redraw_fetch" if lag < 0.5 and clean_exit else "other"
     if delay is not None:
         t_exit_cmd, t_exit = run.exit(p, 10)
         r["exit_s"] = None if t_exit is None else round(t_exit - t_exit_cmd, 3)
         delivery(run, g, p.t0)
-        lag = r["echo_lag_s"]
         if delay == 0.0:
             return "responsive" if lag is not None and lag < 0.5 else "control_failed"
-        return "prompt_frozen" if lag is not None and lag >= delay - 1.0 else "other"
+        if lag is not None and lag >= delay - 1.0:
+            return "prompt_frozen"
+        if lag is not None and lag < 0.5 and r["exit_s"] is not None and r["exit_s"] <= 1.0:
+            return "no_wait"
+        return "other"
+    if lag is not None and lag < 0.5:
+        t_exit_cmd, t_exit = run.exit(p, 10)
+        r["exit_s"] = None if t_exit is None else round(t_exit - t_exit_cmd, 3)
+        delivery(run, g, p.t0)
+        return "no_wait" if r["exit_s"] is not None and r["exit_s"] <= 1.0 else "other"
     t_c = p.write(b"\x03")
     time.sleep(0.2)
     p.write(b"\x03")
@@ -509,7 +565,11 @@ def arm_mcp_http_delete(run: Run):
         r["alive_5s_after_ctrl_c"] = p.wait_exit(5) is None
     delivery(run, g, p.t0)
     deleted = any(m == "DELETE" for _, m in mcp.events)
-    return "exit_blocked" if t_exit is None and deleted else "other"
+    if t_exit is None and deleted:
+        return "exit_blocked"
+    if deleted and r["exit_s"] is not None and r["exit_s"] < 3.0:
+        return "exit_bounded"
+    return "other"
 
 
 def arm_mcp_https_tls(run: Run):
@@ -532,14 +592,23 @@ def arm_mcp_https_tls(run: Run):
     time.sleep(0.3)
     t_exit_cmd, t_exit = run.exit(p, 35)
     r = run.rec
-    r.update(box_s=rel(p, t_box), post_within_15s=t_post is not None,
+    raw_buf = bytes(p.buf)
+    spinner_names_mcp = (b"Connecting to MCP servers" in raw_buf) or (b"connecting to MCP servers" in raw_buf)
+    r.update(box_s=rel(p, t_box), post_s=rel(p, t_post),
+             first_request_wait_s=None if t_post is None else round(t_post - t_enter, 3),
+             post_within_15s=t_post is not None, spinner_names_mcp=spinner_names_mcp,
              interrupted_after_esc_s=None if t_int is None else round(t_int - t_esc, 3),
              exit_s=None if t_exit is None else round(t_exit - t_exit_cmd, 3),
              accepts_s=[rel(p, t) for t in lis.accepts], bytes_in=lis.bytes_in)
     if not lis.accepts:
         raise Invalid("the HTTPS listener saw no connection")
     delivery(run, g, p.t0)
-    return "unbounded" if t_post is None and t_exit is None else "other"
+    if t_post is None and t_exit is None:
+        return "unbounded"
+    if t_post is not None and 4.5 <= r["post_s"] < 8.5 and r["box_s"] < 2.0 \
+            and t_exit is not None and r["exit_s"] <= 1.5 and spinner_names_mcp:
+        return "first_message_waited_timeout"
+    return "other"
 
 
 def arm_mcp_stdio5_exit(run: Run):
@@ -576,10 +645,16 @@ def arm_otlp(run: Run):
     run.rec.update(box_s=rel(p, t_box), exit_s=None if t_exit is None else round(t_exit - t_exit_cmd, 3),
                    collector_accepts_s=[rel(p, t) for t in col.accepts], collector_bytes_in=col.bytes_in)
     delivery(run, g, p.t0)
-    if not col.accepts:
-        raise Invalid("the collector saw no connection")
     e = run.rec["exit_s"]
-    return "exit_waited_export" if e is not None and 1.5 <= e < 4.0 else "other"
+    if not col.accepts:
+        if e is not None and e <= 1.0:
+            return "telemetry_inactive"
+        raise Invalid("the collector saw no connection")
+    if e is not None and 1.5 <= e < 4.0:
+        return "exit_waited_export"
+    if e is not None and e < 1.5:
+        return "exit_bounded_export"
+    return "other"
 
 
 GO_ENV = {"GOPROXY": "off", "GOFLAGS": "-mod=mod", "GOTOOLCHAIN": "local", "GOTELEMETRY": "off"}
@@ -613,7 +688,7 @@ def tool_gaps(run: Run, g: fakes.Gateway, p: fakes.Pty, t_enter: float, expect_p
 def arm_edit(run: Run, lsp: str):
     path = go_repo(run)
     turns = [fakes.sse_tool("Read", {"file_path": path}, "t0")]
-    edits = 2 if lsp == "gopls" else 1
+    edits = 2 if lsp in ("gopls", "quiet") else 1
     for i in range(edits):
         turns.append(fakes.sse_tool("Edit", {"file_path": path, "old_string": '"v%d"' % i, "new_string": '"v%d"' % (i + 1)}, "t%d" % (i + 1)))
     turns.append(fakes.sse_text("pong-ok"))
@@ -634,13 +709,15 @@ def arm_edit(run: Run, lsp: str):
             raise Invalid("no --gopls given")
         extra["PATH"] = "%s:/usr/bin:/bin:/usr/sbin:/sbin:/opt/homebrew/bin" % run.ctx.gopls.parent
     else:
-        args = ["--no-lsp"]
+        use_flag = run.ctx.tui_accepts_no_lsp()
+        run.rec["no_lsp_flag_used"] = use_flag
+        args = ["--no-lsp"] if use_flag else []
     p = run.launch(g.url, extra, args)
     t_box = run.box(p, 10)
     if t_box is None:
         raise Invalid("input box never appeared")
     t_enter, _, _ = run.turn(p, g, wait=0.1)
-    gaps = tool_gaps(run, g, p, t_enter, 2 + edits, 40)
+    gaps = tool_gaps(run, g, p, t_enter, 2 + edits, 45)
     t_reply = p.wait_for(b"pong-ok", 10)
     run.rec.update(box_s=rel(p, t_box), reply_s=rel(p, t_reply))
     run.exit(p, 10)
@@ -648,7 +725,11 @@ def arm_edit(run: Run, lsp: str):
     if len(gaps) < 1 + edits:
         raise Invalid("the scripted turns did not all run")
     if lsp == "quiet":
-        return "edit_waited_both_limits" if 13.5 <= gaps[1] < 17.0 else "other"
+        if 13.5 <= gaps[1] < 17.0:
+            return "edit_waited_both_limits"
+        if 7.0 <= gaps[1] < 11.5 and gaps[2] < 0.3:
+            return "edit_bounded_once"
+        return "other"
     if lsp == "gopls":
         return "first_edit_pays" if gaps[1] >= 0.3 and gaps[2] < 0.3 else "other"
     return "no_wait" if gaps[1] < 0.3 else "control_failed"
@@ -705,8 +786,16 @@ def arm_bash(run: Run, files: int):
         text = re.sub(r"\x1b\[[0-9;]*m", "", log.read_text(encoding="utf-8", errors="replace"))
         run.rec["bash_fc_lines"] = [line for line in text.splitlines() if "bash_fc" in line][:12]
     if files >= 1000:
-        return "observation_paid" if diff >= 0.15 and min(echo) >= 0.10 else "other"
-    return "floor_seen" if floor >= 0.10 else "other"
+        if diff >= 0.15 and min(echo) >= 0.10:
+            return "observation_paid"
+        if diff >= 0.15 and min(echo) < 0.10:
+            return "observation_paid_no_floor"
+        return "other"
+    if floor >= 0.10:
+        return "floor_seen"
+    if max(echo) < 0.08:
+        return "no_poll_floor"
+    return "other"
 
 
 DISPATCH = {
@@ -757,9 +846,13 @@ def run_one(ctx: Ctx, arm: str, index: int) -> dict:
 def versions(ctx: Ctx, tag: str) -> dict:
     out = {"at": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "tag": tag}
     home = ctx.out / "probe-home"
-    home.mkdir(parents=True, exist_ok=True)
-    ctx.sb.write_text(SB_PROFILE, encoding="utf-8")
-    env = {"HOME": str(home), "PATH": "/usr/bin:/bin:/usr/sbin:/sbin", "TMPDIR": "/tmp", "GOTELEMETRY": "off"}
+    (home / ".metacodes").mkdir(parents=True, exist_ok=True)
+    (home / ".metask").mkdir(parents=True, exist_ok=True)
+    (home / "tmp").mkdir(parents=True, exist_ok=True)
+    sb_text = sandbox_profile()
+    ctx.sb.write_text(sb_text, encoding="utf-8")
+    env = {"HOME": str(home), "METACODES_HOME": str(home / ".metacodes"), "METASK_HOME": str(home / ".metask"),
+           "PATH": "/usr/bin:/bin:/usr/sbin:/sbin", "TMPDIR": str(home / "tmp"), "GOTELEMETRY": "off"}
     boxed = ["/usr/bin/sandbox-exec", "-f", str(ctx.sb)]
     if ctx.bin:
         r = subprocess.run(boxed + [str(ctx.bin), "--version"], capture_output=True, text=True, timeout=30, env=env)
@@ -772,7 +865,7 @@ def versions(ctx: Ctx, tag: str) -> dict:
     out["go"] = {"path": "/opt/homebrew/bin/go", "sha256": sha256_file("/opt/homebrew/bin/go")} if os.path.exists("/opt/homebrew/bin/go") else None
     out["python"] = {"path": PY, "version": sys.version.split()[0]}
     out["witness"] = {str(p.relative_to(REPO)): sha256_file(p) for p in sorted(HERE.rglob("*.py"))}
-    out["sandbox_profile_sha256"] = hashlib.sha256(SB_PROFILE.encode()).hexdigest()
+    out["sandbox_profile_sha256"] = hashlib.sha256(sb_text.encode()).hexdigest()
     return out
 
 
@@ -787,7 +880,7 @@ def do_probe(ctx: Ctx) -> int:
 def do_matrix(ctx: Ctx) -> int:
     a = ctx.args
     ctx.out.mkdir(parents=True, exist_ok=True)
-    ctx.sb.write_text(SB_PROFILE, encoding="utf-8")
+    ctx.sb.write_text(sandbox_profile(), encoding="utf-8")
     arms = [x for x in (a.arms.split(",") if a.arms else list(ARMS)) if x]
     unknown = [x for x in arms if x not in ARMS]
     if unknown:
