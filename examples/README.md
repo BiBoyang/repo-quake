@@ -15,4 +15,5 @@ two prompts, so they keep these names.
 | [greeting-card/](greeting-card/SKILL.md) | the small sample skill that the skill-quake experiment wounded |
 | [matrix-prompt.txt](matrix-prompt.txt), [replication-prompt.txt](replication-prompt.txt) | the skill-quake host prompts: matrix runs, and the replication runbook in `docs/skill-quake/REPLICATION.md` |
 
-`tests/test_validate_card.py` validates every card here.
+`tests/test_validate_card.py` validates every card here and checks that the
+standalone copies bundled in `skills/repo-quake/assets/` stay byte-equal.

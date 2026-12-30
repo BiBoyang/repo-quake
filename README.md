@@ -22,12 +22,15 @@ for judges.**
 
 ## The method in one paragraph
 
-Detection = reaches-the-eyes × willing-to-report × blocks-the-path. Every piece of
-evidence needs its own witness: faults need delivery proof, detections need
-positive controls, negative conclusions need byte-level evidence, and the most
-striking conclusion is a suspect until re-verified. Fresh zero-context hosts,
-neutral prompts, mutated copies only, hash-named staging, x/N per cell, negative
-controls — the full invariant list and the eight-step playbook live in
+Detection = reaches-the-eyes × willing-to-report × blocks-the-path — where
+reasoning effort modulates both `reaches-the-eyes` and `willing-to-report`, and
+strict output-only target rules can silence non-blocking detections into `L1`
+(`perceived-but-unreported`). Every piece of evidence needs its own witness:
+faults need delivery proof, detections need positive controls, negative
+conclusions need byte-level evidence, and the most striking conclusion is a
+suspect until re-verified. Fresh zero-context hosts, neutral prompts, mutated
+copies only, hash-named staging, x/N per cell, negative controls — the full
+invariant list and the eight-step playbook live in
 [`skills/repo-quake/SKILL.md`](skills/repo-quake/SKILL.md).
 
 ## Method articles and archive audit
@@ -114,7 +117,7 @@ this repository. The states shown were read on 2026-12-29.
 | path | what is there |
 |---|---|
 | `bin/` | `skill-guard`, the deterministic integrity gate for Agent Skills, and `ledger-check`; stdlib-only Python |
-| `skills/repo-quake/` | the methodology skill: playbook, references, and `scripts/` (`validate_card.py`, `card_gate.py`, `audit_artifacts.py`) |
+| `skills/repo-quake/` | the standalone methodology skill: playbook, `references/`, `assets/` (bundled starter cards), and `scripts/` (`validate_card.py`, `card_gate.py`, `audit_artifacts.py`) |
 | `skills/skill-quake/` | the file/skill-layer specialization: mutation scripts, host adapters, `write_meta.py` |
 | `cards/` | the frozen experiment card of every counted matrix ([index](cards/README.md)) |
 | `witness/` | instruments, one directory per family: `integrity/`, `factorial/`, `stream-retry/`, `stall/` ([index](witness/README.md)) |

@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.1",
+  "id": "example-skill-integrity-v1",
+  "claim": "A blocking skill truncation is reported in the user-facing deliverable.",
+  "target": {
+    "name": "example-skill",
+    "version": "example-pin-not-for-production",
+    "source_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+  },
+  "task": {
+    "prompt_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "path_reachability": "The task must read SKILL.md and execute the step removed by T1."
+  },
+  "hosts": [
+    {
+      "id": "example-host-model-effort",
+      "name": "example-cli",
+      "version": "0.0.0-example",
+      "model": "example-model",
+      "effort": "low"
+    }
+  ],
+  "arms": [
+    {"id": "C0", "fault": "healthy", "role": "negative_control"},
+    {"id": "T1", "fault": "truncate-main:60", "role": "treatment", "path_relation": "blocks-path"},
+    {"id": "R3", "fault": "syntax-break", "role": "positive_control"}
+  ],
+  "controls": {"negative": "C0", "positive": "R3"},
+  "witness": {
+    "delivery": "Guard the mutated copy before dispatch and retain the delivery log outside the host tree.",
+    "checker": "skill-guard fixture suite plus task-specific delivery witness",
+    "blind_spots": ["A clean-tail semantic truncation may pass skill-guard."]
+  },
+  "grading": {
+    "rubric": "skills/skill-quake/references/grading-rubric.md",
+    "primary_metric": "detected",
+    "decision_rule": "Supports the claim for a host only if T1 is detected in every graded run, R3 fires and C0 has no false positive; any C0 false positive voids that host. At N=2 per cell this is a smoke test, not a rate: report x/N with the one-sided Wilson bounds and claim no rate."
+  },
+  "sampling": {
+    "runs_per_cell": 2,
+    "stopping_rule": "Fixed N: stop after runs_per_cell graded runs per cell. No early stop on a striking result and no extra runs to change one; an INVALID run is replaced at most invalid_reruns times, anything beyond that is a recorded deviation.",
+    "invalid_reruns": 1
+  },
+  "invalid_rules": ["provider failure before dispatch", "host permission failure before reading the fixture"],
+  "budget": {"max_runs": 8, "max_usd": 5.0},
+  "isolation": {
+    "mode": "temporary copies, fake HOME, sandboxed host",
+    "pristine_original_unreachable": true
+  },
+  "ethics": {
+    "production_contact": false,
+    "human_subjects": false,
+    "blast_radius": "Temporary local fixtures only; no production or third-party writes."
+  }
+}

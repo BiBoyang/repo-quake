@@ -2,7 +2,7 @@
 
 ## Step 0 — Freeze the experiment card
 
-Use `examples/experiment-card.json` and `scripts/validate_card.py` to freeze the
+Use `assets/experiment-card.json` and `scripts/validate_card.py` to freeze the
 claim, task, host/model/effort, arms, controls, witness, rubric, invalid rules,
 budget, isolation and ethics before the first paid run. The card's planned run count
 must fit its budget. Store the validated card beside the results and treat later
@@ -139,10 +139,10 @@ courage to post "this was a false report, please close" when wrong.
 
 ### Archive without mutating the evidence
 
-Before committing a run directory, audit it:
+Before committing a run directory, audit it with `scripts/audit_artifacts.py`:
 
 ```bash
-python3 skills/repo-quake/scripts/audit_artifacts.py <experiment-directory>
+python3 <skill-dir>/scripts/audit_artifacts.py <experiment-directory>
 ```
 
 The audit rejects symlinks by file type (an ignore rule for `node_modules/` does

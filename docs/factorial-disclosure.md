@@ -88,4 +88,4 @@
 - [x] 所有数字旁均已标明 `x/N_valid`、单侧 95% Wilson 下界（`z=1.645`）、排除明细及 `X-5` / `X-7` 保留条件。
 - [x] 污染登记与完整卡片演化链（`v1`–`v5`、`agy-v1`、`agy-v2`）已如实披露，无隐藏批次。
 - [x] 公开证据目录 `runs/factorial-agy-v2-2026-12-29/` 与 `runs/factorial-kimi-v5-2026-12-29/` 已通过 `skills/repo-quake/scripts/audit_artifacts.py`（0 archive blockers），源 meta 树导出前后清单 sha256 一致。
-- [ ] 远端推送与 SHA 核对：按负责人明确指令（`完成本地 git commit（不要 git push），等我回来验收`），本次只做本地提交，不执行 `git push`。
+- [ ] 远端推送与 SHA 核对：2026-12-30 经负责人验收同意，本期提交连同三因子模型回填与可分发 skill 解耦随 `repo-quake v0.5.0` 一起快进推送到 `master`。本文件在推送前定稿，推送后的本地与远端 SHA 核对不在这里，按 `skills/repo-quake/references/reporting.md` 在推送之后单独做。

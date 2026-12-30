@@ -152,3 +152,4 @@
 - 公开证据树：[runs/factorial-agy-v2-2026-12-29/](../runs/factorial-agy-v2-2026-12-29/summary.md)（84 发全文与逐发 `grade.json`）、[runs/factorial-kimi-v5-2026-12-29/](../runs/factorial-kimi-v5-2026-12-29/summary.md)（42 发全文与逐发 `grade.json`）
 - 披露文件：[docs/factorial-disclosure.md](factorial-disclosure.md)
 - 台账条目：`RQ-F-035`–`RQ-F-039`（`W1`–`W5`）、`RQ-X-017`–`RQ-X-020`（沿革与诚实清单），见 [ledger/ledger.json](../ledger/ledger.json)
+- 发布版本：本期结果连同三因子模型修正（[detection-model.md](detection-model.md)）与可分发 skill 解耦随 `repo-quake v0.5.0` 一起推送。本文件在推送前定稿，推送后的本地与远端 SHA 核对不在这里，按 `skills/repo-quake/references/reporting.md` 在推送之后单独执行。

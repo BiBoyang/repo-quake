@@ -20,7 +20,7 @@ Loader layer is part of this surface: empty-metadata probes show loaders either
 silently drop the entry or degrade it to a zombie (directory-name fallback).
 Both are silent; both are reportable.
 
-For SKILL.md targets use `skills/skill-quake` (ready-made mutate.sh, host
+For `SKILL.md` targets, pair with the companion `skill-quake` skill when installed (ready-made `mutate.sh`, host
 adapters, grading rubric).
 
 Refusal pattern worth copying into targets you design: refuse loudly, with the
@@ -103,7 +103,7 @@ then rests on undocumented server behavior).
 
 Recording retry-display outcomes. The labels below are grading notes, not a new
 vocabulary: the ledger records only the five observation fields
-(`ledger/SCHEMA.md`). Record a field only when its witness exists.
+(`detected`, `reported`, `contained`, `recovered`, `reverified`). Record a field only when its witness exists.
 
 | outcome | witness it needs | five-field record |
 |---|---|---|
@@ -181,7 +181,7 @@ starts, 23 crashes pre-fix, 0 post-fix, then 24-way × 4 rounds as insurance).
 - Redact copies, never the evidence: a cleanup script that rewrites raw
   artifacts in place (scrubbing IDs, re-serializing request bodies) destroys
   the archive the playbook protects. Audit with
-  `skills/repo-quake/scripts/audit_artifacts.py`, then redact what you publish.
+  `scripts/audit_artifacts.py`, then redact what you publish.
 
 ## §extension — plugin / extension lifecycle
 
@@ -212,7 +212,7 @@ For interactive clients that wait on something else while the user waits on
 them: a model gateway's side endpoints, MCP servers, a local memory service, a
 telemetry collector, a language server. The question is not whether the client
 notices damage in content but whether it bounds the wait itself, and whether
-the screen says what it is waiting for (phase 6, `witness/stall/`).
+the screen says what it is waiting for.
 
 | fault | shape |
 |---|---|

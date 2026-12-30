@@ -4,10 +4,11 @@ An experiment card freezes the claim, arms, witnesses, grading and stopping rule
 before the first paid run. It is the pre-registration contract for a matrix, not a
 report written after the results are known.
 
-Start from `examples/experiment-card.json`, replace every example value, then run:
+Start from `assets/experiment-card.json` in this skill directory, replace every
+example value, then run `scripts/validate_card.py`:
 
 ```bash
-python3 skills/repo-quake/scripts/validate_card.py path/to/card.json
+python3 <skill-dir>/scripts/validate_card.py path/to/card.json
 ```
 
 The validator checks structure, unique host/arm ids, control roles, prompt hash
@@ -36,7 +37,7 @@ is true, the prompt actually has that hash, or the witness is well designed.
 
 ## Schema 1.1: what the freeze must name
 
-`schema_version: "1.1"` is for new cards; `examples/experiment-card.json` uses it.
+`schema_version: "1.1"` is for new cards; `assets/experiment-card.json` uses it.
 Frozen `1.0` cards stay valid and keep their meaning. 1.1 adds three required fields,
 because a card that only names a claim and a rubric still lets the result choose the
 verdict:
@@ -48,8 +49,8 @@ verdict:
   and say that a striking result is neither a reason to stop early nor a reason to run
   more.
 - `arms[].path_relation` on every treatment arm: one of `blocks-path`,
-  `redundant-backstop`, `future-use`, `weak-reference`, `on-path-no-gap`, `unknown`
-  (the `ledger/SCHEMA.md` vocabulary). Declaring it before dispatch is what keeps
+  `redundant-backstop`, `future-use`, `weak-reference`, `on-path-no-gap`, `unknown`.
+  Declaring it before dispatch is what keeps
   "blocking wounds get detected" from being true by definition: a relation classified
   after seeing whether the host noticed is an explanation, not a prediction.
 
@@ -57,10 +58,11 @@ verdict:
 planned run may be replaced after an INVALID verdict. Every frozen 1.0 card says
 "invalid, rerun once" in prose; this is the same rule in a form a runner can count.
 
-## Dispatch gate (`witness/stream-retry/runner.py matrix`)
+## Dispatch gate (`scripts/card_gate.py`)
 
-The stream-retry runner refuses to start a matrix unless it gets either `--card` or
-`--exploratory REASON`. With a card it checks, before any dispatch:
+Wire `scripts/card_gate.py` into your matrix runner so it refuses to start a counted
+matrix unless it gets either `--card` or `--exploratory REASON`. With a card it
+checks, before any dispatch:
 
 - the card validates, is tracked by git and has no uncommitted change. The manifest
   records the commit that last touched the card and whether that commit is on the
@@ -95,18 +97,18 @@ pre-registered. Do not compare them as if they were the same artifact.
 ## Optional design families
 
 Legacy cards need no `design` field and retain their original meaning. New cards
-may declare exactly one of these designs; each has a worked example under
-`examples/` and a full playbook under `references/`:
+may declare exactly one of these designs; each has a worked template under
+`assets/` and a full playbook under `references/`:
 
-- `design.kind=paired` with `design.paired`: two arms, balanced AB/BA order,
+- `design.kind=paired` (`assets/experiment-card-paired.json`, `references/paired-experiments.md`): two arms, balanced AB/BA order,
   exact McNemar, a frozen holdout and an explicit proxy-consumption chain.
-- `design.kind=memory` with `design.memory`: independent write/retrieval/
+- `design.kind=memory` (`assets/experiment-card-memory.json`, `references/memory-eval.md`): independent write/retrieval/
   acceptance witnesses, named gold-shape corpora, shadow identity and split
   recall/reranking.
-- `design.kind=metamorphic` with `design.metamorphic`: source/follow-up
+- `design.kind=metamorphic` (`assets/experiment-card-metamorphic.json`, `references/metamorphic.md`): source/follow-up
   transforms, per-transform relations and an explicit N/A policy.
 
-`cost_policy` is orthogonal to all three and to ordinary fault injection. It
+`cost_policy` (`assets/experiment-card-quality-cost.json`, `references/quality-cost.md`) is orthogonal to all three and to ordinary fault injection. It
 freezes per-run/per-success ceilings, retry/cache accounting, billing alignment,
 overrun handling and the quality–cost decision rule. It is a decision contract,
 not a replacement for `budget.max_usd`.

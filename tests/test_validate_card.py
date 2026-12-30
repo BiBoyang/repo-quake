@@ -59,6 +59,21 @@ class ValidateCardTests(unittest.TestCase):
             self.assertEqual(errors, [], name)
             self.assertEqual(planned, 4, name)
 
+    def test_skill_assets_match_repo_examples(self):
+        assets_dir = MODULE_PATH.parents[1] / "assets"
+        names = [
+            "experiment-card.json",
+            "experiment-card-paired.json",
+            "experiment-card-memory.json",
+            "experiment-card-metamorphic.json",
+            "experiment-card-quality-cost.json",
+        ]
+        for name in names:
+            with self.subTest(name=name):
+                asset = assets_dir / name
+                self.assertTrue(asset.is_file(), f"missing bundled skill asset {asset}")
+                self.assertEqual(asset.read_bytes(), (EXAMPLE.parent / name).read_bytes())
+
     def test_paired_design_requires_balanced_order(self):
         card = json.loads(EXAMPLE.with_name("experiment-card-paired.json").read_text(encoding="utf-8"))
         card["design"]["paired"]["order_schedule"] = ["AB", "AB"]

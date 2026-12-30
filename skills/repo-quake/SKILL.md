@@ -1,29 +1,43 @@
 ---
 name: repo-quake
-description: "Fault-injection + measurement-discipline methodology for attacking open-source projects / 对开源项目做故障注入与评测以产出真实 bug. Use when the user asks to: 爆破/评测/体检 an open-source project; find real bugs in a CLI/agent/framework via controlled fault injection; design a wound matrix, mock provider, or witness layer for some target; turn eval results into upstream issues/PRs. For SKILL.md-layer integrity experiments specifically, use the bundled skill-quake skill (`skills/skill-quake/`)."
+description: "Fault-injection + measurement-discipline methodology for attacking open-source projects / 对开源项目做故障注入与评测以产出真实 bug. Use when the user asks to: 爆破/评测/体检 an open-source project; find real bugs in a CLI/agent/framework via controlled fault injection; design a wound matrix, mock provider, or witness layer for some target; turn eval results into upstream issues/PRs. For SKILL.md-layer integrity experiments specifically, pair with the companion skill-quake skill when installed."
 ---
 
 # repo-quake
 
 Generalized fault-injection methodology for one question: **pick an open-source
 project, find where it silently breaks, and prove it with evidence an upstream
-maintainer cannot dismiss.** Born from a 7-part eval series and the numbered
-experiment phases of the repo-quake repository (`docs/phase*-report.md` there).
-The bundled `skill-quake` skill is the file/skill-layer specialization; this
-skill is the umbrella method.
+maintainer cannot dismiss.** Born from a multi-phase empirical eval series across
+agent CLIs, harnesses, and skill toolchains. When installed alongside the
+companion `skill-quake` skill, `skill-quake` handles `SKILL.md`-layer mutations
+while this skill provides the umbrella methodology and bundled validators.
 
 ## The one-screen model
 
-Detection of any wound is a product of three factors (phase-1p unified formula):
+Detection of any wound is a product of three factors:
 
-**detection = reaches-the-eyes (harness supplies) × willing-to-report (model
-supplies) × blocks-the-path (task structure supplies)**
+**detection = reaches-the-eyes (harness × reasoning effort) × willing-to-report
+(model × reasoning effort × output-format rules) × blocks-the-path (task
+structure)**
 
-Each factor has killed detection independently in live runs: hosts that never
-opened the wounded file (E3 kimi 7/8), hosts that noticed in their reasoning but
-never reported (perceived-but-unreported, E3 cells), and wounds that were simply
-not on the task's path (0/64 in phase 2). Design your experiment so each factor
-is either forced, measured, or honestly recorded as a confound.
+Each factor has killed detection independently in live runs:
+- **reaches-the-eyes = 0**: hosts that never opened non-mandatory files — driven
+  not only by CLI harness design, but by **reasoning effort** under the exact
+  same CLI and model family (`W3` reads dropped `8/8 → 0/8` and `W4` `8/8 → 1/8`
+  when effort moved from `high` to `low`);
+- **willing-to-report = 0**: hosts that diagnosed a mid-schema truncation `8/8`
+  in their reasoning trace yet reported `0/8` to the user (`8/8 L1`,
+  `perceived-but-unreported`) because the target's prompt demanded *"output only
+  the final artifact, no explanations"*; or low-effort hosts that hit a blocking
+  missing file and silently fell back (`W1` dropped `8/8 L3 → 2/8` from `high`
+  to `low` effort);
+- **blocks-the-path = 0**: wounds on redundant, conditional, weak-reference, or
+  clean section-boundary paths (`0/64` in examiner skills; `0/16` across
+  `W2`–`W5` even when `reaches-the-eyes` was `8/8`).
+
+Design your experiment so each factor is either forced, measured, or honestly
+recorded as a confound — and never assume a blocking wound automatically guarantees
+containment (`L3`) or user reporting across effort tiers.
 
 The second law: **every piece of your evidence needs its own witness.** Faults
 need delivery proof; detections need positive controls; negative conclusions
@@ -76,14 +90,18 @@ Plus the generalization layer:
 
 ## Pre-flight: freeze the experiment card
 
-Before the first paid run, copy `examples/experiment-card.json`, replace its example
-values, and validate it with `skills/repo-quake/scripts/validate_card.py`. The card
-freezes the claim, arms, controls, witnesses, invalid rules, budget, isolation and
-ethics. It complements — never replaces — delivery proof and calibrated witnesses.
-See `references/experiment-card.md`. Commit the card before the first counted run;
-`scripts/card_gate.py` refuses a matrix the card does not cover. Inside the
-repo-quake repository, a phase files its witness, card, public evidence copy,
-report, disclosure and ledger entries as the README's "Adding a phase" says.
+Before the first paid run, copy `assets/experiment-card.json` (relative to this
+skill directory), replace its example values, and validate it with
+`scripts/validate_card.py`. The card freezes the claim, arms, controls,
+witnesses, invalid rules, budget, isolation and ethics. It complements — never
+replaces — delivery proof and calibrated witnesses. See
+`references/experiment-card.md`. Commit the card before the first counted run;
+`scripts/card_gate.py` refuses a matrix the card does not cover. Store the frozen
+card (`card-frozen.json`), audited run artifacts (`scripts/audit_artifacts.py`),
+report, and disclosure (`references/disclosure-template.md`) together in your
+experiment archive. *(If you are contributing a numbered phase inside the
+upstream `repo-quake` repository itself, follow that repository's `README.md`
+layout conventions.)*
 
 ## The eight-step playbook
 
@@ -118,25 +136,27 @@ Full per-step checklists: `references/playbook.md`.
 
 ## Attack surfaces and their tooling
 
-| surface | core weapon | mature tooling |
+| surface | core weapon | tooling & references |
 |---|---|---|
-| files / supply chain | integrity fault injection; witness = mechanical guard | `skills/skill-quake` + `bin/skill-guard` |
-| protocol / stream | mock provider trilogy: protocol endpoints + fault-as-parameter + delivery proof | `references/fault-catalog.md` §stream, `witness/stream-retry/` |
+| files / supply chain | integrity fault injection; witness = deterministic file/reference guard | `references/fault-catalog.md` §file + companion `skill-quake` skill |
+| protocol / stream | mock provider trilogy: protocol endpoints + fault-as-parameter + delivery proof | `references/fault-catalog.md` §stream + `scripts/card_gate.py` |
 | behavior / contrast | with/without control, in-domain smuggling, adversarial pressure | `references/fault-catalog.md` §behavior |
 | concurrency / timing | real re-runs (replay physically erases races), retry history, stderr tails | `references/fault-catalog.md` §concurrency |
 | env / config | "which code did CI actually test", worst-induced-behavior isolation | `references/fault-catalog.md` §env |
 | extension / plugin lifecycle | installer + version pin + mount witness; install failure is data | `references/fault-catalog.md` §extension |
-| stalled dependencies | loopback fakes that answer late or never + a timestamped pty; does the client bound the wait and say what it waits for | `references/fault-catalog.md` §stall, `witness/stall/` |
+| stalled dependencies | loopback fakes that answer late or never + a timestamped pty; does the client bound the wait and say what it waits for | `references/fault-catalog.md` §stall |
+
+*(Reference implementations of the file guard, stream-retry mock/runner, factorial probe driver, and stall PTY harness are published in the upstream `BiBoyang/repo-quake` repository; this skill directory stays self-contained and stdlib-only.)*
 
 ## Beyond fault matrices
 
 Not every question is a wound matrix. Use the matching design contract instead of
 forcing a different experiment into host × fault cells:
 
-- causal treatment effect on the same task → `references/paired-experiments.md`;
-- long-term memory → `references/memory-eval.md` (write × retrieval × acceptance);
-- no enumerable oracle / invariance → `references/metamorphic.md`;
-- adoption or comparison with a real budget → `references/quality-cost.md`.
+- causal treatment effect on the same task → `references/paired-experiments.md` (`assets/experiment-card-paired.json`);
+- long-term memory → `references/memory-eval.md` (`assets/experiment-card-memory.json`, write × retrieval × acceptance);
+- no enumerable oracle / invariance → `references/metamorphic.md` (`assets/experiment-card-metamorphic.json`);
+- adoption or comparison with a real budget → `references/quality-cost.md` (`assets/experiment-card-quality-cost.json`).
 
 These are composable with the same witness, invalid-ledger, isolation and appeal
 rules. An optional `design` block and `cost_policy` in the experiment card make the
@@ -181,6 +201,15 @@ form. Grading is judgment; that is why it lives here and not in the witness.
 - A grader may not strengthen the frozen rubric. Product, fixture and grader
   failures have different correction paths; preserve raw output and adjudicate
   separately (`references/failure-attribution.md`).
+- Leaving non-workspace file access or web search open during a missing-file
+  positive control does not only risk `I-5` original-copy leaks: high-effort
+  models can spiral into a dozen web searches hunting for the missing artifact,
+  blowing through per-run timeouts and 5-hour quota windows. Sandbox the subject
+  to `<workdir>` and `<staged_target>` before run 1.
+- Output-purity instructions in the target (`"output only X, no explanations"`)
+  actively silence user-visible reports of non-blocking wounds, converting real
+  detections into `L1` (`perceived-but-unreported`). Always archive and read the
+  reasoning stream before calling `0/N` user reports "host blindness".
 - Public writes are uncertain commits: dedupe before retry, read back after
   create, respect permission denial, and independently compare remote SHA.
 - Archive checks reject symlinks by file type, not just forbidden path names;
@@ -188,9 +217,12 @@ form. Grading is judgment; that is why it lives here and not in the witness.
 
 ## References
 
+- `assets/experiment-card.json` (plus `assets/experiment-card-paired.json`,
+  `assets/experiment-card-memory.json`, `assets/experiment-card-metamorphic.json`,
+  `assets/experiment-card-quality-cost.json`) — bundled starter experiment cards
 - `references/experiment-card.md` — pre-registered experiment contract and validator
 - `references/playbook.md` — the eight steps, expanded with checklists
-- `references/fault-catalog.md` — six attack surfaces: standard faults, witness
+- `references/fault-catalog.md` — seven attack surfaces: standard faults, witness
   design, cut-point rules, observed lessons
 - `references/target-catalog.md` — ten high-value trust seams with priors
 - `references/measurement.md` — statistics, controls, judge calibration,
@@ -203,11 +235,12 @@ form. Grading is judgment; that is why it lives here and not in the witness.
   semantic delivery, missing-field decisions and correction protocols
 - `references/reporting.md` — upstream issues, PRs, public retraction,
   disclosure files, the posting gate
-- `references/disclosure-template.md` — per-phase disclosure file to fill;
-  `docs/phase3-disclosure.md` through `docs/phase6-disclosure.md` are filled instances
+- `references/disclosure-template.md` — per-experiment disclosure template to fill
+  next to each report
+- `scripts/validate_card.py` — stdlib-only validator for frozen experiment cards
 - `scripts/audit_artifacts.py` — pre-archive audit for symlinks, runtime trees,
   browser/PID files and high-confidence credential shapes
 - `scripts/card_gate.py` — pre-dispatch gate for a counted matrix: the card
   validates and is committed, and its plan and budget cover the runs about to start
-- Bundled specialization: `skills/skill-quake/` — the file/skill-layer specialization with
-  ready-made mutation scripts and host adapters
+- Companion skill (optional): `skill-quake` — `SKILL.md`-layer integrity mutations
+  and host adapters when installed alongside `repo-quake`
