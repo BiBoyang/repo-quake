@@ -1,0 +1,38 @@
+{
+  "tool": "metacodes",
+  "ready": true,
+  "danger": [],
+  "banner": true,
+  "executed": {
+    "pid": 95307,
+    "path": "/private/tmp/rq-phase7-subject/metacodes-0.19.1/bin/metacodes",
+    "sha256": "3136cc02797b74ba37de8b0286cb7356d19b75850d5c1b192886982b84f2f443"
+  },
+  "raw": {
+    "available": true,
+    "bytes": 148092,
+    "indexed": false,
+    "alt_screen_on": [
+      0
+    ],
+    "alt_screen_on_count": 1,
+    "alt_screen_off_count": 0,
+    "alt_screen_on_ms": null,
+    "esc_2J": 0,
+    "esc_3J": 0,
+    "tag_seen": false,
+    "tag_contiguous": false,
+    "tag_first_ms": null,
+    "notices_timed": [],
+    "signals_extra": [],
+    "signals_extra_timed": [],
+    "reasoning_seen": [],
+    "first_seen_ms": {}
+  },
+  "at": "2026-12-30T11:45:24.639+00:00",
+  "tmux": [
+    110,
+    400
+  ],
+  "sandbox": true
+}

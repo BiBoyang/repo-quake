@@ -1,0 +1,52 @@
+{
+ "arm": "C0-pre",
+ "index": 2,
+ "run_id": "9fadc765eb30",
+ "host": "metacodes",
+ "mode": "tui",
+ "launches": [
+  {
+   "argv_tail": [
+    "<TMP>/rq-phase7-subject/metacodes-0.19.1/bin/metacodes",
+    "--state-dir",
+    "<EVIDENCE_ROOT>/runs/C0-pre/run-2-9fadc765eb30/state",
+    "--permission",
+    "bypassPermissions",
+    "--base-url",
+    "http://127.0.0.1:57604/v1/messages"
+   ],
+   "t0": 125446.233
+  }
+ ],
+ "lsof_executable": [
+  "<TMP>/rq-phase7-subject/metacodes-0.19.1/bin/metacodes"
+ ],
+ "box_s": 0.121,
+ "reply_after_enter_s": 0.021,
+ "exit_s": 0.057,
+ "gateway_events": [
+  [
+   0.034,
+   "GET",
+   "/v1/models"
+  ],
+  [
+   0.034,
+   "ANSWERED",
+   "/v1/models"
+  ],
+  [
+   1.015,
+   "POST",
+   "/v1/messages"
+  ]
+ ],
+ "models_gets": 1,
+ "posts": 1,
+ "invalid_reason": null,
+ "verdict": "healthy",
+ "level": null,
+ "started": "2026-12-30T20:07:50",
+ "wall_s": 2.02,
+ "observation": {}
+}

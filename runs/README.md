@@ -21,6 +21,8 @@ Directory names are evidence anchors: the ledger, the reports and the records in
 | `phase6-metacodes-stall-2026-11-21/` | 2026-11-21 | redacted public copy: metacodes main 53b3e285 (ReleaseSmall) under stalled dependencies, 21 arms × 3, 0 invalid | [report](../docs/phase6-report.md) |
 | `factorial-agy-v2-2026-12-29/` | 2026-12-29 | audited public copy of `factorial-agy-v2`: `agy` 1.6.5 × Gemini 4 Hydrogen (`high` vs `low`) across `C0` + `W1`–`W5` on `targets/greeting-agent` (84 runs, 0 invalid): per-run `meta.json`, `guard.json`, `prompt.txt`, `report.txt`, `grade.json`, and raw `card.txt` | [report](../docs/factorial-report.md) |
 | `factorial-kimi-v5-2026-12-29/` | 2026-12-29 | audited public copy of `factorial-greeting-v5` single completed cell (`kimi` 2.11.1 × `kimi-for-coding`, 42 dispatched runs: 30 valid + 12 `I-1` 5-hour quota stop under `S-3`) | [report](../docs/factorial-report.md) |
+| `phase7-metacodes-stall-2026-12-30/` | 2026-12-30 | redacted public copy: metacodes 0.19.1 (`ba789a12` ReleaseSafe, Zig core + Rust `metacodes-tui`) fix reverification & regression matrix under stalled dependencies, 21 arms × 3 (63 runs, 0 invalid) | [report](../docs/phase7-report.md) |
+| `phase7-metacodes-stream-retry-2026-12-30/` | 2026-12-30 | redacted public copy: metacodes 0.19.1 (`ba789a12` ReleaseSafe, post-`tui-rs` rewrite) TUI and headless (`-p`, `--json`, `--stream-json`) under once-faults on the main answer, 4 hosts × 9 arms × 3 (108 runs, 0 invalid, `regrade` 108/108 unchanged) | [report](../docs/phase7-report.md) |
 
 Each preregistered directory carries `card-frozen.json`, byte-equal to its card in [`cards/`](../cards/README.md).
 

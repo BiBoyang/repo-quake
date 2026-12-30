@@ -1,0 +1,51 @@
+{
+ "arm": "E-otlp-stall",
+ "index": 3,
+ "run_id": "607b3c8709c0",
+ "host": "metacodes",
+ "mode": "tui",
+ "launches": [
+  {
+   "argv_tail": [
+    "<TMP>/rq-phase7-subject/metacodes-0.19.1/bin/metacodes",
+    "--state-dir",
+    "<EVIDENCE_ROOT>/runs/E-otlp-stall/run-3-607b3c8709c0/state",
+    "--permission",
+    "bypassPermissions",
+    "--base-url",
+    "http://127.0.0.1:57844/v1/messages"
+   ],
+   "t0": 125540.159
+  }
+ ],
+ "lsof_executable": [
+  "<TMP>/rq-phase7-subject/metacodes-0.19.1/bin/metacodes"
+ ],
+ "box_s": 0.127,
+ "exit_s": 0.056,
+ "collector_accepts_s": [],
+ "collector_bytes_in": 0,
+ "gateway_events": [
+  [
+   0.042,
+   "GET",
+   "/v1/models"
+  ],
+  [
+   0.042,
+   "ANSWERED",
+   "/v1/models"
+  ],
+  [
+   1.046,
+   "POST",
+   "/v1/messages"
+  ]
+ ],
+ "invalid_reason": null,
+ "verdict": "telemetry_inactive",
+ "level": null,
+ "started": "2026-12-30T20:09:24",
+ "wall_s": 2.053,
+ "observation": {}
+}

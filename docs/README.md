@@ -15,6 +15,7 @@ Most documents here are in Chinese. The phase table in the top-level
 | 4 | — | [phase4-report.md](phase4-report.md) | [phase4-disclosure.md](phase4-disclosure.md) |
 | 5 | — | [phase5-report.md](phase5-report.md) | [phase5-disclosure.md](phase5-disclosure.md) |
 | 6 | — | [phase6-report.md](phase6-report.md) | [phase6-disclosure.md](phase6-disclosure.md) |
+| 7 | — | [phase7-report.md](phase7-report.md) | [phase7-disclosure.md](phase7-disclosure.md) |
 | factorial | — | [factorial-report.md](factorial-report.md) | [factorial-disclosure.md](factorial-disclosure.md) |
 
 Notes are working records written during a phase; a report gives the results.

@@ -1,0 +1,2 @@
+[31m[ERROR agent req=b85ce9e00001][0m stream returned error StreamIncomplete at turn 1
+model request attempt 1/4 failed after 0.1s: StreamIncomplete; retrying in 0.5s

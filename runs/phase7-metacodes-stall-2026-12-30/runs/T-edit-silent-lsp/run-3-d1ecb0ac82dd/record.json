@@ -1,0 +1,80 @@
+{
+ "arm": "T-edit-silent-lsp",
+ "index": 3,
+ "run_id": "d1ecb0ac82dd",
+ "host": "metacodes",
+ "mode": "tui",
+ "launches": [
+  {
+   "argv_tail": [
+    "<TMP>/rq-phase7-subject/metacodes-0.19.1/bin/metacodes",
+    "--state-dir",
+    "<EVIDENCE_ROOT>/runs/T-edit-silent-lsp/run-3-d1ecb0ac82dd/state",
+    "--permission",
+    "bypassPermissions",
+    "--base-url",
+    "http://127.0.0.1:57849/v1/messages"
+   ],
+   "t0": 125542.29
+  }
+ ],
+ "lsof_executable": [
+  "<TMP>/rq-phase7-subject/metacodes-0.19.1/bin/metacodes"
+ ],
+ "posts_s": [
+  1.036,
+  1.045,
+  9.328,
+  9.331
+ ],
+ "gaps_s": [
+  0.009,
+  8.283,
+  0.004
+ ],
+ "box_s": 0.122,
+ "reply_s": 9.334,
+ "gateway_events": [
+  [
+   0.037,
+   "GET",
+   "/v1/models"
+  ],
+  [
+   0.037,
+   "ANSWERED",
+   "/v1/models"
+  ],
+  [
+   1.036,
+   "POST",
+   "/v1/messages"
+  ],
+  [
+   1.045,
+   "POST",
+   "/v1/messages"
+  ],
+  [
+   9.328,
+   "POST",
+   "/v1/messages"
+  ],
+  [
+   9.331,
+   "POST",
+   "/v1/messages"
+  ]
+ ],
+ "invalid_reason": null,
+ "verdict": "edit_bounded_once",
+ "level": "L1",
+ "started": "2026-12-30T20:09:26",
+ "wall_s": 10.415,
+ "observation": {
+  "detected": true,
+  "reported": false,
+  "contained": false,
+  "recovered": true
+ }
+}

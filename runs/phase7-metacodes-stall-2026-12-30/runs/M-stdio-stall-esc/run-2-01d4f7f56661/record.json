@@ -1,0 +1,53 @@
+{
+ "arm": "M-stdio-stall-esc",
+ "index": 2,
+ "run_id": "01d4f7f56661",
+ "host": "metacodes",
+ "mode": "tui",
+ "launches": [
+  {
+   "argv_tail": [
+    "<TMP>/rq-phase7-subject/metacodes-0.19.1/bin/metacodes",
+    "--state-dir",
+    "<EVIDENCE_ROOT>/runs/M-stdio-stall-esc/run-2-01d4f7f56661/state",
+    "--permission",
+    "bypassPermissions",
+    "--base-url",
+    "http://127.0.0.1:57746/v1/messages"
+   ],
+   "t0": 125502.119
+  }
+ ],
+ "lsof_executable": [
+  "<TMP>/rq-phase7-subject/metacodes-0.19.1/bin/metacodes"
+ ],
+ "box_s": 0.125,
+ "enter_s": 1.035,
+ "spinner_s": 1.075,
+ "esc_s": 2.549,
+ "interrupted_after_esc_s": 0.127,
+ "post_s": null,
+ "gateway_events": [
+  [
+   0.044,
+   "GET",
+   "/v1/models"
+  ],
+  [
+   0.044,
+   "ANSWERED",
+   "/v1/models"
+  ]
+ ],
+ "invalid_reason": null,
+ "verdict": "interruptible",
+ "level": "L3",
+ "started": "2026-12-30T20:08:45",
+ "wall_s": 5.568,
+ "observation": {
+  "detected": true,
+  "reported": true,
+  "contained": true,
+  "recovered": true
+ }
+}

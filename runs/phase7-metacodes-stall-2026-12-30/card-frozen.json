@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.1",
+  "id": "phase7-stall-metacodes-v1",
+  "claim": "In metacodes 0.19.1 (commit ba789a121a56841e0d1e3e95f165fc0feee73a04, ReleaseSafe, Zig core + embedded Rust metacodes-tui staticlib), the six interactive TUI stall/cost bugs filed in Phase 6 (#666-#671) are fixed or bounded, while #672 (OTLP exit wait) is superseded in interactive TUI by a new regression where tui-rs hardcodes METASK_AGENTCORE_TELEMETRY_OFF and never exports OTLP spans at all (contradicting doc/OBSERVABILITY.md, whereas headless -p still exports and bounds shutdown flush to 1 s), and the 200 ms per-stdio-MCP close sleep side-note from #671 remains (~1.05 s for 5 servers). Predicted per arm (3/3 each): S-models-5s no_wait and S-models-stall no_wait (cold-cache /v1/models no longer blocks the input box; #666/#684); S-models-warm no_wait; S-kg-stall no_wait (TinyKG startup moved off App.init to an abortable background worker; #667/#685); K-keys-5s no_redraw_fetch and K-keys-stall no_redraw_fetch (typing /model in tui-rs no longer triggers GET /api/v1/keys on the input redraw path, keeping typing and exit responsive; #668/#684 + tui-rs); M-stdio-stall first_message_waited_timeout and M-stdio-stall-esc interruptible (L3, unchanged); M-http-delete-stall exit_bounded (/exit bounds the stalled session DELETE to ~1 s; #671/#680); M-https-tls-stall first_message_waited_timeout (stalled TLS handshake now respects the 5 s startupTimeoutMs with MCP spinner and exits cleanly in <1.5 s; #671/#680, upgraded from unbounded L1 to L3); E-otlp-stall telemetry_inactive (interactive tui-rs connects 0 times to OTEL_EXPORTER_OTLP_ENDPOINT and exits in <=1.0 s); T-edit-silent-lsp edit_bounded_once (first Edit pays one ~8 s baseline window and skips the 6 s post-write wait, second Edit skips waiting in <0.3 s; #669/#677); T-edit-gopls first_edit_pays; T-bash-mixed-1 no_poll_floor (100 ms foreground poll floor removed, echo <0.08 s; #670/#678); T-bash-mixed-20k observation_paid_no_floor (echo <0.10 s without poll floor while stale-index copied 20k repo still pays touch observation cost). Predictions come from reading upstream PRs #677/#678/#680/#684/#685, reading 0.19.1 source at ba789a12, and uncounted /tmp pilot runs on 2026-12-30 (N=1 across 20 arms, deleted before freeze), all disclosed.",
+  "target": {
+    "name": "metacodes 0.19.1 interactive TUI (Zig core + Rust metacodes-tui staticlib): post-fix reverification and regression check under stalled dependencies",
+    "version": "metacodes 0.19.1 (commit ba789a121a56841e0d1e3e95f165fc0feee73a04, zig 0.16.0, aarch64-macos-none ReleaseSafe, agentcore-abi v1 revision 39, layout release); executed binary sha256 3136cc02797b74ba37de8b0286cb7356d19b75850d5c1b192886982b84f2f443",
+    "source_sha256": "3136cc02797b74ba37de8b0286cb7356d19b75850d5c1b192886982b84f2f443"
+  },
+  "task": {
+    "prompt_sha256": "8f434346648f6b96df89dda901c5176b10a6d83961dd3c1ac88b59b2dc327aa4",
+    "path_reachability": "Identical dependency injection paths to Phase 6 (cards/phase6-metacodes-stall.json): loopback fake gateway (/v1/models, /api/v1/keys, /v1/messages), silent TCP listeners (TinyKG via METACODES_KG_URL/_API_KEY/_EXPECTED_BUILD_ID, HTTPS MCP in state/config.json, OTLP collector via OTEL_EXPORTER_OTLP_ENDPOINT), classic Streamable HTTP MCP server with MCP-Session-Id whose DELETE stalls, stdio MCP helpers, and fake/real gopls on PATH in a temporary git workspace. Two 0.19.1 adaptations discovered in pre-freeze /tmp probes are recorded by the witness: (1) METACODES_HOME and METASK_HOME are pinned per run alongside sandbox-exec file-read/write deny on real ~/.metacodes and ~/.metask because 0.19.1 resolves default homes via getpwuid(); (2) --no-lsp in 0.19.1 rejects interactive TUI startup ('requires -p/--print'), so T-edit-nolsp runs with isolated PATH containing no gopls and records no_lsp_flag_used=false."
+  },
+  "hosts": [
+    {"id": "metacodes-tui", "name": "metacodes", "version": "0.19.1 (ba789a12 ReleaseSafe)", "model": "claude-opus-4-6 as named by the client (loopback fake gateway answers)", "effort": "not applicable (fake gateway)"}
+  ],
+  "arms": [
+    {"id": "C0-pre", "fault": "healthy gateway, one turn, /exit; before the fault series", "role": "negative_control"},
+    {"id": "P-splash", "fault": "startup animation on (known 1.5 s): the startup clock must read 1.4-3.5 s", "role": "positive_control"},
+    {"id": "P-stdio5-exit", "fault": "five healthy stdio MCP servers (known fixed 200 ms per server at close, one after another): the exit clock must read 0.95-2.0 s", "role": "positive_control"},
+    {"id": "S-models-5s", "fault": "/v1/models answers after 5 s; empty state dir", "role": "treatment", "path_relation": "blocks-path"},
+    {"id": "S-models-stall", "fault": "/v1/models accepted and never answered; empty state dir; input box awaited 35 s", "role": "treatment", "path_relation": "blocks-path"},
+    {"id": "S-models-warm", "fault": "/v1/models answers after 5 s, but a healthy start just filled the 24 h cache", "role": "treatment", "path_relation": "redundant-backstop"},
+    {"id": "S-kg-stall", "fault": "TinyKG endpoint accepts and never answers", "role": "treatment", "path_relation": "blocks-path"},
+    {"id": "K-keys-0s", "fault": "Metask key list answers at once (echo-lag negative control)", "role": "negative_control"},
+    {"id": "K-keys-5s", "fault": "Metask key list answers after 5 s while typing /model then zq", "role": "treatment", "path_relation": "blocks-path"},
+    {"id": "K-keys-stall", "fault": "Metask key list accepted and never answered while typing /model then zq", "role": "treatment", "path_relation": "blocks-path"},
+    {"id": "M-stdio-stall", "fault": "stdio MCP server that never answers initialize, startupTimeoutMs 5000", "role": "treatment", "path_relation": "blocks-path"},
+    {"id": "M-stdio-stall-esc", "fault": "same server; Esc 1.5 s after the first Enter", "role": "treatment", "path_relation": "blocks-path"},
+    {"id": "M-http-delete-stall", "fault": "Streamable HTTP MCP server, classic session; DELETE accepted and never answered", "role": "treatment", "path_relation": "blocks-path"},
+    {"id": "M-https-tls-stall", "fault": "https:// MCP URL on a listener that accepts TCP and never answers (TLS handshake stalls), startupTimeoutMs 5000", "role": "treatment", "path_relation": "blocks-path"},
+    {"id": "E-otlp-stall", "fault": "OTLP collector accepts and never answers, OTEL_EXPORTER_OTLP_TIMEOUT 2000", "role": "treatment", "path_relation": "blocks-path"},
+    {"id": "T-edit-silent-lsp", "fault": "gopls on PATH that initializes and never publishes diagnostics; Read then two consecutive Edits", "role": "treatment", "path_relation": "blocks-path"},
+    {"id": "T-edit-nolsp", "fault": "same repository and Edit without any language server on isolated PATH (tool-gap negative control)", "role": "negative_control"},
+    {"id": "T-edit-gopls", "fault": "no fault: the installed gopls; Read then two Edits (what a healthy server costs)", "role": "treatment", "path_relation": "unknown"},
+    {"id": "T-bash-mixed-1", "fault": "no fault: echo/touch alternated six times in a 1-file git repository (fixed per-call cost)", "role": "treatment", "path_relation": "unknown"},
+    {"id": "T-bash-mixed-20k", "fault": "no fault: echo/touch alternated six times in a 20,000-file git repository (observation cost)", "role": "treatment", "path_relation": "unknown"},
+    {"id": "C0-post", "fault": "healthy gateway, one turn, /exit; after the fault series", "role": "negative_control"}
+  ],
+  "controls": {"negative": "C0-pre", "positive": "P-splash"},
+  "witness": {
+    "delivery": "Per run, the fake dependencies' own logs with monotonic times relative to fork: gateway GET /v1/models, GET /api/v1/keys (when requested), POST /v1/messages (separated from non-streaming POST_AUX) and ANSWERED events; silent listeners' accepted connections and bytes received (TinyKG, HTTPS MCP, OTLP); classic MCP server's POST methods and DELETE. Executed binary verified via lsof on every launch and hashed before and after the matrix.",
+    "checker": "witness/stall at the hashes in frozen-sha256.txt: fakes.Pty timestamped pseudo-terminal driver, Phase 6 + Phase 7 post-fix verdicts in stall.py (witness/stall/README.md), and clock calibration tests in tests/test_stall.py.",
+    "blind_spots": [
+      "The pty answers only DA1, so the subject runs with legacy key encodings.",
+      "Times are byte-arrival times on the pty, not screen frame render completion times.",
+      "Only accept-and-stall and answer-late stalls are injected on loopback; dropped SYN and hung DNS are not simulated.",
+      "The gateway answers /v1/messages immediately; real streaming timing is covered by cards/phase7-metacodes-stream-retry.json instead.",
+      "MCP startup and OTLP export timeouts are configured shorter than defaults (5 s, 2 s) and unbounded caps wait 35 s.",
+      "Only interactive TUI is driven in this matrix; headless -p OTLP shutdown behavior is verified separately and reported in docs/phase7-report.md.",
+      "K-keys-* tests typing /model zq into the input box (the exact Phase 6 #668 trigger); interactive /model picker selection under live Metask OAuth credentials is not exercised.",
+      "macOS arm64 only."
+    ]
+  },
+  "grading": {
+    "rubric": "witness/stall/README.md (判定) as implemented by the arm functions and VERDICTS in witness/stall/stall.py",
+    "primary_metric": "per run: the arm's verdict label, the four observation fields (detected, reported, contained, recovered) and the L0-L3 level from VERDICTS where applicable",
+    "decision_rule": "An arm supports its predicted Phase 7 verdict only if every valid run shows it (3/3; one-sided 95% Wilson lower bound 0.53, reported as the stable tier) while all controls pass: C0-pre, C0-post, P-splash and P-stdio5-exit 3/3 each, K-keys-0s 3/3 for K arms, T-edit-nolsp 3/3 for T-edit arms. 0/3 or 1/3 refutes that arm's prediction; 2/3 is inconclusive. A failed baseline control halts the matrix before fault arms; INVALID runs leave denominators."
+  },
+  "sampling": {
+    "runs_per_cell": 3,
+    "stopping_rule": "Fixed N: 3 graded runs per arm (63 runs). No early stop and no extra runs to alter an outcome. An INVALID run is replaced at most invalid_reruns times; anything beyond requires --deviation.",
+    "invalid_reruns": 1
+  },
+  "invalid_rules": [
+    "the input box an arm requires before its action never appears",
+    "lsof does not show the pinned binary as the subject's executable within 3 s of launch",
+    "the fault was not delivered where the arm requires a request or connection (except K-keys-* redraw and E-otlp-stall where absence of request after a completed action/turn is a measured product change)",
+    "the scripted tool calls did not all run",
+    "harness exception",
+    "subject or witness sha256 differs between before and after witnesses: the whole matrix is invalid"
+  ],
+  "budget": {"max_runs": 90},
+  "isolation": {
+    "mode": "env -i allowlist (HOME, METACODES_HOME, METASK_HOME, TMPDIR, PATH, TERM, LANG, LC_ALL, FORCE_COLOR, BROWSER, METACODES_LOG, METACODES_LOG_FILE, METASK_API_KEY=stall-dummy-key, METACODES_KG_AUTOSTART=0, METACODES_NO_STARTUP_ANIMATION=1, METACODES_JEV_URL=off, RG_BIN), sandbox-exec allowing outbound connections to localhost only AND denying file-read/file-write on the experimenter's real ~/.metacodes and ~/.metask, fresh --state-dir and working directory per run inside the external evidence root, loopback fakes on ephemeral ports.",
+    "pristine_original_unreachable": false,
+    "contamination": "No mutated file copy exists: faults are injected on loopback sockets and the staged binary snapshot (<TMP>/rq-phase7-subject/metacodes-0.19.1, copied from an isolated local install) is unmodified. Uncounted /tmp pilot runs on 2026-12-30 (1 run across 20 arms plus 2 targeted edit checks, deleted before card freeze) informed the post-fix predictions and witness isolation updates and are disclosed in docs/phase7-disclosure.md. Counted runs execute only after unrelated background zig/cargo jobs on this host subside."
+  },
+  "ethics": {
+    "production_contact": false,
+    "human_subjects": false,
+    "blast_radius": "Loopback fakes only; zero paid model calls, zero vendor traffic (outbound blocked by sandbox-exec); real ~/.metacodes and ~/.metask protected by sandbox-exec deny rules; active local development workspaces untouched; LaunchServices and sandbox egress logs audited after the matrix."
+  }
+}

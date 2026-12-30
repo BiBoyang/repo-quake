@@ -1,0 +1,5 @@
+a451ad5d56e04d236df737bed87cbf09c6fa736143205966d98936f2f27c00b1  witness/stall/fakes.py
+4199683d367736c9f2674cdb3715ffa713e56290cffcedca5915062697be7fbb  witness/stall/srv/ok_mcp.py
+4aa72bfb362c94bfb5d9bb5903d9d23712f1834d8b57c84f8c5fccafc0ab92d0  witness/stall/srv/quiet_lsp.py
+319721c5f599d609d0fe474b47e4b97138eac469f66d36a58fac1a6f9f14688f  witness/stall/srv/quiet_mcp.py
+c08b6424ae2d20b8dd2cdba3bda8651c1d522a2cad8804d0b471bcb7cda39777  witness/stall/stall.py

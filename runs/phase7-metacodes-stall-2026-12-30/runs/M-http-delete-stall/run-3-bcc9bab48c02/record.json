@@ -1,0 +1,76 @@
+{
+ "arm": "M-http-delete-stall",
+ "index": 3,
+ "run_id": "bcc9bab48c02",
+ "host": "metacodes",
+ "mode": "tui",
+ "launches": [
+  {
+   "argv_tail": [
+    "<TMP>/rq-phase7-subject/metacodes-0.19.1/bin/metacodes",
+    "--state-dir",
+    "<EVIDENCE_ROOT>/runs/M-http-delete-stall/run-3-bcc9bab48c02/state",
+    "--permission",
+    "bypassPermissions",
+    "--base-url",
+    "http://127.0.0.1:57825/v1/messages"
+   ],
+   "t0": 125537.117
+  }
+ ],
+ "lsof_executable": [
+  "<TMP>/rq-phase7-subject/metacodes-0.19.1/bin/metacodes"
+ ],
+ "box_s": 0.124,
+ "exit_s": 1.086,
+ "mcp_events": [
+  [
+   0.026,
+   "POST server/discover"
+  ],
+  [
+   0.028,
+   "POST initialize"
+  ],
+  [
+   0.029,
+   "POST notifications/initialized"
+  ],
+  [
+   0.03,
+   "POST tools/list"
+  ],
+  [
+   1.798,
+   "DELETE"
+  ]
+ ],
+ "gateway_events": [
+  [
+   0.036,
+   "GET",
+   "/v1/models"
+  ],
+  [
+   0.036,
+   "ANSWERED",
+   "/v1/models"
+  ],
+  [
+   1.031,
+   "POST",
+   "/v1/messages"
+  ]
+ ],
+ "invalid_reason": null,
+ "verdict": "exit_bounded",
+ "level": "L1",
+ "started": "2026-12-30T20:09:20",
+ "wall_s": 3.04,
+ "observation": {
+  "detected": true,
+  "reported": false,
+  "contained": false,
+  "recovered": true
+ }
+}

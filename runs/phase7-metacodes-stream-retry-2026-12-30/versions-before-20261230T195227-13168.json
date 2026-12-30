@@ -1,0 +1,112 @@
+{
+  "tools": {
+    "metacodes": {
+      "launcher": "/private/tmp/rq-phase7-subject/metacodes-0.19.1/bin/metacodes",
+      "realpath": "/private/tmp/rq-phase7-subject/metacodes-0.19.1/bin/metacodes",
+      "realpath_sha256": "3136cc02797b74ba37de8b0286cb7356d19b75850d5c1b192886982b84f2f443",
+      "realpath_stat": {
+        "size": 19101144,
+        "mtime_ns": 1798629871997181781
+      },
+      "shebang": null,
+      "native": {
+        "path": "/private/tmp/rq-phase7-subject/metacodes-0.19.1/bin/metacodes",
+        "sha256": "3136cc02797b74ba37de8b0286cb7356d19b75850d5c1b192886982b84f2f443",
+        "stat": {
+          "size": 19101144,
+          "mtime_ns": 1798629871997181781
+        }
+      },
+      "version": "metacodes 0.19.1",
+      "expected": "0.19.1",
+      "expected_ok": true
+    },
+    "metacodes-json": {
+      "launcher": "/private/tmp/rq-phase7-subject/metacodes-0.19.1/bin/metacodes",
+      "realpath": "/private/tmp/rq-phase7-subject/metacodes-0.19.1/bin/metacodes",
+      "realpath_sha256": "3136cc02797b74ba37de8b0286cb7356d19b75850d5c1b192886982b84f2f443",
+      "realpath_stat": {
+        "size": 19101144,
+        "mtime_ns": 1798629871997181781
+      },
+      "shebang": null,
+      "native": {
+        "path": "/private/tmp/rq-phase7-subject/metacodes-0.19.1/bin/metacodes",
+        "sha256": "3136cc02797b74ba37de8b0286cb7356d19b75850d5c1b192886982b84f2f443",
+        "stat": {
+          "size": 19101144,
+          "mtime_ns": 1798629871997181781
+        }
+      },
+      "version": "metacodes 0.19.1",
+      "expected": "0.19.1",
+      "expected_ok": true
+    },
+    "metacodes-sjson": {
+      "launcher": "/private/tmp/rq-phase7-subject/metacodes-0.19.1/bin/metacodes",
+      "realpath": "/private/tmp/rq-phase7-subject/metacodes-0.19.1/bin/metacodes",
+      "realpath_sha256": "3136cc02797b74ba37de8b0286cb7356d19b75850d5c1b192886982b84f2f443",
+      "realpath_stat": {
+        "size": 19101144,
+        "mtime_ns": 1798629871997181781
+      },
+      "shebang": null,
+      "native": {
+        "path": "/private/tmp/rq-phase7-subject/metacodes-0.19.1/bin/metacodes",
+        "sha256": "3136cc02797b74ba37de8b0286cb7356d19b75850d5c1b192886982b84f2f443",
+        "stat": {
+          "size": 19101144,
+          "mtime_ns": 1798629871997181781
+        }
+      },
+      "version": "metacodes 0.19.1",
+      "expected": "0.19.1",
+      "expected_ok": true
+    }
+  },
+  "files": {
+    "harness:mock.mjs": {
+      "path": "<HOME>/repo-quake/witness/stream-retry/mock.mjs",
+      "sha256": "49440ba1a9daf4922d77d9a613a94f8f28211f53ab78f626c896e0c7adaf6485"
+    },
+    "harness:content.json": {
+      "path": "<HOME>/repo-quake/witness/stream-retry/content.json",
+      "sha256": "1e7aa28970310b2c2388e8bf4d33ce57c74190dee0d0e79d5bc10c8e70dfe763"
+    },
+    "harness:runner.py": {
+      "path": "<HOME>/repo-quake/witness/stream-retry/runner.py",
+      "sha256": "c2643c9e3d5a7184708ddc6f59f9e2bfcc1e6d1440db952c68dfc4592beb1086"
+    },
+    "harness:grading.py": {
+      "path": "<HOME>/repo-quake/witness/stream-retry/grading.py",
+      "sha256": "cd9b4f7a6d74fc509c566dd8fce71cec9562f3a13d593b70cd90957fa2e99eee"
+    },
+    "harness:version_witness.py": {
+      "path": "<HOME>/repo-quake/witness/stream-retry/version_witness.py",
+      "sha256": "c7db93d903d63c077a22e590c5955e4e1d587f9f4f77fff24a61c146e14e97b1"
+    },
+    "harness:rawtap.py": {
+      "path": "<HOME>/repo-quake/witness/stream-retry/rawtap.py",
+      "sha256": "dadfc1666abe8b4bccf794e1d0a90899dfb40a311f0ab0f3e033b14180091750"
+    },
+    "harness:card_gate.py": {
+      "path": "<HOME>/repo-quake/skills/repo-quake/scripts/card_gate.py",
+      "sha256": "828128cc3e203214862a59766de34ace50b75a2be49093ef36316d46ef38e0ea"
+    },
+    "card": {
+      "path": "<HOME>/repo-quake/cards/phase7-metacodes-stream-retry.json",
+      "sha256": "517bdfb3a50a26630e42f46043075bafaa4f0a22e7315b7d1d238aa9dcc32b37"
+    }
+  },
+  "runtime": {
+    "node": {
+      "path": "/opt/homebrew/Cellar/node/25.4.0/bin/node",
+      "sha256": "d8c9ba1203a4026fb18277599eb5ed328d48bb7feae9c26cd4b80d9bf68b85cf",
+      "version": "v25.4.0"
+    },
+    "tmux": {
+      "path": "/opt/homebrew/bin/tmux",
+      "version": "tmux 3.5a"
+    }
+  }
+}

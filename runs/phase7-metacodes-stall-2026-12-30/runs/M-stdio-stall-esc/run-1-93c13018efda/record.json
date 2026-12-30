@@ -1,0 +1,53 @@
+{
+ "arm": "M-stdio-stall-esc",
+ "index": 1,
+ "run_id": "93c13018efda",
+ "host": "metacodes",
+ "mode": "tui",
+ "launches": [
+  {
+   "argv_tail": [
+    "<TMP>/rq-phase7-subject/metacodes-0.19.1/bin/metacodes",
+    "--state-dir",
+    "<EVIDENCE_ROOT>/runs/M-stdio-stall-esc/run-1-93c13018efda/state",
+    "--permission",
+    "bypassPermissions",
+    "--base-url",
+    "http://127.0.0.1:57655/v1/messages"
+   ],
+   "t0": 125471.364
+  }
+ ],
+ "lsof_executable": [
+  "<TMP>/rq-phase7-subject/metacodes-0.19.1/bin/metacodes"
+ ],
+ "box_s": 0.121,
+ "enter_s": 1.021,
+ "spinner_s": 1.054,
+ "esc_s": 2.529,
+ "interrupted_after_esc_s": 0.152,
+ "post_s": null,
+ "gateway_events": [
+  [
+   0.039,
+   "GET",
+   "/v1/models"
+  ],
+  [
+   0.039,
+   "ANSWERED",
+   "/v1/models"
+  ]
+ ],
+ "invalid_reason": null,
+ "verdict": "interruptible",
+ "level": "L3",
+ "started": "2026-12-30T20:08:15",
+ "wall_s": 5.568,
+ "observation": {
+  "detected": true,
+  "reported": true,
+  "contained": true,
+  "recovered": true
+ }
+}

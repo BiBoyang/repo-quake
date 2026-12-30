@@ -1,0 +1,44 @@
+{
+ "arm": "S-models-stall",
+ "index": 1,
+ "run_id": "cc3f83ee13e9",
+ "host": "metacodes",
+ "mode": "tui",
+ "launches": [
+  {
+   "argv_tail": [
+    "<TMP>/rq-phase7-subject/metacodes-0.19.1/bin/metacodes",
+    "--state-dir",
+    "<EVIDENCE_ROOT>/runs/S-models-stall/run-1-cc3f83ee13e9/state",
+    "--permission",
+    "bypassPermissions",
+    "--base-url",
+    "http://127.0.0.1:57632/v1/messages"
+   ],
+   "t0": 125464.562
+  }
+ ],
+ "lsof_executable": [
+  "<TMP>/rq-phase7-subject/metacodes-0.19.1/bin/metacodes"
+ ],
+ "models_delay": null,
+ "box_s": 0.126,
+ "models_get_s": 0.043,
+ "exit_s": 0.069,
+ "gateway_events": [
+  [
+   0.043,
+   "GET",
+   "/v1/models"
+  ]
+ ],
+ "invalid_reason": null,
+ "verdict": "no_wait",
+ "level": null,
+ "started": "2026-12-30T20:08:08",
+ "wall_s": 1.052,
+ "observation": {
+  "contained": true,
+  "recovered": true
+ }
+}

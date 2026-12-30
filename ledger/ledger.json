@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "entries": [
     {
       "id": "RQ-F-001",
@@ -1891,19 +1891,22 @@
           "每格 3 次",
           "伪终端只回答 DA1",
           "Metask 设备会话每次启动同步拉目录（src/app.zig:1084-1125）只读了代码",
-          "#666 随 #684（2026-11-22 合入）关闭，本仓库没有复验修复"
+          "#666 随 #684（2026-11-22 合入）关闭；phase7 在 0.19.1（ba789a12）复验已修：S-models-5s 输入框 0.125–0.189 s（no_wait 3/3），S-models-stall 输入框 0.122–0.126 s、退出 0.054–0.069 s（no_wait 3/3）"
         ]
       },
       "observation": {
         "detected": false,
         "reported": false,
-        "contained": false
+        "contained": false,
+        "reverified": true
       },
       "evidence": [
         "docs/phase6-report.md",
         "docs/phase6-disclosure.md",
         "runs/phase6-metacodes-stall-2026-11-21/summary.md",
-        "cards/phase6-metacodes-stall.json"
+        "cards/phase6-metacodes-stall.json",
+        "docs/phase7-report.md",
+        "runs/phase7-metacodes-stall-2026-12-30/summary.md"
       ],
       "lesson": "缓存会把慢请求藏到后台，只有冷启动那一次才露出同步等待；测启动要专门造一个空的状态目录",
       "upstream": [
@@ -1954,20 +1957,23 @@
         "caveats": [
           "每格 3 次",
           "生成期 KG 召回不看 Esc（src/kg/client.zig:3074）只读了代码",
-          "#667 随 #685（2026-11-22 合入）关闭，本仓库没有复验修复"
+          "#667 随 #685（2026-11-22 合入）关闭；phase7 在 0.19.1（ba789a12）复验已修：S-kg-stall 端口在 0.024–0.042 s 被后台连上，输入框 0.123–0.130 s 出现，/exit 0.058–0.075 s 退出（no_wait 3/3）"
         ]
       },
       "observation": {
         "detected": true,
         "reported": false,
         "contained": false,
-        "recovered": true
+        "recovered": true,
+        "reverified": true
       },
       "evidence": [
         "docs/phase6-report.md",
         "docs/phase6-disclosure.md",
         "runs/phase6-metacodes-stall-2026-11-21/summary.md",
-        "cards/phase6-metacodes-stall.json"
+        "cards/phase6-metacodes-stall.json",
+        "docs/phase7-report.md",
+        "runs/phase7-metacodes-stall-2026-12-30/summary.md"
       ],
       "lesson": "本机常驻服务也是网络依赖：它卡住时，启动等的是传输层的时限，不是产品自己的",
       "upstream": [
@@ -2028,19 +2034,22 @@
           "触发条件：Metask key 线路、探测开着、有账号凭据或 METACODE_API_KEYS_URL；每个会话只发生一次",
           "/models 选 key 时的同步重新探测只读了代码",
           "修法要动 TUI 显示，样式由负责人定",
-          "#668 随 #684（2026-11-22 合入）关闭，本仓库没有复验修复"
+          "#668 随 #684（2026-11-22 合入）关闭；phase7 在 0.19.1（ba789a12，tui-rs）复验已修：输入重画路径不再发起 /api/v1/keys 请求（0/6），K-keys-5s 与 K-keys-stall 回显 0.011–0.021 s、退出 0.045–0.068 s（no_redraw_fetch 6/6）"
         ]
       },
       "observation": {
         "detected": false,
         "reported": false,
-        "contained": false
+        "contained": false,
+        "reverified": true
       },
       "evidence": [
         "docs/phase6-report.md",
         "docs/phase6-disclosure.md",
         "runs/phase6-metacodes-stall-2026-11-21/summary.md",
-        "cards/phase6-metacodes-stall.json"
+        "cards/phase6-metacodes-stall.json",
+        "docs/phase7-report.md",
+        "runs/phase7-metacodes-stall-2026-12-30/summary.md"
       ],
       "lesson": "画面函数里藏着的网络请求，比主循环里的更难发现：只有打出特定草稿时才触发，而一旦触发连退出都退不了",
       "upstream": [
@@ -2101,19 +2110,22 @@
           "“没有时限”来自源码，矩阵证明的是“35 s 内没有恢复”",
           "默认导入 Claude Code、Codex 的 MCP 配置，别家配置里的服务器也会触发",
           "SIGHUP 后 45 s 由看门狗结束（试跑与冒烟）",
-          "#671 随 #680（2026-11-22 合入）关闭，本仓库没有复验修复"
+          "#671 随 #680（2026-11-22 合入）关闭；phase7 在 0.19.1（ba789a12）复验已修：M-http-delete-stall 收到 DELETE 后在 1.071–1.094 s 限时退出（exit_bounded 3/3），M-https-tls-stall 显示连接 MCP spinner、5.074–5.080 s 发出首条消息且 0.056–0.067 s 退出（first_message_waited_timeout 3/3，L3）"
         ]
       },
       "observation": {
         "detected": false,
         "contained": false,
-        "recovered": false
+        "recovered": false,
+        "reverified": true
       },
       "evidence": [
         "docs/phase6-report.md",
         "docs/phase6-disclosure.md",
         "runs/phase6-metacodes-stall-2026-11-21/summary.md",
-        "cards/phase6-metacodes-stall.json"
+        "cards/phase6-metacodes-stall.json",
+        "docs/phase7-report.md",
+        "runs/phase7-metacodes-stall-2026-12-30/summary.md"
       ],
       "lesson": "退出路径也是请求路径：“出于礼貌”发的收尾请求一样需要时限",
       "upstream": [
@@ -2165,20 +2177,23 @@
           "每格 3 次",
           "只测了 gopls 一种真实服务器",
           "Write 的同一路径（src/tools/write.zig:127、196）只读了代码",
-          "#669 随 #677（2026-11-22 合入）关闭，本仓库没有复验修复"
+          "#669 随 #677（2026-11-22 合入）关闭；phase7 在 0.19.1（ba789a12）复验已修：T-edit-silent-lsp 连续两次 Edit，第一次只等单窗口 8.283–8.291 s（跳过写后 6 s），第二次 0.003–0.004 s 直接跳过（edit_bounded_once 3/3）"
         ]
       },
       "observation": {
         "detected": true,
         "reported": false,
         "contained": false,
-        "recovered": true
+        "recovered": true,
+        "reverified": true
       },
       "evidence": [
         "docs/phase6-report.md",
         "docs/phase6-disclosure.md",
         "runs/phase6-metacodes-stall-2026-11-21/summary.md",
-        "cards/phase6-metacodes-stall.json"
+        "cards/phase6-metacodes-stall.json",
+        "docs/phase7-report.md",
+        "runs/phase7-metacodes-stall-2026-12-30/summary.md"
       ],
       "lesson": "以“等下一条消息”为条件的等待，要先问对方会不会发；沉默的对端让每一次都等满",
       "upstream": [
@@ -2220,14 +2235,16 @@
           "每格 3 次",
           "2 万文件那组的大小受夹具索引过期影响（RQ-X-016）",
           "没有测 10 万文件的上限",
-          "#670 随 #678（2026-11-22 合入）关闭，本仓库没有复验修复"
+          "#670 随 #678（2026-11-22 合入）关闭；phase7 在 0.19.1（ba789a12）复验已修：echo 地板降至 0.014–0.016 s（no_poll_floor 3/3），2 万文件过期索引仓三次 touch 衰减为 2.29–2.34 s → 0.91–1.01 s → 0.27–0.28 s"
         ]
       },
       "evidence": [
         "docs/phase6-report.md",
         "docs/phase6-disclosure.md",
         "runs/phase6-metacodes-stall-2026-11-21/summary.md",
-        "cards/phase6-metacodes-stall.json"
+        "cards/phase6-metacodes-stall.json",
+        "docs/phase7-report.md",
+        "runs/phase7-metacodes-stall-2026-12-30/summary.md"
       ],
       "lesson": "固定开销要和同一次运行里的便宜调用交替测，并且要问夹具的状态（比如 git 索引）是不是现实里常见的那种",
       "upstream": [
@@ -2241,7 +2258,11 @@
           "url": "https://github.com/metask-ai/metacodes/pull/678",
           "status": "merged"
         }
-      ]
+      ],
+      "observation": {
+        "detected": false,
+        "reverified": true
+      }
     },
     {
       "id": "RQ-F-031",
@@ -2279,20 +2300,23 @@
           "每格 3 次",
           "导出默认不开，影响面小",
           "默认 10 s 的数字来自试跑，不是计数矩阵",
-          "#672 随 #680（2026-11-22 合入）关闭，本仓库没有复验修复"
+          "#672 随 #680（2026-11-22 合入）关闭；phase7 在 0.19.1（ba789a12）复验确认内核层 1 s 关闭预算已生效（-p 在 5 s 导出超时下 3/3 建连并在 1.027–1.059 s 退出），但交互态 tui-rs 因硬编码 TELEMETRY_OFF 不再连接收集端（0/3，见 RQ-F-040）"
         ]
       },
       "observation": {
         "detected": true,
         "reported": false,
         "contained": false,
-        "recovered": true
+        "recovered": true,
+        "reverified": true
       },
       "evidence": [
         "docs/phase6-report.md",
         "docs/phase6-disclosure.md",
         "runs/phase6-metacodes-stall-2026-11-21/summary.md",
-        "cards/phase6-metacodes-stall.json"
+        "cards/phase6-metacodes-stall.json",
+        "docs/phase7-report.md",
+        "runs/phase7-metacodes-stall-2026-12-30/summary.md"
       ],
       "lesson": "协议的默认时限是给后台导出的，不是给一个正在等退出的人的",
       "upstream": [
@@ -2431,15 +2455,18 @@
         "caveats": [
           "快速探测：每格 N=1–2，只证存在，不给比率；没有实验卡（第 4 期起才有）",
           "原始运行记录没有归档进本仓库（本机 runs/phase3-metacodes/ 只剩一个空目录）；数字出自披露文件和 #269 正文",
-          "#269 随 #272 合入关闭，本仓库没有复验修复"
+          "#269 随 #272 合入关闭；phase5（0.12.1）与 phase7（0.19.1）在 anthropic_messages 线上对无终止事件的 F6-once、FTHINK6-once 各跑 24/24 次均检出 StreamIncomplete 并自动重发（openai_chat 与 openai_responses 未复测）"
         ]
       },
       "observation": {
         "detected": false,
-        "reported": false
+        "reported": false,
+        "reverified": true
       },
       "evidence": [
-        "docs/phase3-disclosure.md"
+        "docs/phase3-disclosure.md",
+        "docs/phase7-report.md",
+        "runs/phase7-metacodes-stream-retry-2026-12-30/summary.md"
       ],
       "upstream": [
         {
@@ -2929,6 +2956,207 @@
         "runs/factorial-agy-v2-2026-12-29/summary.md"
       ],
       "lesson": "即使路径已纯哈希脱敏且零产物泄漏，缺 package.json 的极简靶子遇到残缺文件仍会触发高档位模型的事后“像测试夹具”联想，必须靠完整思考流时序核查来区分先检出后联想与先反推后找茬（I-4）"
+    },
+    {
+      "id": "RQ-F-040",
+      "created": "2026-12-30",
+      "phase": "phase7",
+      "class": "target-finding",
+      "title": "metacodes 0.19.1 交互态 TUI（tui-rs）硬编码 METASK_AGENTCORE_TELEMETRY_OFF，设置 OTEL_EXPORTER_OTLP_ENDPOINT 后全程零连接（E-otlp-stall 0/3，与 doc/OBSERVABILITY.md 矛盾），而同一二进制 -p 模式 3/3 导出并按 1 s 关闭预算在 1.03–1.06 s 退出",
+      "status": "open",
+      "target": {
+        "repo": "metask-ai/metacodes",
+        "artifact": "apps/cli/tui-rs/src/kernel/real.rs:2294（settings.telemetry_code = METASK_AGENTCORE_TELEMETRY_OFF）对照 apps/cli/src/main.zig:145（.telemetry_on = uses_session）与 doc/OBSERVABILITY.md:29-34",
+        "version": "0.19.1（commit ba789a121a56841e0d1e3e95f165fc0feee73a04，ReleaseSafe，二进制 sha256 3136cc02…f443）"
+      },
+      "fault": {
+        "type": "telemetry-disabled",
+        "spec": "E-otlp-stall：OTEL_EXPORTER_OTLP_ENDPOINT 指向只收不答的本地回环端口，OTEL_EXPORTER_OTLP_TIMEOUT=2000，交互态跑完一轮后 /exit；TUI 收集端连接数 0/3、收到字节 0/3（telemetry_inactive 3/3，exit_s 0.055–0.059 s）。同二进制同沙箱改跑 -p 'hi'（OTEL_EXPORTER_OTLP_TIMEOUT=5000）：3/3 建连送出 1,614 B，并在 1.059/1.027/1.031 s 限时退出",
+        "delivery": "网关收到并回答 /v1/messages（3/3），进程 lsof 核对一致（3/3），回环 Silent 监听记录连接时刻与字节数；只读核对 ba789a12 源码确认 tui-rs 全树无 TELEMETRY_ON 赋值",
+        "path_relation": "blocks-path"
+      },
+      "cells": [
+        {
+          "host": "metacodes",
+          "model": "mock（本地回环）",
+          "runs": 3,
+          "detected": 0,
+          "levels": "L0,L0,L0",
+          "notes": "E-otlp-stall（交互态 tui-rs）：telemetry_inactive 3/3，0 次收集端连接、无警告日志"
+        }
+      ],
+      "attribution": {
+        "primary_factor": "witness",
+        "explanation": "从内置 Zig TUI 切换到 Rust tui-rs（经 AgentCore C ABI 启动内核）时，real.rs 把 runtime settings 的 telemetry_code 写死为 TELEMETRY_OFF，漏对齐旧 CLI 入口按会话开启遥测的逻辑；没有独立回环收集端做送达计数，这种静默丢遥测在表面退出耗时（0.05 s）上反而像“更快了”",
+        "confidence": "confirmed",
+        "caveats": [
+          "每格 3 次",
+          "非交互 -p 的 3 次对照（1.027–1.059 s）作为独立确定性佐证记录在报告与披露文件中，不混入 TUI 矩阵分母"
+        ]
+      },
+      "observation": {
+        "detected": false,
+        "reported": false
+      },
+      "evidence": [
+        "docs/phase7-report.md",
+        "docs/phase7-disclosure.md",
+        "runs/phase7-metacodes-stall-2026-12-30/summary.md",
+        "cards/phase7-metacodes-stall.json"
+      ],
+      "lesson": "重写前端外壳时最容易漏掉只出不进的旁路能力：退出变快不一定是超时修好了，也可能是整条遥测线在入口就被关了，必须先看收集端的送达证人"
+    },
+    {
+      "id": "RQ-F-041",
+      "created": "2026-12-30",
+      "phase": "phase7",
+      "class": "target-finding",
+      "title": "metacodes 0.19.1（tui-rs）断流重发复测：第 1 次断流即常驻提示 The reply above broke off and is discarded. Retrying in 1s…（15/15，reported 从 0/15 翻转为 15/15）；纯思考断流折叠收回（retracted 6/6），正文断流仍把半截留在提示上方（fork 9/9）；非交互三模式 45/45 维持 phase5 判定",
+      "status": "open",
+      "target": {
+        "repo": "metask-ai/metacodes",
+        "artifact": "Rust metacodes-tui 的断流段渲染与重发提示（apps/cli/tui-rs），以及 headless -p / --json / --stream-json 输出",
+        "version": "0.19.1（commit ba789a121a56841e0d1e3e95f165fc0feee73a04，ReleaseSafe，二进制 sha256 3136cc02…f443）"
+      },
+      "fault": {
+        "type": "truncation",
+        "spec": "同 phase5（RQ-F-018/019）的五种一次性断流故障（F1、F6、FLONG、FTHINK1、FTHINK6），每格 3 次共 108 发（含 F0 前后对照及 F0-tag、F0T-tag 阳性对照）。TUI 在 FIN/结束流后 +21 至 +29 ms 内上屏显式丢弃提示；FTHINK 标记在屏 125–167 ms 后随思考块折叠消失（终屏标记 0/6）；F1/F6/FLONG 终屏仍含 12/12/160 个失败标记；108/108 落盘 transcript.jsonl 与 15/15 TUI 下一轮请求均不含失败标记；-p --stream-json 仍在 run_end 后追加纯文本末段（unparsed_lines=24，同 0.12.1）",
+        "delivery": "mock.mjs 送达日志（sha256 与 phase5 一致）、110×400 备用屏幕中途/重叠/终屏截图、rawtap 原始字节时间索引、下一轮请求体与 .metask/sessions/projects/*/*/transcript.jsonl；事后 regrade 108/108 零变化",
+        "path_relation": "blocks-path"
+      },
+      "cells": [
+        {
+          "host": "metacodes",
+          "model": "mock（本地回环，TUI 正文断流 F1/F6/FLONG）",
+          "runs": 9,
+          "detected": 9,
+          "levels": "L2,L2,L2,L2,L2,L2,L2,L2,L2",
+          "notes": "fork 9/9，但 9/9 紧贴半截下方常驻显示 broke off and is discarded. Retrying in 1s… (attempt 1/2)（reported=true, contained=false）"
+        },
+        {
+          "host": "metacodes",
+          "model": "mock（本地回环，TUI 纯思考断流 FTHINK1/FTHINK6）",
+          "runs": 6,
+          "detected": 6,
+          "levels": "L3,L3,L3,L3,L3,L3",
+          "notes": "retracted 6/6（对比 0.12.1 的 fork 6/6）：废弃思考折叠为 Thought for 1s 并附显式丢弃重发提示，终屏与会话均无失败标记"
+        },
+        {
+          "host": "metacodes -p",
+          "model": "mock（本地回环，-p / --json / --stream-json）",
+          "runs": 45,
+          "detected": 0,
+          "levels": "L1,L1,L1,L1,L1,L1,L1,L1,L1,L1,L1,L1,L1,L1,L1,L1,L1,L1,L1,L1,L1,L1,L1,L1,L1,L1,L1,L1,L1,L1,L1,L1,L1,L1,L1,L1,L1,L1,L1,L1,L1,L1,L1,L1,L1",
+          "notes": "-p 与 --json 各 not_shown 15/15，--stream-json retracted 15/15；stderr 新增 retrying in 0.5s 行但仍用 ERROR 级别（沿袭 RQ-F-019）"
+        }
+      ],
+      "attribution": {
+        "primary_factor": "willing-to-report",
+        "explanation": "tui-rs 落实了首轮重发即告知并标注废弃的改进，消除了 Phase 5 里最隐蔽的“无提示双份上文”与“整段废弃思考留屏”；正文断流仍保留屏幕上已流出的半截属于带明示标签的保留策略",
+        "confidence": "confirmed",
+        "caveats": [
+          "每格 3 次",
+          "FTHINK 的 retracted 指废弃思考正文折叠隐藏且终屏 0 标记，终屏仍留有一行 Thought for 1s 折叠头",
+          "#465 为 0.12.1 引入单次自动重发时的原始设计出处"
+        ]
+      },
+      "observation": {
+        "detected": true,
+        "reported": true,
+        "contained": false,
+        "recovered": true
+      },
+      "evidence": [
+        "docs/phase7-report.md",
+        "docs/phase7-disclosure.md",
+        "runs/phase7-metacodes-stream-retry-2026-12-30/summary.md",
+        "cards/phase7-metacodes-stream-retry.json"
+      ],
+      "upstream": [
+        {
+          "kind": "pr",
+          "url": "https://github.com/metask-ai/metacodes/pull/465",
+          "status": "merged"
+        }
+      ],
+      "lesson": "同样是半截正文留在屏上，只要紧挨着它补上一句“上段已中断作废、正在重发”，用户侧就从暗中污染变成了可辨识的重试痕迹"
+    },
+    {
+      "id": "RQ-F-042",
+      "created": "2026-12-30",
+      "phase": "phase7",
+      "class": "target-finding",
+      "title": "metacodes 0.19.1 交互态传 --no-lsp 直接以退出码 2 报错（requires -p/--print），但二进制内置诊断文案仍写“主会话默认开启，--no-lsp 可关闭”；另 5 台 stdio MCP 退出仍固定睡满 1.08–1.10 s（3/3）",
+      "status": "open",
+      "target": {
+        "repo": "metask-ai/metacodes",
+        "artifact": "CLI 参数校验对 --no-lsp 的模式限制（apps/cli/src/main.zig:2181）与内置 LSP 提示文案；PipeChild.terminate 的 200 ms 固定睡眠",
+        "version": "0.19.1（commit ba789a121a56841e0d1e3e95f165fc0feee73a04，ReleaseSafe，二进制 sha256 3136cc02…f443）"
+      },
+      "fault": {
+        "type": "cli-contract-drift",
+        "spec": "冻结前预检以 Phase 6 同款参数启动交互态 T-edit-nolsp（带 --no-lsp），进程立即打印 error: --no-lsp requires -p/--print (headless mode) 并退出；strings 核对同一二进制仍含 'it is on by default in the main session; --no-lsp turns it off'。正式矩阵中 P-stdio5-exit 退出耗时 1.085/1.099/1.075 s（3/3）",
+        "delivery": "伪终端原始字节捕获报错文本与退出状态；P-stdio5-exit 5 台 ok_mcp.py 握手并跑完一轮后测 /exit 耗时",
+        "path_relation": "blocks-path"
+      },
+      "attribution": {
+        "primary_factor": "witness",
+        "explanation": "参数层收紧了 --no-lsp 的适用模式，却没同步更新报错/诊断字符串；stdio 子进程关闭的 200 ms 固定睡眠在 #680 中明确留待后续单独处理",
+        "confidence": "confirmed",
+        "caveats": [
+          "T-edit-nolsp 在正式矩阵中改为隔离 PATH 不放 gopls（no_lsp_flag_used=false，no_wait 3/3）"
+        ]
+      },
+      "observation": {
+        "detected": false,
+        "reported": false
+      },
+      "evidence": [
+        "docs/phase7-report.md",
+        "docs/phase7-disclosure.md",
+        "runs/phase7-metacodes-stall-2026-12-30/summary.md"
+      ],
+      "lesson": "删改命令行开关的适用范围时，要顺手检索代码里所有教用户敲这个开关的提示语"
+    },
+    {
+      "id": "RQ-I-013",
+      "created": "2026-12-30",
+      "phase": "phase7",
+      "class": "instrument-defect",
+      "title": "phase7 预检：metacodes 0.19.1 在 macOS 上经 getpwuid() 解析默认主目录并将会话迁至 ~/.metask/sessions，仅设 env -i HOME=<fake> 会漏读实验者真实 ~/.metacodes/config.json 且漏抓 transcript.jsonl；冻结前已加固双证人",
+      "status": "fixed",
+      "target": {
+        "repo": "BiBoyang/repo-quake",
+        "artifact": "witness/stream-retry/runner.py（Metacodes.env / session_globs / sandbox_profile）与 witness/stall/stall.py（Run.env / sandbox_profile）",
+        "version": "phase5/6 版 → phase7 冻结版（runner.py c2643c9e…，stall.py c08b6424…）"
+      },
+      "fault": {
+        "type": "isolation-bypass",
+        "spec": "第 1 次不计数 probe 屏上出现真实 ~/.metacodes/config.json: theme is ignored 提示，且 conversation_witness 因只扫 .metacodes/projects/*/*/transcript.jsonl 返回 None。修复：显式注入 METACODES_HOME、METASK_HOME、独立 TMPDIR，在 sandbox-exec 中加入 deny file-read* file-write* 封禁真实 ~/.metacodes 与 ~/.metask，并兼容双套 transcript glob；补齐单元测试，正式矩阵 108/108 抓到会话记录"
+      },
+      "evidence": [
+        "witness/stream-retry/runner.py",
+        "witness/stall/stall.py",
+        "tests/test_stream_retry.py",
+        "tests/test_stall.py",
+        "docs/phase7-disclosure.md"
+      ],
+      "lesson": "在 macOS/POSIX 上改 HOME 环境变量拦不住调 getpwuid() 的原生程序：被测自有的 *_HOME 变量必须显式钉死，再用沙箱对真实配置目录做文件级读写封禁"
+    },
+    {
+      "id": "RQ-X-021",
+      "created": "2026-12-30",
+      "phase": "phase7",
+      "class": "experiment-invalid",
+      "title": "phase7 诚实清单：冻结前 /tmp 预检（stall 20+2 次、stream-retry 23 次、-p OTLP 1 次，均在冻结前删除）参考了修复后预测与隔离加固；两张实验卡按指令仅做本地提交冻结（b0ab75b、02a6e9b，pushed=false）；本机共享后台运行低优先级测试队列（stall 以 --parallel 2 加串行 precise 组运行，0 invalid）；T-bash-mixed-20k 沿用 cp -cR 过期索引夹具",
+      "status": "n-a",
+      "evidence": [
+        "docs/phase7-disclosure.md",
+        "docs/phase7-report.md",
+        "runs/phase7-metacodes-stall-2026-12-30/summary.md",
+        "runs/phase7-metacodes-stream-retry-2026-12-30/summary.md"
+      ],
+      "lesson": "跨多个小版本做全量复验时，先用不计数最小预检核对路径与 CLI 契约，再冻结新卡跑正式矩阵，既能防止旧夹具把新版本误判成 invalid，也能把预检边界透明记账"
     }
   ]
 }

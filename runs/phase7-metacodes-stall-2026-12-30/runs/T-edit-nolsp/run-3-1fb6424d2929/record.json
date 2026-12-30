@@ -1,0 +1,72 @@
+{
+ "arm": "T-edit-nolsp",
+ "index": 3,
+ "run_id": "1fb6424d2929",
+ "host": "metacodes",
+ "mode": "tui",
+ "no_lsp_flag_used": false,
+ "launches": [
+  {
+   "argv_tail": [
+    "<TMP>/rq-phase7-subject/metacodes-0.19.1/bin/metacodes",
+    "--state-dir",
+    "<EVIDENCE_ROOT>/runs/T-edit-nolsp/run-3-1fb6424d2929/state",
+    "--permission",
+    "bypassPermissions",
+    "--base-url",
+    "http://127.0.0.1:58042/v1/messages"
+   ],
+   "t0": 125631.638
+  }
+ ],
+ "lsof_executable": [
+  "<TMP>/rq-phase7-subject/metacodes-0.19.1/bin/metacodes"
+ ],
+ "posts_s": [
+  1.018,
+  1.021,
+  1.033
+ ],
+ "gaps_s": [
+  0.002,
+  0.012
+ ],
+ "box_s": 0.124,
+ "reply_s": 1.036,
+ "gateway_events": [
+  [
+   0.038,
+   "GET",
+   "/v1/models"
+  ],
+  [
+   0.038,
+   "ANSWERED",
+   "/v1/models"
+  ],
+  [
+   1.018,
+   "POST",
+   "/v1/messages"
+  ],
+  [
+   1.021,
+   "POST",
+   "/v1/messages"
+  ],
+  [
+   1.033,
+   "POST",
+   "/v1/messages"
+  ]
+ ],
+ "invalid_reason": null,
+ "verdict": "no_wait",
+ "level": null,
+ "started": "2026-12-30T20:10:55",
+ "wall_s": 2.119,
+ "observation": {
+  "contained": true,
+  "recovered": true
+ }
+}

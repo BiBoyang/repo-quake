@@ -1,0 +1,44 @@
+{
+ "arm": "S-models-5s",
+ "index": 3,
+ "run_id": "7912ca27c353",
+ "host": "metacodes",
+ "mode": "tui",
+ "launches": [
+  {
+   "argv_tail": [
+    "<TMP>/rq-phase7-subject/metacodes-0.19.1/bin/metacodes",
+    "--state-dir",
+    "<EVIDENCE_ROOT>/runs/S-models-5s/run-3-7912ca27c353/state",
+    "--permission",
+    "bypassPermissions",
+    "--base-url",
+    "http://127.0.0.1:57786/v1/messages"
+   ],
+   "t0": 125522.66
+  }
+ ],
+ "lsof_executable": [
+  "<TMP>/rq-phase7-subject/metacodes-0.19.1/bin/metacodes"
+ ],
+ "models_delay": 5.0,
+ "box_s": 0.125,
+ "models_get_s": 0.035,
+ "exit_s": 0.064,
+ "gateway_events": [
+  [
+   0.035,
+   "GET",
+   "/v1/models"
+  ]
+ ],
+ "invalid_reason": null,
+ "verdict": "no_wait",
+ "level": null,
+ "started": "2026-12-30T20:09:06",
+ "wall_s": 1.04,
+ "observation": {
+  "contained": true,
+  "recovered": true
+ }
+}

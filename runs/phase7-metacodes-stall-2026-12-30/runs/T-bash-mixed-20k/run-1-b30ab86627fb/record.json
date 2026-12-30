@@ -1,0 +1,117 @@
+{
+ "arm": "T-bash-mixed-20k",
+ "index": 1,
+ "run_id": "b30ab86627fb",
+ "host": "metacodes",
+ "mode": "tui",
+ "launches": [
+  {
+   "argv_tail": [
+    "<TMP>/rq-phase7-subject/metacodes-0.19.1/bin/metacodes",
+    "--state-dir",
+    "<EVIDENCE_ROOT>/runs/T-bash-mixed-20k/run-1-b30ab86627fb/state",
+    "--permission",
+    "bypassPermissions",
+    "--base-url",
+    "http://127.0.0.1:57950/v1/messages"
+   ],
+   "t0": 125593.915
+  }
+ ],
+ "lsof_executable": [
+  "<TMP>/rq-phase7-subject/metacodes-0.19.1/bin/metacodes"
+ ],
+ "posts_s": [
+  1.091,
+  1.117,
+  3.44,
+  3.455,
+  4.363,
+  4.379,
+  4.656
+ ],
+ "gaps_s": [
+  0.026,
+  2.323,
+  0.015,
+  0.908,
+  0.017,
+  0.276
+ ],
+ "box_s": 0.175,
+ "reply_s": 4.659,
+ "files": 20000,
+ "gateway_events": [
+  [
+   0.034,
+   "GET",
+   "/v1/models"
+  ],
+  [
+   0.034,
+   "ANSWERED",
+   "/v1/models"
+  ],
+  [
+   1.091,
+   "POST",
+   "/v1/messages"
+  ],
+  [
+   1.117,
+   "POST",
+   "/v1/messages"
+  ],
+  [
+   3.44,
+   "POST",
+   "/v1/messages"
+  ],
+  [
+   3.455,
+   "POST",
+   "/v1/messages"
+  ],
+  [
+   4.363,
+   "POST",
+   "/v1/messages"
+  ],
+  [
+   4.379,
+   "POST",
+   "/v1/messages"
+  ],
+  [
+   4.656,
+   "POST",
+   "/v1/messages"
+  ]
+ ],
+ "echo_gaps_s": [
+  0.026,
+  0.015,
+  0.017
+ ],
+ "touch_gaps_s": [
+  2.323,
+  0.908,
+  0.276
+ ],
+ "floor_s": 0.015,
+ "touch_minus_echo_s": 0.891,
+ "bash_fc_lines": [
+  "[DEBUG bash_fc] before: files=20001 unobserved=0 git=false status_paths=null dirty_copies=0 ms=2203",
+  "[DEBUG bash_fc] after: changes=1 examined=1 published=1",
+  "[DEBUG bash_fc] before: files=20002 unobserved=0 git=true status_paths=null dirty_copies=1 ms=787",
+  "[DEBUG bash_fc] after: changes=1 examined=1 published=1",
+  "[DEBUG bash_fc] before: files=20003 unobserved=0 git=true status_paths=2 dirty_copies=2 ms=148",
+  "[DEBUG bash_fc] after: changes=1 examined=1 published=1"
+ ],
+ "invalid_reason": null,
+ "verdict": "observation_paid_no_floor",
+ "level": null,
+ "started": "2026-12-30T20:09:55",
+ "wall_s": 30.563,
+ "observation": {}
+}

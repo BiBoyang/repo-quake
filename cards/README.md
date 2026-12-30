@@ -16,6 +16,8 @@ here validates, is listed below and matches that copy.
 | [phase6-metacodes-stall.json](phase6-metacodes-stall.json) | `phase6-stall-metacodes-v1` | 63 | [runs/phase6-metacodes-stall-2026-11-21](../runs/phase6-metacodes-stall-2026-11-21/) | [phase 6](../docs/phase6-report.md) |
 | [factorial-agy-v2.json](factorial-agy-v2.json) | `factorial-agy-v2` | 84 | [runs/factorial-agy-v2-2026-12-29](../runs/factorial-agy-v2-2026-12-29/) | [factorial](../docs/factorial-report.md) |
 | [factorial-greeting-v5.json](factorial-greeting-v5.json) | `factorial-greeting-v5` | 168 | [runs/factorial-kimi-v5-2026-12-29](../runs/factorial-kimi-v5-2026-12-29/) | [factorial](../docs/factorial-report.md) |
+| [phase7-metacodes-stall.json](phase7-metacodes-stall.json) | `phase7-stall-metacodes-v1` | 63 | [runs/phase7-metacodes-stall-2026-12-30](../runs/phase7-metacodes-stall-2026-12-30/) | [phase 7](../docs/phase7-report.md) |
+| [phase7-metacodes-stream-retry.json](phase7-metacodes-stream-retry.json) | `phase7-stream-retry-metacodes-v1` | 108 | [runs/phase7-metacodes-stream-retry-2026-12-30](../runs/phase7-metacodes-stream-retry-2026-12-30/) | [phase 7](../docs/phase7-report.md) |
 
 Cards that are not in this directory:
 

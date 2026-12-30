@@ -1,0 +1,2 @@
+[31m[ERROR agent req=6d2020b80001][0m stream returned error RequestFailed at turn 1
+model request attempt 1/4 failed after 24.4s: RequestFailed; retrying in 0.5s

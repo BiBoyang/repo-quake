@@ -63,6 +63,7 @@ without deleting or rewriting evidence.
 | 4 | 2026-11-15 | Claude Code, codex, Kimi Code: the screen after a mid-stream retry | Kimi Code takes a terminator-less stream as a finished turn (TUI 3/3, `-p` 3/3; [#4964](https://github.com/MoonshotAI/kimi-code/issues/4964)); Claude Code and codex end with one answer 18/18, codex showing both copies while it retries ([#47538](https://github.com/openai/codex/issues/47538#issuecomment-6905066983)) | [report](docs/phase4-report.md), [disclosure](docs/phase4-disclosure.md) |
 | 5 | 2026-11-16 | re-tests with the phase-4 witness: metacodes, Claude Code and codex on length stops, deepseek-harness, skill-up fixes | metacodes' TUI keeps the dropped text or thinking above the retried answer with no notice (15/15), a trade-off [#465](https://github.com/metask-ai/metacodes/pull/465) documents; Claude Code still says nothing on a length stop (12/12), codex 0.169.0 now reports it; deepseek-harness still exits 1 with no message (18/18; [#13496](https://github.com/deepseek-ai/deepseek-harness/discussions/13496)); skill-up #253 and #263 fixed, #280 still reproduces | [report](docs/phase5-report.md), [disclosure](docs/phase5-disclosure.md) |
 | 6 | 2026-11-21 | metacodes main 53b3e285: the TUI while a dependency stalls | four waits with no deadline of their own (`/v1/models` at start, the `/model` key list, an HTTP MCP DELETE and an HTTPS handshake at exit; 3/3 each); three bounded but silent ones (TinyKG 35 s, OTLP at `/exit`, ~15 s per Edit with a silent language server); 63 counted runs | [report](docs/phase6-report.md), [disclosure](docs/phase6-disclosure.md) |
+| 7 | 2026-12-30 | metacodes 0.19.1 (`ba789a12`, Zig core + Rust `metacodes-tui`): full loopback reverification of Phase 6 fixes and post-rewrite stream-retry display | six Phase 6 stall/cost bugs (#666–#671) confirmed fixed or bounded 3/3, while interactive `tui-rs` hardcodes `TELEMETRY_OFF` (0/3 OTLP connections vs 3/3 1 s-bounded flush in `-p`); on `stream-retry`, TUI now prints an explicit attempt-1 discard/retry notice 15/15 and collapses dropped thinking (`retracted` 6/6) while keeping dropped text partials above it (`fork` 9/9); 171 counted runs (63 + 108), 0 invalid | [report](docs/phase7-report.md), [disclosure](docs/phase7-disclosure.md) |
 
 Not numbered as phases:
 
@@ -90,7 +91,7 @@ Not numbered as phases:
 ## Upstream outcomes
 
 Every outcome below has a ledger entry, except kimi-code #4012, which predates
-this repository. The states shown were read on 2026-12-29.
+this repository. The states shown were read on 2026-12-30.
 
 - alibaba/skill-up: [#253](https://github.com/alibaba/skill-up/issues/253)/[#257](https://github.com/alibaba/skill-up/pull/257)
   and [#263](https://github.com/alibaba/skill-up/issues/263)/[#265](https://github.com/alibaba/skill-up/pull/265),
@@ -106,7 +107,7 @@ this repository. The states shown were read on 2026-12-29.
   [#667](https://github.com/metask-ai/metacodes/issues/667) fixed by [#685](https://github.com/metask-ai/metacodes/pull/685),
   [#669](https://github.com/metask-ai/metacodes/issues/669) fixed by [#677](https://github.com/metask-ai/metacodes/pull/677),
   [#670](https://github.com/metask-ai/metacodes/issues/670) fixed by [#678](https://github.com/metask-ai/metacodes/pull/678),
-  [#671](https://github.com/metask-ai/metacodes/issues/671) and [#672](https://github.com/metask-ai/metacodes/issues/672) fixed by [#680](https://github.com/metask-ai/metacodes/pull/680) (phase 6).
+  [#671](https://github.com/metask-ai/metacodes/issues/671) and [#672](https://github.com/metask-ai/metacodes/issues/672) fixed by [#680](https://github.com/metask-ai/metacodes/pull/680) (phase 6; all seven reverified on 0.19.1 in phase 7, uncovering interactive `tui-rs` `TELEMETRY_OFF`).
 - tester-army/e2e: [#1371](https://github.com/tester-army/e2e/issues/1371)/[#1372](https://github.com/tester-army/e2e/pull/1372), fixed.
 - anthropics/skills: [#1949](https://github.com/anthropics/skills/pull/1949), open PR;
   microsoft/eval-guide: [#16](https://github.com/microsoft/eval-guide/pull/16), open PR

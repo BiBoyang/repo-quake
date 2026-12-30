@@ -1,0 +1,117 @@
+{
+ "arm": "T-bash-mixed-1",
+ "index": 1,
+ "run_id": "f51e5146677b",
+ "host": "metacodes",
+ "mode": "tui",
+ "launches": [
+  {
+   "argv_tail": [
+    "<TMP>/rq-phase7-subject/metacodes-0.19.1/bin/metacodes",
+    "--state-dir",
+    "<EVIDENCE_ROOT>/runs/T-bash-mixed-1/run-1-f51e5146677b/state",
+    "--permission",
+    "bypassPermissions",
+    "--base-url",
+    "http://127.0.0.1:57916/v1/messages"
+   ],
+   "t0": 125569.292
+  }
+ ],
+ "lsof_executable": [
+  "<TMP>/rq-phase7-subject/metacodes-0.19.1/bin/metacodes"
+ ],
+ "posts_s": [
+  1.029,
+  1.046,
+  1.142,
+  1.158,
+  1.239,
+  1.254,
+  1.327
+ ],
+ "gaps_s": [
+  0.017,
+  0.096,
+  0.015,
+  0.081,
+  0.016,
+  0.073
+ ],
+ "box_s": 0.119,
+ "reply_s": 1.331,
+ "files": 1,
+ "gateway_events": [
+  [
+   0.033,
+   "GET",
+   "/v1/models"
+  ],
+  [
+   0.033,
+   "ANSWERED",
+   "/v1/models"
+  ],
+  [
+   1.029,
+   "POST",
+   "/v1/messages"
+  ],
+  [
+   1.046,
+   "POST",
+   "/v1/messages"
+  ],
+  [
+   1.142,
+   "POST",
+   "/v1/messages"
+  ],
+  [
+   1.158,
+   "POST",
+   "/v1/messages"
+  ],
+  [
+   1.239,
+   "POST",
+   "/v1/messages"
+  ],
+  [
+   1.254,
+   "POST",
+   "/v1/messages"
+  ],
+  [
+   1.327,
+   "POST",
+   "/v1/messages"
+  ]
+ ],
+ "echo_gaps_s": [
+  0.017,
+  0.015,
+  0.016
+ ],
+ "touch_gaps_s": [
+  0.096,
+  0.081,
+  0.073
+ ],
+ "floor_s": 0.015,
+ "touch_minus_echo_s": 0.065,
+ "bash_fc_lines": [
+  "[DEBUG bash_fc] before: files=2 unobserved=0 git=true status_paths=null dirty_copies=0 ms=72",
+  "[DEBUG bash_fc] after: changes=1 examined=1 published=1",
+  "[DEBUG bash_fc] before: files=3 unobserved=0 git=true status_paths=3 dirty_copies=1 ms=53",
+  "[DEBUG bash_fc] after: changes=1 examined=1 published=1",
+  "[DEBUG bash_fc] before: files=4 unobserved=0 git=true status_paths=4 dirty_copies=2 ms=48",
+  "[DEBUG bash_fc] after: changes=1 examined=1 published=1"
+ ],
+ "invalid_reason": null,
+ "verdict": "no_poll_floor",
+ "level": null,
+ "started": "2026-12-30T20:09:53",
+ "wall_s": 2.46,
+ "observation": {}
+}

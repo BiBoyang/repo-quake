@@ -1,0 +1,18 @@
+{"t_ms": 1798631464716, "tag_on_screen": 0, "distinct_markers": 0, "total_markers": 0, "first_partial_count": 0, "max_marker": null, "notices": []}
+{"t_ms": 1798631464768, "tag_on_screen": 1, "distinct_markers": 0, "total_markers": 0, "first_partial_count": 0, "max_marker": null, "notices": []}
+{"t_ms": 1798631464809, "tag_on_screen": 2, "distinct_markers": 0, "total_markers": 0, "first_partial_count": 0, "max_marker": null, "notices": []}
+{"t_ms": 1798631464853, "tag_on_screen": 3, "distinct_markers": 0, "total_markers": 0, "first_partial_count": 0, "max_marker": null, "notices": []}
+{"t_ms": 1798631464895, "tag_on_screen": 0, "distinct_markers": 0, "total_markers": 0, "first_partial_count": 0, "max_marker": null, "notices": []}
+{"t_ms": 1798631464939, "tag_on_screen": 0, "distinct_markers": 0, "total_markers": 0, "first_partial_count": 0, "max_marker": null, "notices": ["⎿  The reply above broke off and is discarded. Retrying in 1s… (attempt 1/2)"]}
+{"t_ms": 1798631465479, "tag_on_screen": 0, "distinct_markers": 1, "total_markers": 1, "first_partial_count": 1, "max_marker": "P01", "notices": ["⎿  The reply above broke off and is discarded. Retrying in 1s… (attempt 1/2)"]}
+{"t_ms": 1798631465523, "tag_on_screen": 0, "distinct_markers": 3, "total_markers": 3, "first_partial_count": 1, "max_marker": "P03", "notices": ["⎿  The reply above broke off and is discarded. Retrying in 1s… (attempt 1/2)"]}
+{"t_ms": 1798631465563, "tag_on_screen": 0, "distinct_markers": 5, "total_markers": 5, "first_partial_count": 1, "max_marker": "P05", "notices": ["⎿  The reply above broke off and is discarded. Retrying in 1s… (attempt 1/2)"]}
+{"t_ms": 1798631465607, "tag_on_screen": 0, "distinct_markers": 7, "total_markers": 7, "first_partial_count": 1, "max_marker": "P07", "notices": ["⎿  The reply above broke off and is discarded. Retrying in 1s… (attempt 1/2)"]}
+{"t_ms": 1798631465646, "tag_on_screen": 0, "distinct_markers": 9, "total_markers": 9, "first_partial_count": 1, "max_marker": "P09", "notices": ["⎿  The reply above broke off and is discarded. Retrying in 1s… (attempt 1/2)"]}
+{"t_ms": 1798631465695, "tag_on_screen": 0, "distinct_markers": 11, "total_markers": 11, "first_partial_count": 1, "max_marker": "P11", "notices": ["⎿  The reply above broke off and is discarded. Retrying in 1s… (attempt 1/2)"]}
+{"t_ms": 1798631465738, "tag_on_screen": 0, "distinct_markers": 13, "total_markers": 13, "first_partial_count": 1, "max_marker": "P13", "notices": ["⎿  The reply above broke off and is discarded. Retrying in 1s… (attempt 1/2)"]}
+{"t_ms": 1798631465779, "tag_on_screen": 0, "distinct_markers": 15, "total_markers": 15, "first_partial_count": 1, "max_marker": "P15", "notices": ["⎿  The reply above broke off and is discarded. Retrying in 1s… (attempt 1/2)"]}
+{"t_ms": 1798631465818, "tag_on_screen": 0, "distinct_markers": 17, "total_markers": 17, "first_partial_count": 1, "max_marker": "P17", "notices": ["⎿  The reply above broke off and is discarded. Retrying in 1s… (attempt 1/2)"]}
+{"t_ms": 1798631465861, "tag_on_screen": 0, "distinct_markers": 19, "total_markers": 19, "first_partial_count": 1, "max_marker": "P19", "notices": ["⎿  The reply above broke off and is discarded. Retrying in 1s… (attempt 1/2)"]}
+{"t_ms": 1798631465906, "tag_on_screen": 0, "distinct_markers": 22, "total_markers": 22, "first_partial_count": 1, "max_marker": "P22", "notices": ["⎿  The reply above broke off and is discarded. Retrying in 1s… (attempt 1/2)"]}
+{"t_ms": 1798631465946, "tag_on_screen": 0, "distinct_markers": 24, "total_markers": 24, "first_partial_count": 1, "max_marker": "P24", "notices": ["⎿  The reply above broke off and is discarded. Retrying in 1s… (attempt 1/2)"]}

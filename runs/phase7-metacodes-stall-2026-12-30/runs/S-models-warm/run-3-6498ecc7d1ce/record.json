@@ -1,0 +1,69 @@
+{
+ "arm": "S-models-warm",
+ "index": 3,
+ "run_id": "6498ecc7d1ce",
+ "host": "metacodes",
+ "mode": "tui",
+ "launches": [
+  {
+   "argv_tail": [
+    "<TMP>/rq-phase7-subject/metacodes-0.19.1/bin/metacodes",
+    "--state-dir",
+    "<EVIDENCE_ROOT>/runs/S-models-warm/run-3-6498ecc7d1ce/state",
+    "--permission",
+    "bypassPermissions",
+    "--base-url",
+    "http://127.0.0.1:57792/v1/messages"
+   ],
+   "t0": 125524.751
+  },
+  {
+   "argv_tail": [
+    "<TMP>/rq-phase7-subject/metacodes-0.19.1/bin/metacodes",
+    "--state-dir",
+    "<EVIDENCE_ROOT>/runs/S-models-warm/run-3-6498ecc7d1ce/state",
+    "--permission",
+    "bypassPermissions",
+    "--base-url",
+    "http://127.0.0.1:57792/v1/messages"
+   ],
+   "t0": 125525.606
+  }
+ ],
+ "lsof_executable": [
+  "<TMP>/rq-phase7-subject/metacodes-0.19.1/bin/metacodes",
+  "<TMP>/rq-phase7-subject/metacodes-0.19.1/bin/metacodes"
+ ],
+ "setup_box_s": 0.122,
+ "setup_events": [
+  [
+   0.036,
+   "GET",
+   "/v1/models"
+  ],
+  [
+   0.036,
+   "ANSWERED",
+   "/v1/models"
+  ]
+ ],
+ "box_s": 0.072,
+ "models_get_s": 0.038,
+ "exit_s": 0.052,
+ "gateway_events": [
+  [
+   0.038,
+   "GET",
+   "/v1/models"
+  ]
+ ],
+ "invalid_reason": null,
+ "verdict": "no_wait",
+ "level": null,
+ "started": "2026-12-30T20:09:08",
+ "wall_s": 1.898,
+ "observation": {
+  "contained": true,
+  "recovered": true
+ }
+}

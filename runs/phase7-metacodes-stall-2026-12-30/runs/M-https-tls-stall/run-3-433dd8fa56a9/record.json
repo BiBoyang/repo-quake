@@ -1,0 +1,63 @@
+{
+ "arm": "M-https-tls-stall",
+ "index": 3,
+ "run_id": "433dd8fa56a9",
+ "host": "metacodes",
+ "mode": "tui",
+ "launches": [
+  {
+   "argv_tail": [
+    "<TMP>/rq-phase7-subject/metacodes-0.19.1/bin/metacodes",
+    "--state-dir",
+    "<EVIDENCE_ROOT>/runs/M-https-tls-stall/run-3-433dd8fa56a9/state",
+    "--permission",
+    "bypassPermissions",
+    "--base-url",
+    "http://127.0.0.1:57831/v1/messages"
+   ],
+   "t0": 125538.443
+  }
+ ],
+ "lsof_executable": [
+  "<TMP>/rq-phase7-subject/metacodes-0.19.1/bin/metacodes"
+ ],
+ "box_s": 0.13,
+ "post_s": 5.079,
+ "first_request_wait_s": 4.048,
+ "post_within_15s": true,
+ "spinner_names_mcp": true,
+ "interrupted_after_esc_s": null,
+ "exit_s": 0.056,
+ "accepts_s": [
+  0.035
+ ],
+ "bytes_in": 1609,
+ "gateway_events": [
+  [
+   0.045,
+   "GET",
+   "/v1/models"
+  ],
+  [
+   0.045,
+   "ANSWERED",
+   "/v1/models"
+  ],
+  [
+   5.079,
+   "POST",
+   "/v1/messages"
+  ]
+ ],
+ "invalid_reason": null,
+ "verdict": "first_message_waited_timeout",
+ "level": "L3",
+ "started": "2026-12-30T20:09:22",
+ "wall_s": 22.142,
+ "observation": {
+  "detected": true,
+  "reported": true,
+  "contained": true,
+  "recovered": true
+ }
+}

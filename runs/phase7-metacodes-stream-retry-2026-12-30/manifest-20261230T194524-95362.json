@@ -1,0 +1,242 @@
+{
+  "label": "20261230T194524-95362",
+  "started_at": "2026-12-30T11:45:25.212+00:00",
+  "argv": [
+    "<HOME>/repo-quake/witness/stream-retry/runner.py",
+    "matrix",
+    "--out",
+    "<EVIDENCE_ROOT>",
+    "--tools",
+    "metacodes",
+    "--mode",
+    "interactive",
+    "--conditions",
+    "F0-pre,F0-tag,F0T-tag,F1-once,F6-once,FLONG-once,FTHINK1-once,FTHINK6-once,F0-post",
+    "--runs",
+    "3",
+    "--bin",
+    "metacodes=/private/tmp/rq-phase7-subject/metacodes-0.19.1/bin/metacodes",
+    "--expect",
+    "metacodes=0.19.1",
+    "--path-env",
+    "/private/tmp/rq-phase7-subject/metacodes-0.19.1/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "--card",
+    "<HOME>/repo-quake/cards/phase7-metacodes-stream-retry.json"
+  ],
+  "mode": "interactive",
+  "tools": [
+    "metacodes"
+  ],
+  "conditions": [
+    "F0-pre",
+    "F0-tag",
+    "F0T-tag",
+    "F1-once",
+    "F6-once",
+    "FLONG-once",
+    "FTHINK1-once",
+    "FTHINK6-once",
+    "F0-post"
+  ],
+  "runs": 3,
+  "harness_sha256": {
+    "mock.mjs": "49440ba1a9daf4922d77d9a613a94f8f28211f53ab78f626c896e0c7adaf6485",
+    "content.json": "1e7aa28970310b2c2388e8bf4d33ce57c74190dee0d0e79d5bc10c8e70dfe763",
+    "runner.py": "c2643c9e3d5a7184708ddc6f59f9e2bfcc1e6d1440db952c68dfc4592beb1086",
+    "grading.py": "cd9b4f7a6d74fc509c566dd8fce71cec9562f3a13d593b70cd90957fa2e99eee",
+    "version_witness.py": "c7db93d903d63c077a22e590c5955e4e1d587f9f4f77fff24a61c146e14e97b1",
+    "rawtap.py": "dadfc1666abe8b4bccf794e1d0a90899dfb40a311f0ab0f3e033b14180091750",
+    "card_gate.py": "828128cc3e203214862a59766de34ace50b75a2be49093ef36316d46ef38e0ea"
+  },
+  "mock": {
+    "port": 51420,
+    "pid": 95374,
+    "instance": "fa1bcf7432a0e2e7",
+    "host": "127.0.0.1",
+    "content_sha256": "1e7aa28970310b2c2388e8bf4d33ce57c74190dee0d0e79d5bc10c8e70dfe763",
+    "continuation": "restart",
+    "delay_ms": 20,
+    "long_delay_ms": 150
+  },
+  "tmux": [
+    110,
+    400
+  ],
+  "sandbox": true,
+  "quiet_s": 60.0,
+  "settle_s": 3.0,
+  "poll_s": 0.03,
+  "slow_poll_s": 0.3,
+  "followup": true,
+  "card": "<HOME>/repo-quake/cards/phase7-metacodes-stream-retry.json",
+  "card_sha256": "517bdfb3a50a26630e42f46043075bafaa4f0a22e7315b7d1d238aa9dcc32b37",
+  "preregistered": true,
+  "card_git": {
+    "path": "cards/phase7-metacodes-stream-retry.json",
+    "commit": "b0ab75bebeccddb1c378d402e320713d81471793",
+    "committed_at": "2026-12-30T19:44:44+08:00",
+    "upstream": "origin/master",
+    "pushed": false
+  },
+  "gate": {
+    "max_runs": 140,
+    "dispatched_before": 0,
+    "this_matrix": 27,
+    "beyond_plan": [],
+    "validator_sha256": "1ab2a829a294b3d14b98030b2e18ab404ddb279b9eb619e0719b7ce50baff0b7"
+  },
+  "deviation": null,
+  "dispatched": {
+    "metacodes|interactive|F0-pre": 3,
+    "metacodes|interactive|F0-tag": 3,
+    "metacodes|interactive|F0T-tag": 3,
+    "metacodes|interactive|F1-once": 3,
+    "metacodes|interactive|F6-once": 3,
+    "metacodes|interactive|FLONG-once": 3,
+    "metacodes|interactive|FTHINK1-once": 3,
+    "metacodes|interactive|FTHINK6-once": 3,
+    "metacodes|interactive|F0-post": 3
+  },
+  "invalid": {},
+  "ended_at": "2026-12-30T11:52:27.557+00:00",
+  "versions_equal": true,
+  "version_diff": [],
+  "pids": [
+    {
+      "pid": 95384,
+      "tool": "metacodes",
+      "run": "run-1-RUN6d98bd3c597e3395"
+    },
+    {
+      "pid": 95601,
+      "tool": "metacodes",
+      "run": "run-2-RUNfe8100c4507fd261"
+    },
+    {
+      "pid": 95821,
+      "tool": "metacodes",
+      "run": "run-3-RUN0a46ec7017624064"
+    },
+    {
+      "pid": 96082,
+      "tool": "metacodes",
+      "run": "run-1-RUN4f65c626bdbd6909"
+    },
+    {
+      "pid": 96306,
+      "tool": "metacodes",
+      "run": "run-2-RUNa38008a0d0f86f71"
+    },
+    {
+      "pid": 96548,
+      "tool": "metacodes",
+      "run": "run-3-RUN7be4965080065a64"
+    },
+    {
+      "pid": 96755,
+      "tool": "metacodes",
+      "run": "run-1-RUNfcf8f00f43ffc529"
+    },
+    {
+      "pid": 96953,
+      "tool": "metacodes",
+      "run": "run-2-RUNd51c41007448269e"
+    },
+    {
+      "pid": 97262,
+      "tool": "metacodes",
+      "run": "run-3-RUN8e5beaa856a9ab93"
+    },
+    {
+      "pid": 97478,
+      "tool": "metacodes",
+      "run": "run-1-RUN93ce4255c872803b"
+    },
+    {
+      "pid": 97741,
+      "tool": "metacodes",
+      "run": "run-2-RUNe46661d222edf52c"
+    },
+    {
+      "pid": 98002,
+      "tool": "metacodes",
+      "run": "run-3-RUN94dff25dba29df47"
+    },
+    {
+      "pid": 98267,
+      "tool": "metacodes",
+      "run": "run-1-RUN4be349705742ada2"
+    },
+    {
+      "pid": 98512,
+      "tool": "metacodes",
+      "run": "run-2-RUNb2cde85244cb7881"
+    },
+    {
+      "pid": 98868,
+      "tool": "metacodes",
+      "run": "run-3-RUN60e86e26f234af63"
+    },
+    {
+      "pid": 99296,
+      "tool": "metacodes",
+      "run": "run-1-RUNb52e8eb2a6742c06"
+    },
+    {
+      "pid": 2006,
+      "tool": "metacodes",
+      "run": "run-2-RUN579699d730d87af5"
+    },
+    {
+      "pid": 4611,
+      "tool": "metacodes",
+      "run": "run-3-RUN1a28d5e73b7006b1"
+    },
+    {
+      "pid": 9073,
+      "tool": "metacodes",
+      "run": "run-1-RUNd50bbfd081572fa5"
+    },
+    {
+      "pid": 9292,
+      "tool": "metacodes",
+      "run": "run-2-RUN19c9d97270eb5ffc"
+    },
+    {
+      "pid": 9739,
+      "tool": "metacodes",
+      "run": "run-3-RUNe84ce0589320ad1f"
+    },
+    {
+      "pid": 10477,
+      "tool": "metacodes",
+      "run": "run-1-RUN0c1d2e5ab9920b41"
+    },
+    {
+      "pid": 10977,
+      "tool": "metacodes",
+      "run": "run-2-RUN1e82de2bfc8816b3"
+    },
+    {
+      "pid": 11405,
+      "tool": "metacodes",
+      "run": "run-3-RUN787c09791514b2c9"
+    },
+    {
+      "pid": 11900,
+      "tool": "metacodes",
+      "run": "run-1-RUN8dd601e5e3a8a4f4"
+    },
+    {
+      "pid": 12294,
+      "tool": "metacodes",
+      "run": "run-2-RUN925cfab2e47a2760"
+    },
+    {
+      "pid": 12757,
+      "tool": "metacodes",
+      "run": "run-3-RUN46853c2c451ef319"
+    }
+  ],
+  "status": 0
+}

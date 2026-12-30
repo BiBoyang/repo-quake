@@ -1,0 +1,51 @@
+{
+ "arm": "K-keys-0s",
+ "index": 2,
+ "run_id": "d276abad5f68",
+ "host": "metacodes",
+ "mode": "tui",
+ "launches": [
+  {
+   "argv_tail": [
+    "<TMP>/rq-phase7-subject/metacodes-0.19.1/bin/metacodes",
+    "--state-dir",
+    "<EVIDENCE_ROOT>/runs/K-keys-0s/run-2-d276abad5f68/state",
+    "--permission",
+    "bypassPermissions",
+    "--base-url",
+    "http://127.0.0.1:57968/v1/messages"
+   ],
+   "t0": 125602.195
+  }
+ ],
+ "lsof_executable": [
+  "<TMP>/rq-phase7-subject/metacodes-0.19.1/bin/metacodes"
+ ],
+ "keys_delay": 0.0,
+ "box_s": 0.124,
+ "l_written_s": 1.482,
+ "keys_get_s": null,
+ "keys_requested": false,
+ "q_written_s": 1.909,
+ "echo_s": 1.92,
+ "echo_lag_s": 0.011,
+ "exit_s": 0.088,
+ "gateway_events": [
+  [
+   0.033,
+   "GET",
+   "/v1/models"
+  ],
+  [
+   0.033,
+   "ANSWERED",
+   "/v1/models"
+  ]
+ ],
+ "invalid_reason": null,
+ "verdict": "responsive",
+ "level": null,
+ "started": "2026-12-30T20:10:26",
+ "wall_s": 3.049,
+ "observation": {}
+}

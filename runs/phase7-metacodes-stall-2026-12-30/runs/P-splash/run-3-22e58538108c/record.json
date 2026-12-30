@@ -1,0 +1,43 @@
+{
+ "arm": "P-splash",
+ "index": 3,
+ "run_id": "22e58538108c",
+ "host": "metacodes",
+ "mode": "tui",
+ "launches": [
+  {
+   "argv_tail": [
+    "<TMP>/rq-phase7-subject/metacodes-0.19.1/bin/metacodes",
+    "--state-dir",
+    "<EVIDENCE_ROOT>/runs/P-splash/run-3-22e58538108c/state",
+    "--permission",
+    "bypassPermissions",
+    "--base-url",
+    "http://127.0.0.1:57619/v1/messages"
+   ],
+   "t0": 125457.443
+  }
+ ],
+ "lsof_executable": [
+  "<TMP>/rq-phase7-subject/metacodes-0.19.1/bin/metacodes"
+ ],
+ "box_s": 1.54,
+ "gateway_events": [
+  [
+   0.033,
+   "GET",
+   "/v1/models"
+  ],
+  [
+   0.033,
+   "ANSWERED",
+   "/v1/models"
+  ]
+ ],
+ "invalid_reason": null,
+ "verdict": "startup_floor_seen",
+ "level": null,
+ "started": "2026-12-30T20:08:01",
+ "wall_s": 2.546,
+ "observation": {}
+}

@@ -1,0 +1,41 @@
+{
+  "available": true,
+  "bytes": 200614,
+  "indexed": true,
+  "alt_screen_on": [
+    0
+  ],
+  "alt_screen_on_count": 1,
+  "alt_screen_off_count": 0,
+  "alt_screen_on_ms": 1798631481769,
+  "esc_2J": 0,
+  "esc_3J": 0,
+  "tag_seen": true,
+  "tag_contiguous": true,
+  "tag_first_ms": 1798631484458,
+  "notices": [
+    "⎿  The reply above broke off and is discarded. Retrying in 1s… (attempt 1/2)"
+  ],
+  "notices_timed": [
+    {
+      "text": "⎿  The reply above broke off and is discarded. Retrying in 1s… (attempt 1/2)",
+      "t_ms": 1798631484605
+    }
+  ],
+  "signals_extra": [],
+  "signals_extra_timed": [],
+  "reasoning_seen": [
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R06"
+  ],
+  "first_seen_ms": {
+    "first_marker": 1798631485155,
+    "partial_last": 1798631485379,
+    "first_new": 1798631485400,
+    "answer_last": 1798631485628
+  }
+}
