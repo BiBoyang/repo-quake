@@ -74,7 +74,7 @@
   "isolation": {
     "mode": "env -i allowlist (HOME, METACODES_HOME, METASK_HOME, TMPDIR, PATH, TERM, LANG, LC_ALL, FORCE_COLOR, BROWSER, METACODES_LOG, METACODES_LOG_FILE, METASK_API_KEY=stall-dummy-key, METACODES_KG_AUTOSTART=0, METACODES_NO_STARTUP_ANIMATION=1, METACODES_JEV_URL=off, RG_BIN), sandbox-exec allowing outbound connections to localhost only AND denying file-read/file-write on the experimenter's real ~/.metacodes and ~/.metask, fresh --state-dir and working directory per run inside the external evidence root, loopback fakes on ephemeral ports.",
     "pristine_original_unreachable": false,
-    "contamination": "No mutated file copy exists: faults are injected on loopback sockets and the staged binary snapshot (/private/tmp/rq-phase7-subject/metacodes-0.19.1, copied from ~/.local/opt/metacodes) is unmodified. Uncounted /tmp pilot runs on 2026-12-30 (1 run across 20 arms plus 2 targeted edit checks, deleted before card freeze) informed the post-fix predictions and witness isolation updates and are disclosed in docs/phase7-disclosure.md. Counted runs execute only after unrelated background zig/cargo jobs on this host subside."
+    "contamination": "No mutated file copy exists: faults are injected on loopback sockets and the staged binary snapshot (<TMP>/rq-phase7-subject/metacodes-0.19.1, copied from an isolated local install) is unmodified. Uncounted /tmp pilot runs on 2026-12-30 (1 run across 20 arms plus 2 targeted edit checks, deleted before card freeze) informed the post-fix predictions and witness isolation updates and are disclosed in docs/phase7-disclosure.md. Counted runs execute only after unrelated background zig/cargo jobs on this host subside."
   },
   "ethics": {
     "production_contact": false,
