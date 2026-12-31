@@ -9,11 +9,12 @@
 - **碰过的：**
   - `metacodes 0.19.1`：将本机独立安装目录 `~/.local/opt/metacodes` 只读复制一份快照到 `/private/tmp/rq-phase7-subject/metacodes-0.19.1/`（含 `bin/metacodes`、`bin/rg`），所有运行均指向该隔离快照；原安装目录与本机任何活跃开发工作区（`orca` worktrees、`metacodes.lane` 等）**零修改、零触碰**。
   - 本机已安装的 `gopls v0.21.1`、`go`、`node v25.4.0`、`tmux 3.5a`、`python 3.14.7`、`git`：只运行，未修改。
-  - GitHub 上 `metask-ai/metacodes` 的 PR `#677`、`#678`、`#680`、`#684`、`#685` 描述及 commit `ba789a121a56841e0d1e3e95f165fc0feee73a04` 下的源码文件：经 `gh pr view` / `gh api` **只读查询**，用于核对修复机制与 `real.rs:2294` 根因。
+  - GitHub 上 `metask-ai/metacodes` 的 PR `#677`、`#678`、`#680`、`#684`、`#685`、issue `#1237`/`#1248` 描述及 commit `ba789a12` 与 `main` HEAD `229f3f31` 下的源码文件：经 `gh pr view` / `gh issue view` / `gh api` **只读查询**，用于核对修复机制、排重与 `real.rs` / `capability.zig` 根因。
+  - 上游写入两次：2026-12-31 经操作人同意（“提issue”），在 `metask-ai/metacodes` 提报 [#1924](https://github.com/metask-ai/metacodes/issues/1924) 与 [#1925](https://github.com/metask-ai/metacodes/issues/1925)，作者 `BiBoyang`，标签 `bug`、`area/cli`，未指派；提报前按精确标题排重并核对 `main` HEAD `229f3f31` 仍复现，提报后读回标题、正文与标签逐字一致。
 - **没碰过的：**
   - 任何真实模型提供商 API、真实中转 API、真实 MCP 服务器、真实 TinyKG 守护进程或真实 OTLP 收集端。全程使用占位符 `METASK_API_KEY=dummy` / `stall-dummy-key`，零费用、零外部流量。
   - 实验者真实的 `~/.metacodes`、`~/.metask`、`~/.claude`、`~/.codex`：正式矩阵与预检修复后均由 `METACODES_HOME`、`METASK_HOME` 指向证据根内逐发新建目录，并由 `sandbox-exec` 显式禁止读写 `<HOME>/.metacodes` 与 `<HOME>/.metask`（冻结前第 1 次 `probe` 发现 `getpwuid` 读取了 `~/.metacodes/config.json` 一行主题配置，当即在冻结前封堵，见 `RQ-I-013`）。
-  - 任何上游写入：未发 issue、评论或 PR。
+  - 除上述 [#1924](https://github.com/metask-ai/metacodes/issues/1924) 与 [#1925](https://github.com/metask-ai/metacodes/issues/1925) 外的任何其他上游写入：未发评论或 PR。
 - **隔离：** `env -i` 白名单；每次运行独立的 `HOME`、`METACODES_HOME`、`METASK_HOME`、`TMPDIR` 与工作目录；`sandbox-exec` 只放行 `localhost:*`（及 `stall` 的本地 unix-socket）并封禁真实 `~/.metacodes`、`~/.metask`；`stream-retry` 交互态使用私有 `tmux -L` 服务器与空配置；`mock.mjs` 与 `fakes.py` 均绑定 `127.0.0.1` 临时端口。
 - **事后审计：** 两个矩阵的 `sandbox-exec` 外连拦截与 `LaunchServices` 登记见第 4 节。
 
@@ -75,9 +76,9 @@
 
 ## 5. Posting gate 记录
 
-- [ ] 新发现的上游问题（`RQ-F-040` `tui-rs` 硬编码 `TELEMETRY_OFF`、`RQ-F-042` `--no-lsp` 交互态禁用与内置提示矛盾）：按操作人指令先完成本地归档与提交，待操作人审阅决定是否向 `metask-ai/metacodes` 提 issue 或直接修复。
+- [x] 上游先开环：2026-12-31 经操作人同意，在公开推送前于 `metask-ai/metacodes` 提报 [#1924](https://github.com/metask-ai/metacodes/issues/1924)（`RQ-F-040` `tui-rs` 硬编码 `TELEMETRY_OFF`）与 [#1925](https://github.com/metask-ai/metacodes/issues/1925)（`RQ-F-042` `--no-lsp` 交互态禁用与 `capability.zig:54` 提示矛盾）。提报前先提取最小独立复现于干净 `/tmp` 环境实跑取数、核对 `main` HEAD `229f3f31` 仍存在并按标题排重；提报后读回标题、正文（7,297 与 2,532 字符）及标签逐字一致，正文自包含且未引用尚未推送的本仓库证据路径。
 - [x] Phase 6 已关闭的 7 个上游 issue（`#666`–`#672`）与 Phase 3 `#269`（Anthropic Messages 线）复验结果已回填至 `ledger/ledger.json`（`reverified: true`）。
 - [x] 报告与台账中的每个数字均已逐项核对一手证据（`runs.jsonl`、`runs-noninteractive.jsonl`、逐次 `record.json`、`summary.md`、`manifest-*.json`、`EXPORT.md`）。
 - [x] 最显眼的新结论（“交互态 TUI 零 OTLP 连接，而非交互 `-p` 3/3 建连且受 1 s 关闭预算约束”）已从运行时正反对照与 `apps/cli/tui-rs/src/kernel/real.rs:2294`、`apps/cli/src/main.zig:145`、`doc/OBSERVABILITY.md` 三处源码/文档端到端核实。
 - [x] 两个公开证据目录均通过导出前后源哈希一致性校验、禁用串扫描、`audit_artifacts.py` 与 `card-frozen.json` 字节一致性校验。
-- [ ] 远端推送与远端 SHA 核对：按操作人指令暂不 `git push`，留待验收确认后执行。
+- [ ] 远端推送与远端 SHA 核对：2026-12-31 经操作人验收同意，本期提交随 `repo-quake v0.6.0` 快进推送到 `master`。本文件在推送前定稿，推送后的本地与远端 SHA 核对不在这里，按 `skills/repo-quake/references/reporting.md` 在推送之后单独执行。

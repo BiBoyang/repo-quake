@@ -42,7 +42,7 @@
 
 在复验旧账的同时，回环证人在 `0.19.1` 上抓到了三处新问题（前两处直接由 `0.13.1 → 0.19.1` 的 `tui-rs` 迁移引入）：
 
-### 1. `RQ-F-040`：`tui-rs` 硬编码 `METASK_AGENTCORE_TELEMETRY_OFF`，交互态 OTLP 导出静默失效（3/3）
+### 1. `RQ-F-040`：`tui-rs` 硬编码 `METASK_AGENTCORE_TELEMETRY_OFF`，交互态 OTLP 导出静默失效（3/3，已提 [#1924](https://github.com/metask-ai/metacodes/issues/1924)）
 
 - **文档合同**：`doc/OBSERVABILITY.md`（`ba789a12` 第 29–34 行）明确给出交互态启动示例：
   ```sh
@@ -59,7 +59,7 @@
   ```
   全 `apps/cli/tui-rs` 没有任何路径置 `TELEMETRY_ON`。结果 `#680` 给退出路径加的 1 s OTLP 刷新上限在内核层工作正常，但交互态 TUI 把整条 OTLP 导出通道悄悄关掉了，且无任何日志警告。
 
-### 2. `RQ-F-042`：`--no-lsp` 被限制为仅限 `-p` 模式（交互态启动直接 exit 2），与二进制内置诊断文案自相矛盾
+### 2. `RQ-F-042`：`--no-lsp` 被限制为仅限 `-p` 模式（交互态启动直接 exit 2），与二进制内置诊断文案自相矛盾（已提 [#1925](https://github.com/metask-ai/metacodes/issues/1925)）
 
 - **实测证据**：Phase 6 的阴性对照 `T-edit-nolsp` 以 `metacodes --state-dir ... --base-url ... --no-lsp` 启动交互态 TUI。在 `0.19.1` 的冻结前预检中，进程当场以退出码 2 退出，终端输出：
   ```text
@@ -154,7 +154,7 @@
 
 ---
 
-## 给负责人的后续建议（待确认）
+## 上游闭环状态
 
-1. **高优先级修复 `RQ-F-040`（`tui-rs` 遥测开关漏开）**：`apps/cli/tui-rs/src/kernel/real.rs:2294` 把 `settings.telemetry_code` 硬编码成了 `METASK_AGENTCORE_TELEMETRY_OFF`，直接废掉了交互态下 `doc/OBSERVABILITY.md` 承诺的 OTLP 导出（而 `-p` 模式的 1 s 退出刷新预算已经修好了）。建议在 `metacodes` 上提一个简短清晰的 issue（或直接一行修复为会话态 `TELEMETRY_ON` 并补一条交互态 OTLP L2 测试）。
-2. **低优先级清理 `RQ-F-042`**：同步清理 `--no-lsp` 的内置诊断提示（或恢复交互态 `--no-lsp`），并评估是否需要顺手把 `PipeChild.terminate` 的每台 stdio MCP 固定 200 ms 睡眠改成 `waitpid` 轮询/kqueue 提前唤醒。
+1. **`RQ-F-040`（`tui-rs` 遥测开关漏开）**：已在 `metask-ai/metacodes` 提报 [#1924](https://github.com/metask-ai/metacodes/issues/1924)（2026-12-31 经操作人同意提交，含独立自包含 Python 复现与 `main` `229f3f31` 源码核对，读回逐字一致）。
+2. **`RQ-F-042`（`--no-lsp` 交互态禁用与内置提示矛盾）**：已在 `metask-ai/metacodes` 提报 [#1925](https://github.com/metask-ai/metacodes/issues/1925)（同上，读回逐字一致）；`PipeChild.terminate` 每台 stdio MCP 固定 200 ms 睡眠（`RQ-F-032`）已在 `#680` 正文中备案留待单独处理，未重复提单。

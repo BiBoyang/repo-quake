@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "entries": [
     {
       "id": "RQ-F-001",
@@ -2963,7 +2963,7 @@
       "phase": "phase7",
       "class": "target-finding",
       "title": "metacodes 0.19.1 交互态 TUI（tui-rs）硬编码 METASK_AGENTCORE_TELEMETRY_OFF，设置 OTEL_EXPORTER_OTLP_ENDPOINT 后全程零连接（E-otlp-stall 0/3，与 doc/OBSERVABILITY.md 矛盾），而同一二进制 -p 模式 3/3 导出并按 1 s 关闭预算在 1.03–1.06 s 退出",
-      "status": "open",
+      "status": "reported",
       "target": {
         "repo": "metask-ai/metacodes",
         "artifact": "apps/cli/tui-rs/src/kernel/real.rs:2294（settings.telemetry_code = METASK_AGENTCORE_TELEMETRY_OFF）对照 apps/cli/src/main.zig:145（.telemetry_on = uses_session）与 doc/OBSERVABILITY.md:29-34",
@@ -3004,7 +3004,14 @@
         "runs/phase7-metacodes-stall-2026-12-30/summary.md",
         "cards/phase7-metacodes-stall.json"
       ],
-      "lesson": "重写前端外壳时最容易漏掉只出不进的旁路能力：退出变快不一定是超时修好了，也可能是整条遥测线在入口就被关了，必须先看收集端的送达证人"
+      "lesson": "重写前端外壳时最容易漏掉只出不进的旁路能力：退出变快不一定是超时修好了，也可能是整条遥测线在入口就被关了，必须先看收集端的送达证人",
+      "upstream": [
+        {
+          "kind": "issue",
+          "url": "https://github.com/metask-ai/metacodes/issues/1924",
+          "status": "open"
+        }
+      ]
     },
     {
       "id": "RQ-F-041",
@@ -3087,7 +3094,7 @@
       "phase": "phase7",
       "class": "target-finding",
       "title": "metacodes 0.19.1 交互态传 --no-lsp 直接以退出码 2 报错（requires -p/--print），但二进制内置诊断文案仍写“主会话默认开启，--no-lsp 可关闭”；另 5 台 stdio MCP 退出仍固定睡满 1.08–1.10 s（3/3）",
-      "status": "open",
+      "status": "reported",
       "target": {
         "repo": "metask-ai/metacodes",
         "artifact": "CLI 参数校验对 --no-lsp 的模式限制（apps/cli/src/main.zig:2181）与内置 LSP 提示文案；PipeChild.terminate 的 200 ms 固定睡眠",
@@ -3116,7 +3123,14 @@
         "docs/phase7-disclosure.md",
         "runs/phase7-metacodes-stall-2026-12-30/summary.md"
       ],
-      "lesson": "删改命令行开关的适用范围时，要顺手检索代码里所有教用户敲这个开关的提示语"
+      "lesson": "删改命令行开关的适用范围时，要顺手检索代码里所有教用户敲这个开关的提示语",
+      "upstream": [
+        {
+          "kind": "issue",
+          "url": "https://github.com/metask-ai/metacodes/issues/1925",
+          "status": "open"
+        }
+      ]
     },
     {
       "id": "RQ-I-013",
